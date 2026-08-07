@@ -272,6 +272,86 @@ export const en = {
 
     error:
       "Something went wrong.",
+      surveyInviteTitle:
+      "One more small favor? 🙏",
+
+    surveyInviteText:
+      "A 1-minute survey will help us build exactly what people want.",
+
+    surveyButton:
+      "Take the Survey",
+
+    surveyTitle:
+      "Help Shape MegaClick",
+
+    surveySubtitle:
+      "Answer a few quick questions so we can build the best possible platform.",
+
+    userTypeQuestion:
+      "Who are you?",
+
+    usageQuestion:
+      "How often do you think you'll use MegaClick?",
+
+    recommendQuestion:
+      "Would you recommend MegaClick if you liked it?",
+
+    launchQuestion:
+      "When do you think MegaClick should launch?",
+
+    priceQuestion:
+      "How much would you be willing to pay?",
+
+    needQuestion:
+      "What's the biggest thing you would like MegaClick to help you with?",
+
+    selectOption:
+      "Select...",
+
+    userTeacher:
+      "Teacher",
+
+    userStudent:
+      "Student",
+
+    userBusiness:
+      "Business",
+
+    userParent:
+      "Parent",
+
+    userOther:
+      "Other",
+
+    daily:
+      "Every day",
+
+    weekly:
+      "Every week",
+
+    monthly:
+      "Every month",
+
+    rarely:
+      "Only occasionally",
+
+    yes:
+      "Definitely",
+
+    maybe:
+      "Maybe",
+
+    no:
+      "Probably not",
+
+    sendSurvey:
+      "Submit Survey",
+
+    surveyThanksTitle:
+      "🎉 Thank you!",
+
+    surveyThanksText:
+      "Your feedback will directly influence MegaClick's development."
 
     features: [
       {
