@@ -1,10 +1,11 @@
 import fs from 'fs';
 import path from 'path';
-import { GoogleGenerativeAI } from '@google/generative-ai';
-// מייבא את קובץ האנגלית שלך ישירות
+import translate from 'translate';
 import { en } from '../lib/translations/en';
 
-// רשימת כל השפות והשמות המקוריים שלהן ליצירת index.ts בדיוק במבנה שלך
+// הגדרת מנוע תרגום חינמי ללא צורך במפתח API
+translate.engine = 'google';
+
 const ALL_LANGUAGES = [
   { code: 'he', name: 'עברית' },
   { code: 'en', name: 'English' },
@@ -28,58 +29,49 @@ const ALL_LANGUAGES = [
   { code: 'th', name: 'ไทย' }
 ];
 
-// מילים שאסור לתרגם
-const PROTECTED_TERMS = "MegaClick, AI, IVR, QR, PDF, Word, Next.js";
+// מילים שלא יתורגמו
+const PROTECTED_TERMS = ["MegaClick", "AI", "IVR", "QR", "PDF", "Word", "Next.js"];
 
-// מפתח ה-API
-const apiKey = process.env.GEMINI_API_KEY;
-if (!apiKey) {
-  console.error("❌ Error: GEMINI_API_KEY is not defined in .env.local");
-  process.exit(1);
-}
+// תרגום רקורסיבי לכל ערך באובייקט
+async function translateNode(node: any, targetLang: string): Promise<any> {
+  if (typeof node === 'string') {
+    if (!node.trim()) return node;
+    
+    // אם המחרוזת היא מונח מוגן, השאר אותה כפי שהיא
+    if (PROTECTED_TERMS.includes(node.trim())) return node;
 
-const genAI = new GoogleGenerativeAI(apiKey);
-const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
-
-// פונקציית השהיה (כדי לא לעבור את המגבלה של ה-Free Tier)
-const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-
-async function translateToLanguage(langCode: string, langName: string) {
-  const prompt = `
-You are an expert native marketing translator.
-Translate all string values in the provided JSON object from English into "${langName}" (Language code: "${langCode}").
-
-CRITICAL RULES:
-1. Maintain the EXACT JSON keys, object structure, and array order.
-2. Translate ONLY the string values.
-3. Produce natural, high-converting, native marketing copy. Do NOT use robotic word-for-word translation.
-4. DO NOT translate these terms under any circumstances: ${PROTECTED_TERMS}. Keep them exactly as written.
-5. Return ONLY a valid JSON object without markdown wrappers or codeblocks if possible.
-
-JSON to translate:
-${JSON.stringify(en, null, 2)}
-`;
-
-  const result = await model.generateContent(prompt);
-  let responseText = result.response.text().trim();
-
-  // ניקוי עטיפות markdown במידה והמודל החזיר
-  if (responseText.startsWith('```')) {
-    responseText = responseText.replace(/^```(json)?/, '').replace(/```$/, '').trim();
+    try {
+      const translated = await translate(node, { to: targetLang, from: 'en' });
+      return translated;
+    } catch {
+      return node; // Fallback במידה וטקסט ספציפי נכשל
+    }
   }
 
-  return JSON.parse(responseText);
+  if (Array.isArray(node)) {
+    return Promise.all(node.map(item => translateNode(item, targetLang)));
+  }
+
+  if (typeof node === 'object' && node !== null) {
+    const result: Record<string, any> = {};
+    for (const [key, value] of Object.entries(node)) {
+      result[key] = await translateNode(value, targetLang);
+    }
+    return result;
+  }
+
+  return node;
 }
 
-function generateIndexFile(dirPath: string) {
-  const imports = ALL_LANGUAGES.map(l => 
+function generateIndexFile(dirPath: string, languages: typeof ALL_LANGUAGES) {
+  const imports = languages.map(l => 
     l.code === 'en' 
       ? `import en, { Translation } from './en';` 
       : `import ${l.code} from './${l.code}';`
   ).join('\n');
 
-  const langArray = JSON.stringify(ALL_LANGUAGES, null, 2);
-  const translationsMap = ALL_LANGUAGES.map(l => `  ${l.code}`).join(',\n');
+  const langArray = JSON.stringify(languages, null, 2);
+  const translationsMap = languages.map(l => `  ${l.code}`).join(',\n');
 
   const indexContent = `${imports}
 
@@ -93,42 +85,31 @@ export default translations;
 `;
 
   fs.writeFileSync(path.join(dirPath, 'index.ts'), indexContent, 'utf8');
-  console.log('✅ Generated lib/translations/index.ts successfully!');
 }
 
 async function main() {
   const translationsDir = path.join(process.cwd(), 'lib/translations');
-
-  // השפות לתרגום (כל השפות חוץ מ-en)
   const targetLangs = ALL_LANGUAGES.filter(l => l.code !== 'en');
 
-  console.log(`🚀 Starting translation of en.ts into ${targetLangs.length} languages...\n`);
+  console.log(`🚀 Starting direct translation into ${targetLangs.length} languages...\n`);
 
   for (const lang of targetLangs) {
     console.log(`⏳ Translating to ${lang.name} (${lang.code})...`);
     try {
-      const translatedObj = await translateToLanguage(lang.code, lang.name);
+      const translatedObj = await translateNode(en, lang.code);
 
-      // יצירת תוכן קובץ ה-TS החדש
       const fileContent = `export const ${lang.code} = ${JSON.stringify(translatedObj, null, 2)};\n\nexport type Translation = typeof ${lang.code};\nexport default ${lang.code};\n`;
-
       const filePath = path.join(translationsDir, `${lang.code}.ts`);
-      
-      // דריסה מלאה של הקובץ הישן ושמירה
+
       fs.writeFileSync(filePath, fileContent, 'utf8');
       console.log(`✅ Saved ${lang.code}.ts`);
-
-      // השהיה של 4.5 שניות בין שפה לשפה כדי לעמוד במגבלת ה-15 בקשות בדקה של גוגל בחינם
-      await sleep(4500);
 
     } catch (error) {
       console.error(`❌ Failed translating ${lang.code}:`, error);
     }
   }
 
-  // יצירת קובץ index.ts בסוף התהליך
-  generateIndexFile(translationsDir);
-
+  generateIndexFile(translationsDir, ALL_LANGUAGES);
   console.log('\n🎉 All translations completed successfully!');
 }
 

@@ -14,11 +14,10 @@ export default function ComingSoon() {
   const { language } = useLanguage();
 
   const t =
-    translations[language] ??
-    translations.en;
+    translations[language]
 
     const current =
-    translations.en.comingSoon;
+    t.comingSoon;
 
   return (
 
