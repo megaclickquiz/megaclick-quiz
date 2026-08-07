@@ -232,7 +232,54 @@ export const it = {
       ctaButton: '🚀 Crea gioco',
       copyright: '© 2026 MegaClick. Tutti i diritti riservati.',
       builtWith: 'Realizzato con ❤️ usando Next.js'
-    }
+    }  comingSoon: {
+    badge: "Sito web in costruzione",
+
+    title1: "Qualcosa di straordinario",
+
+    highlight: "sta arrivando",
+
+    description:
+      "MegaClick è quasi pronto. Lascia la tua email e ti avviseremo il giorno del lancio.",
+
+    emailPlaceholder: "Inserisci la tua email",
+
+    notifyButton: "🚀 Avvisami",
+
+    loading: "Registrazione in corso...",
+
+    successTitle: "✅ Sei nella lista!",
+
+    successText:
+      "Ti avviseremo non appena MegaClick sarà disponibile.",
+
+    emptyEmail:
+      "Inserisci il tuo indirizzo email.",
+
+    invalidEmail:
+      "Indirizzo email non valido.",
+
+    duplicate:
+      "Sei già nella lista d'attesa.",
+
+    error:
+      "Qualcosa è andato storto.",
+
+    features: [
+      {
+        title: "Basato sull'AI",
+        text: "Crea giochi in pochi secondi con l'intelligenza artificiale."
+      },
+      {
+        title: "Funziona ovunque",
+        text: "Desktop, tablet e smartphone."
+      },
+      {
+        title: "20 lingue",
+        text: "Pensato per utenti di tutto il mondo."
+      }
+    ]
+  }
   };
   
   export type Translation = typeof it;
