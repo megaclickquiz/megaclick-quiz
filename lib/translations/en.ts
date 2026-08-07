@@ -353,22 +353,169 @@ export const en = {
     surveyThanksText:
       "Your feedback will directly influence MegaClick's development.",
 
-    features: [
-      {
-        title: "AI Powered",
-        text: "Create games in seconds with AI."
+      features: [
+        {
+          title: "AI Powered",
+          text: "Create games in seconds with AI."
+        },
+        {
+          title: "Works Everywhere",
+          text: "Desktop, tablet and mobile."
+        },
+        {
+          title: "20 Languages",
+          text: "Built for audiences worldwide."
+        }
+      ]
       },
-      {
-        title: "Works Everywhere",
-        text: "Desktop, tablet and mobile."
-      },
-      {
-        title: "20 Languages",
-        text: "Built for audiences worldwide."
-      }
-    ]
-  }
-};
+    demoComingSoon: {
 
+    badge: "Interactive Demo",
+
+emailPlaceholder: "Enter your email",
+
+notifyButton: "🎮 Notify Me",
+
+loading: "Joining...",
+
+successTitle: "✅ You're on the list!",
+
+successText:
+  "We'll let you know as soon as the interactive demo is ready.",
+
+emptyEmail:
+  "Please enter your email.",
+
+invalidEmail:
+  "Please enter a valid email address.",
+
+duplicate:
+  "You're already on the waiting list.",
+
+error:
+  "Something went wrong. Please try again.",
+
+surveyInviteTitle:
+  "Help us build the perfect demo",
+
+surveyInviteText:
+  "Answer 6 quick questions and help us create the most useful demo experience.",
+
+surveyButton:
+  "Start Survey",
+
+surveyTitle:
+  "Demo Survey",
+
+surveySubtitle:
+  "Your answers will directly influence the demo we're building.",
+
+wantedDemoQuestion:
+  "What would you most like to see in the demo?",
+
+demoLengthQuestion:
+  "How long should the ideal demo be?",
+
+convincingQuestion:
+  "What would convince you to sign up?",
+
+simplicityQuestion:
+  "How important is it that MegaClick is easy to use?",
+
+firstFeatureQuestion:
+  "Which feature would you try first?",
+
+commentsQuestion:
+  "Anything else you'd like to see in the demo?",
+
+selectOption:
+  "Select an option",
+
+demoAI:
+  "Create a game with AI",
+
+demoLiveGame:
+  "Live multiplayer game",
+
+demoIVR:
+  "Phone (IVR) experience",
+
+demoFullPlatform:
+  "The complete platform",
+
+lessThan2:
+  "Less than 2 minutes",
+
+between2and5:
+  "2–5 minutes",
+
+between5and10:
+  "5–10 minutes",
+
+moreThan10:
+  "More than 10 minutes",
+
+seeGameCreation:
+  "See a game being created",
+
+seeRealPlayers:
+  "Watch real players participate",
+
+seeScoreboard:
+  "See the live scoreboard",
+
+seeEverything:
+  "See the entire process",
+
+veryImportant:
+  "Very important",
+
+important:
+  "Important",
+
+notImportant:
+  "Not very important",
+
+featureAI:
+  "AI Game Generator",
+
+featureQR:
+  "QR Code Joining",
+
+featureIVR:
+  "Phone (IVR)",
+
+featureDocuments:
+  "Generate from Word / PDF",
+
+featureManual:
+  "Manual Game Builder",
+
+sendSurvey:
+  "Submit Survey",
+
+surveyThanksTitle:
+  "🎉 Thank you!",
+
+surveyThanksText:
+  "Your feedback will help us build an amazing demo for everyone.",
+
+features: [
+  {
+    title: "Interactive Demo",
+    text: "Experience MegaClick before the official launch."
+  },
+  {
+    title: "Built With Your Feedback",
+    text: "The demo is designed based on community suggestions."
+  },
+  {
+    title: "Early Access",
+    text: "Be among the first to try MegaClick."
+  }
+]
+}
+
+};
 export type Translation = typeof en;
 export default en;
