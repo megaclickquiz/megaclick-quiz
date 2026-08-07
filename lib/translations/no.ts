@@ -6,8 +6,7 @@ export const no = {
       "AI",
       "IVR",
       "Demo",
-      "Om",
-      "Kontakt"
+      "Om"
     ],
     "join": "Bli med i spillet",
     "create": "Lag spill"

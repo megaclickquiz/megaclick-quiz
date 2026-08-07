@@ -6,8 +6,7 @@ export const it = {
       "AI",
       "IVR",
       "Dimostrazione",
-      "Di",
-      "Contatto"
+      "Di"
     ],
     "join": "Partecipa al gioco",
     "create": "Crea gioco"

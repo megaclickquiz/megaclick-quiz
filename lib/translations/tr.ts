@@ -6,8 +6,7 @@ export const tr = {
       "AI",
       "IVR",
       "Demo",
-      "Hakkında",
-      "Temas etmek"
+      "Hakkında"
     ],
     "join": "Oyuna Katıl",
     "create": "Oyun Oluştur"

@@ -6,8 +6,7 @@ export const da = {
       "AI",
       "IVR",
       "Demo",
-      "Om",
-      "Kontakte"
+      "Om"
     ],
     "join": "Deltag i spillet",
     "create": "Opret spil"
@@ -142,7 +141,7 @@ export const da = {
       "Ingen app påkrævet",
       "Rigtig spiloplevelse"
     ],
-    "cta": "🚀 Create Your Free Game"
+    "cta": "🚀 Opret dit gratis spil"
   },
   "faq": {
     "title": "Ofte stillede spørgsmål",

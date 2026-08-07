@@ -6,8 +6,7 @@ export const zh = {
       "AI",
       "IVR",
       "演示",
-      "关于",
-      "接触"
+      "关于"
     ],
     "join": "加入游戏",
     "create": "创建游戏"

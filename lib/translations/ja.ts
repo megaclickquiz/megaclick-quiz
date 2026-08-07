@@ -6,8 +6,7 @@ export const ja = {
       "AI",
       "IVR",
       "デモ",
-      "について",
-      "接触"
+      "について"
     ],
     "join": "ゲームに参加する",
     "create": "ゲームの作成"
@@ -126,13 +125,13 @@ export const ja = {
     ],
     "bottom": {
       "title": "インターネットがありませんか?スマートフォンはありませんか？アクセシビリティの向上が必要ですか?",
-      "highlight": "MegaClick IVR lets everyone participate."
+      "highlight": "MegaClick IVR では誰もが参加できます。"
     }
   },
   "demo": {
     "title": "試す",
     "highlight": "MegaClick",
-    "description": "スクリーンショットだけで満足しないでください。 Join the live demo game and experience MegaClick exactly like your players.",
+    "description": "スクリーンショットだけで満足しないでください。ライブ デモ ゲームに参加して、プレーヤーとまったく同じように MegaClick を体験してください。",
     "liveTitle": "🎮 ライブデモゲーム",
     "demoUrl": "https://megaclick.co.il/demo",
     "joinButton": "🎮 今すぐデモに参加",

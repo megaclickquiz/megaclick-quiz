@@ -6,8 +6,7 @@ export const fr = {
       "AI",
       "IVR",
       "Démo",
-      "À propos",
-      "Contact"
+      "À propos"
     ],
     "join": "Rejoindre le jeu",
     "create": "Créer un jeu"

@@ -6,8 +6,7 @@ export const nl = {
       "AI",
       "IVR",
       "Demo",
-      "Over",
-      "Contact"
+      "Over"
     ],
     "join": "Doe mee met het spel",
     "create": "Spel maken"

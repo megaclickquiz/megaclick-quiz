@@ -6,8 +6,7 @@ export const sv = {
       "AI",
       "IVR",
       "Demo",
-      "Om",
-      "Kontakta"
+      "Om"
     ],
     "join": "Gå med i Game",
     "create": "Skapa spel"

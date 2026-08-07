@@ -6,8 +6,7 @@ export const th = {
       "AI",
       "IVR",
       "สาธิต",
-      "เกี่ยวกับ",
-      "ติดต่อ"
+      "เกี่ยวกับ"
     ],
     "join": "เข้าร่วมเกม",
     "create": "สร้างเกม"
@@ -82,15 +81,15 @@ export const th = {
       },
       {
         "title": "ระดับความยาก",
-        "text": "Adjust the game to your audience."
+        "text": "ปรับเกมให้เข้ากับผู้ชมของคุณ"
       },
       {
         "title": "รูปภาพเอไอ",
-        "text": "Generate matching images for every question."
+        "text": "สร้างภาพที่ตรงกันสำหรับทุกคำถาม"
       },
       {
         "title": "ประหยัดเวลา",
-        "text": "Save hours of manual work."
+        "text": "ประหยัดเวลาในการทำงานด้วยตนเอง"
       }
     ]
   },
@@ -132,7 +131,7 @@ export const th = {
   "demo": {
     "title": "พยายาม",
     "highlight": "MegaClick",
-    "description": "อย่าชำระสำหรับภาพหน้าจอ Join the live demo game and experience MegaClick exactly like your players.",
+    "description": "อย่าชำระสำหรับภาพหน้าจอ เข้าร่วมเกมสาธิตสดและสัมผัสประสบการณ์ MegaClick เหมือนกับผู้เล่นของคุณ",
     "liveTitle": "🎮 เกมสาธิตสด",
     "demoUrl": "https://megaclick.co.il/demo",
     "joinButton": "🎮 เข้าร่วมการสาธิตตอนนี้",

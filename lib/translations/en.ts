@@ -1,6 +1,6 @@
 export const en = {
   nav: {
-    menu: ['Home', 'Features', 'AI', 'IVR', 'Demo', 'About', 'Contact'],
+    menu: ['Home', 'Features', 'AI', 'IVR', 'Demo', 'About', ],
     join: 'Join Game',
     create: 'Create Game'
   },
