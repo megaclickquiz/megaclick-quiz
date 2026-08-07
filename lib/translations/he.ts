@@ -231,6 +231,53 @@ export const he: Translation = {
     ctaButton: '🚀 יצירת משחק',
     copyright: '© 2026 MegaClick. All rights reserved.',
     builtWith: 'Built with ❤️ using Next.js'
+  }  comingSoon: {
+    badge: "האתר נמצא בבנייה",
+
+    title1: "משהו מדהים",
+
+    highlight: "מגיע בקרוב",
+
+    description:
+      "MegaClick כמעט מוכן. השאירו את כתובת המייל שלכם ונעדכן אתכם ברגע ההשקה.",
+
+    emailPlaceholder: "הכניסו את כתובת האימייל",
+
+    notifyButton: "🚀 עדכנו אותי",
+
+    loading: "נרשמים...",
+
+    successTitle: "✅ נרשמתם בהצלחה!",
+
+    successText:
+      "נעדכן אתכם ברגע ש-MegaClick יושק.",
+
+    emptyEmail:
+      "אנא הזינו כתובת אימייל.",
+
+    invalidEmail:
+      "כתובת האימייל אינה תקינה.",
+
+    duplicate:
+      "כבר נרשמתם לרשימת ההמתנה.",
+
+    error:
+      "אירעה שגיאה.",
+
+    features: [
+      {
+        title: "AI מתקדם",
+        text: "צרו משחקים תוך שניות בעזרת בינה מלאכותית."
+      },
+      {
+        title: "עובד בכל מקום",
+        text: "מחשב, טאבלט וסמארטפון."
+      },
+      {
+        title: "20 שפות",
+        text: "נבנה עבור קהל מכל העולם."
+      }
+    ]
   }
 };
 
