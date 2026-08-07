@@ -221,17 +221,72 @@ export const en = {
     ],
   },
   footer: {
-    logoParagraph: 'MegaClick is a platform for creating real-time interactive experiences with AI, QR and IVR support.',
-    linksTitle: 'Quick Links',
-    links: ['Create Game', 'Join Game', 'Demo', 'FAQ', 'About'],
-    contactTitle: 'Contact',
-    email: 'megaclick.quiz@gmail.com',
-    site: 'megaclick-quiz.vercel.app',
-    readyTitle: 'Ready to get started?',
-    readyDesc: 'Create your first game for free within minutes.',
-    ctaButton: '🚀 Create Game',
-    copyright: '© 2026 MegaClick. All rights reserved.',
-    builtWith: 'Built with ❤️ using Next.js'
+    logoParagraph: "MegaClick is a platform for creating real-time interactive experiences with AI, QR and IVR support.",
+    linksTitle: "Quick Links",
+    links: [
+      "Create Game",
+      "Join Game",
+      "Demo",
+      "FAQ",
+      "About"
+    ],
+    contactTitle: "Contact",
+    email: "megaclick.quiz@gmail.com",
+    site: "megaclick-quiz.vercel.app",
+    readyTitle: "Ready to get started?",
+    readyDesc: "Create your first game for free within minutes.",
+    ctaButton: "🚀 Create Game",
+    copyright: "© 2026 MegaClick. All rights reserved.",
+    builtWith: "Built with ❤️ using Next.js"
+  },
+
+  comingSoon: {
+    badge: "Website Under Development",
+
+    title1: "Something Amazing",
+
+    highlight: "is Coming Soon",
+
+    description:
+      "MegaClick is almost ready. Leave your email and we'll notify you on launch day.",
+
+    emailPlaceholder: "Enter your email",
+
+    notifyButton: "🚀 Notify Me",
+
+    loading: "Joining...",
+
+    successTitle: "✅ You're on the list!",
+
+    successText:
+      "We'll notify you as soon as MegaClick launches.",
+
+    emptyEmail:
+      "Please enter your email.",
+
+    invalidEmail:
+      "Invalid email address.",
+
+    duplicate:
+      "You're already on the waiting list.",
+
+    error:
+      "Something went wrong.",
+
+    features: [
+      {
+        title: "AI Powered",
+        text: "Create games in seconds with AI."
+      },
+      {
+        title: "Works Everywhere",
+        text: "Desktop, tablet and mobile."
+      },
+      {
+        title: "20 Languages",
+        text: "Built for audiences worldwide."
+      }
+    ]
   }
 };
 
