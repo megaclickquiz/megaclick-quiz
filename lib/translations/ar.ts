@@ -245,9 +245,7 @@ export const ar = {
       ctaButton: '🚀 إنشاء لعبة',
       copyright: '© 2026 MegaClick. جميع الحقوق محفوظة.',
       builtWith: 'تم التطوير باستخدام ❤️ و Next.js'
-    }
-    ,
-
+  },
   comingSoon: {
     badge: "الموقع قيد التطوير",
 
