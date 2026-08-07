@@ -245,7 +245,54 @@ export const hi = {
       ctaButton: '🚀 गेम बनाएँ',
       copyright: '© 2026 MegaClick. सर्वाधिकार सुरक्षित।',
       builtWith: '❤️ और Next.js के साथ बनाया गया'
-    }
+    }  comingSoon: {
+    badge: "वेबसाइट निर्माणाधीन है",
+
+    title1: "कुछ शानदार",
+
+    highlight: "जल्द आ रहा है",
+
+    description:
+      "MegaClick लगभग तैयार है। अपना ईमेल दर्ज करें और लॉन्च होते ही हम आपको सूचित करेंगे।",
+
+    emailPlaceholder: "अपना ईमेल दर्ज करें",
+
+    notifyButton: "🚀 मुझे सूचित करें",
+
+    loading: "शामिल हो रहे हैं...",
+
+    successTitle: "✅ आप सूची में शामिल हो गए हैं!",
+
+    successText:
+      "MegaClick लॉन्च होते ही हम आपको सूचित करेंगे।",
+
+    emptyEmail:
+      "कृपया अपना ईमेल दर्ज करें।",
+
+    invalidEmail:
+      "अमान्य ईमेल पता।",
+
+    duplicate:
+      "आप पहले से ही प्रतीक्षा सूची में हैं।",
+
+    error:
+      "कुछ गलत हो गया।",
+
+    features: [
+      {
+        title: "AI संचालित",
+        text: "AI की मदद से सेकंडों में गेम बनाएँ।"
+      },
+      {
+        title: "हर जगह काम करता है",
+        text: "डेस्कटॉप, टैबलेट और मोबाइल पर।"
+      },
+      {
+        title: "20 भाषाएँ",
+        text: "दुनिया भर के उपयोगकर्ताओं के लिए।"
+      }
+    ]
+  }
   };
   
   export type Translation = typeof hi;
