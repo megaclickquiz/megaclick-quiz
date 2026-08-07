@@ -246,6 +246,56 @@ export const ar = {
       copyright: '© 2026 MegaClick. جميع الحقوق محفوظة.',
       builtWith: 'تم التطوير باستخدام ❤️ و Next.js'
     }
+    ,
+
+  comingSoon: {
+    badge: "الموقع قيد التطوير",
+
+    title1: "شيء مذهل",
+
+    highlight: "قادم قريبًا",
+
+    description:
+      "أوشك MegaClick على الانتهاء. اترك بريدك الإلكتروني وسنبلغك يوم الإطلاق.",
+
+    emailPlaceholder: "أدخل بريدك الإلكتروني",
+
+    notifyButton: "🚀 أبلغني",
+
+    loading: "جارٍ الانضمام...",
+
+    successTitle: "✅ لقد انضممت إلى القائمة!",
+
+    successText:
+      "سنخبرك بمجرد إطلاق MegaClick.",
+
+    emptyEmail:
+      "يرجى إدخال بريدك الإلكتروني.",
+
+    invalidEmail:
+      "عنوان البريد الإلكتروني غير صالح.",
+
+    duplicate:
+      "أنت بالفعل في قائمة الانتظار.",
+
+    error:
+      "حدث خطأ ما.",
+
+    features: [
+      {
+        title: "مدعوم بالذكاء الاصطناعي",
+        text: "أنشئ ألعابًا خلال ثوانٍ باستخدام الذكاء الاصطناعي."
+      },
+      {
+        title: "يعمل في كل مكان",
+        text: "على الكمبيوتر والجهاز اللوحي والهاتف المحمول."
+      },
+      {
+        title: "20 لغة",
+        text: "مصمم للجمهور حول العالم."
+      }
+    ]
+  }
   };
   
   export type Translation = typeof ar;
