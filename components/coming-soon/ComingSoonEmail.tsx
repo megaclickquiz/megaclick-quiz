@@ -6,17 +6,19 @@ import confetti from "canvas-confetti";
 import { Mail } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
+import { useLanguage } from "@/components/LanguageProvider";
 
 import type { ComingSoonTranslation } from "./types";
 
 type Props = {
   current: ComingSoonTranslation;
-  onSuccess?: () => void;
+  onSuccess?: (email: string) => void;
 };
 export default function ComingSoonEmail({
   current,
   onSuccess,
 }: Props) {
+  const { language } = useLanguage();
 
   const [email, setEmail] =
     useState("");
@@ -59,14 +61,17 @@ export default function ComingSoonEmail({
 
     setLoading(true);
 
-    const { error } =
-      await supabase
-        .from("waitlist")
-        .insert({
-          email: email
-            .trim()
-            .toLowerCase()
-        });
+    const submittedEmail =
+    email.trim().toLowerCase();
+  
+  const { error } =
+    await supabase
+      .from("waitlist")
+      .insert({
+        email: submittedEmail,
+        source: "coming-soon",
+        language,
+      });
 
     setLoading(false);
 
@@ -98,22 +103,16 @@ export default function ComingSoonEmail({
 
     setEmail("");
     
-    onSuccess?.();
+    onSuccess?.(submittedEmail);
     
     confetti({
-
       particleCount: 180,
-
       spread: 110,
-
       startVelocity: 40,
-
       origin: {
-        y: .6
-      }
-
+        y: 0.6,
+      },
     });
-
   }
 
   return (
