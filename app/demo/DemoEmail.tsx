@@ -7,7 +7,7 @@ import { Mail } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
 
-import type { DemoTranslation } from "./types";
+import type { demoComingSoon } from "./types";
 
 type Props = {
   current: DemoTranslation;

@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 import { supabase } from "@/lib/supabase";
 
-import type { DemoTranslation } from "./types";
+import type { demoComingSoon } from "./types";
 
 type Props = {
   current: DemoTranslation;
