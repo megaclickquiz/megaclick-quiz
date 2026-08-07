@@ -245,7 +245,56 @@ export const da = {
       ctaButton: '🚀 Opret spil',
       copyright: '© 2026 MegaClick. Alle rettigheder forbeholdes.',
       builtWith: 'Bygget med ❤️ ved hjælp af Next.js'
-    }
+    },
+
+  comingSoon: {
+    badge: "Hjemmesiden er under udvikling",
+
+    title1: "Noget Fantastisk",
+
+    highlight: "kommer snart",
+
+    description:
+      "MegaClick er næsten klar. Indtast din e-mail, så giver vi dig besked på lanceringsdagen.",
+
+    emailPlaceholder: "Indtast din e-mail",
+
+    notifyButton: "🚀 Giv mig besked",
+
+    loading: "Tilmelder...",
+
+    successTitle: "✅ Du er på listen!",
+
+    successText:
+      "Vi giver dig besked, så snart MegaClick lanceres.",
+
+    emptyEmail:
+      "Indtast venligst din e-mail.",
+
+    invalidEmail:
+      "Ugyldig e-mailadresse.",
+
+    duplicate:
+      "Du er allerede på ventelisten.",
+
+    error:
+      "Noget gik galt.",
+
+    features: [
+      {
+        title: "AI-drevet",
+        text: "Opret spil på få sekunder med AI."
+      },
+      {
+        title: "Virker overalt",
+        text: "Computer, tablet og mobil."
+      },
+      {
+        title: "20 sprog",
+        text: "Bygget til brugere over hele verden."
+      }
+    ]
+  }
   };
   
   export type Translation = typeof da;
