@@ -18,6 +18,9 @@ export default function ComingSoon() {
 
     const current =
     t.comingSoon;
+    import { useState } from "react";
+    const [showSurvey, setShowSurvey] = useState(false);
+const [emailSubmitted, setEmailSubmitted] = useState(false);
 
   return (
 
