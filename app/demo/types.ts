@@ -1,4 +1,4 @@
-export type DemoTranslation = {
+export type ComingSoonTranslation = {
     badge: string;
   
     title1: string;
