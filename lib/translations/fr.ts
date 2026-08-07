@@ -245,7 +245,54 @@ export const fr = {
       ctaButton: '🚀 Créer une partie',
       copyright: '© 2026 MegaClick. Tous droits réservés.',
       builtWith: 'Développé avec ❤️ grâce à Next.js'
-    }
+    }  comingSoon: {
+    badge: "Site web en cours de développement",
+
+    title1: "Quelque chose",
+
+    highlight: "d'incroyable arrive bientôt",
+
+    description:
+      "MegaClick est presque prêt. Laissez votre adresse e-mail et nous vous préviendrons dès le jour du lancement.",
+
+    emailPlaceholder: "Entrez votre adresse e-mail",
+
+    notifyButton: "🚀 Prévenez-moi",
+
+    loading: "Inscription...",
+
+    successTitle: "✅ Vous êtes sur la liste !",
+
+    successText:
+      "Nous vous informerons dès que MegaClick sera disponible.",
+
+    emptyEmail:
+      "Veuillez saisir votre adresse e-mail.",
+
+    invalidEmail:
+      "Adresse e-mail invalide.",
+
+    duplicate:
+      "Vous êtes déjà sur la liste d'attente.",
+
+    error:
+      "Une erreur s'est produite.",
+
+    features: [
+      {
+        title: "Propulsé par l'IA",
+        text: "Créez des jeux en quelques secondes grâce à l'intelligence artificielle."
+      },
+      {
+        title: "Fonctionne partout",
+        text: "Compatible avec les ordinateurs, tablettes et smartphones."
+      },
+      {
+        title: "20 langues",
+        text: "Conçu pour des utilisateurs du monde entier."
+      }
+    ]
+  }
   
   };
   
