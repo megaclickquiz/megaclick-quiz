@@ -15,13 +15,12 @@ export default function ComingSoon() {
 
   const { language } = useLanguage();
 
-  const t =
-    translations[language]
+  const t = translations[language];
 
-    const current =
-    t.comingSoon;
+  const current = t.comingSoon;
     const [showSurvey, setShowSurvey] = useState(false);
 const [emailSubmitted, setEmailSubmitted] = useState(false);
+const [email, setEmail] = useState("");
 
   return (
 
@@ -35,7 +34,8 @@ const [emailSubmitted, setEmailSubmitted] = useState(false);
 
 <ComingSoonEmail
   current={current}
-  onSuccess={() => {
+  onSuccess={(submittedEmail) => {
+    setEmail(submittedEmail);
     setEmailSubmitted(true);
   }}
 />
@@ -60,7 +60,10 @@ const [emailSubmitted, setEmailSubmitted] = useState(false);
   </div>
 )}
 {showSurvey && (
-  <ComingSoonSurvey current={current} />
+  <ComingSoonSurvey
+    current={current}
+    email={email}
+  />
 )}
         <ComingSoonFeatures
           current={current}
