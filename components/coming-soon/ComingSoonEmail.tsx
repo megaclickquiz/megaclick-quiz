@@ -11,10 +11,11 @@ import type { ComingSoonTranslation } from "./types";
 
 type Props = {
   current: ComingSoonTranslation;
+  onSuccess?: () => void;
 };
-
 export default function ComingSoonEmail({
   current,
+  onSuccess,
 }: Props) {
 
   const [email, setEmail] =
@@ -96,7 +97,9 @@ export default function ComingSoonEmail({
     setSuccess(true);
 
     setEmail("");
-
+    
+    onSuccess?.();
+    
     confetti({
 
       particleCount: 180,
