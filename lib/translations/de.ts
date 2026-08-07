@@ -245,7 +245,56 @@ export const de = {
       ctaButton: '🚀 Spiel erstellen',
       copyright: '© 2026 MegaClick. Alle Rechte vorbehalten.',
       builtWith: 'Erstellt mit ❤️ und Next.js'
-    }
+    },
+
+  comingSoon: {
+    badge: "Website im Aufbau",
+
+    title1: "Etwas Großartiges",
+
+    highlight: "kommt bald",
+
+    description:
+      "MegaClick ist fast fertig. Hinterlasse deine E-Mail-Adresse und wir informieren dich zum Start.",
+
+    emailPlaceholder: "E-Mail-Adresse eingeben",
+
+    notifyButton: "🚀 Benachrichtige mich",
+
+    loading: "Wird eingetragen...",
+
+    successTitle: "✅ Du bist auf der Liste!",
+
+    successText:
+      "Wir benachrichtigen dich, sobald MegaClick startet.",
+
+    emptyEmail:
+      "Bitte gib deine E-Mail-Adresse ein.",
+
+    invalidEmail:
+      "Ungültige E-Mail-Adresse.",
+
+    duplicate:
+      "Du stehst bereits auf der Warteliste.",
+
+    error:
+      "Etwas ist schiefgelaufen.",
+
+    features: [
+      {
+        title: "KI-gestützt",
+        text: "Erstelle Spiele in Sekunden mit KI."
+      },
+      {
+        title: "Funktioniert überall",
+        text: "Desktop, Tablet und Smartphone."
+      },
+      {
+        title: "20 Sprachen",
+        text: "Für Nutzer auf der ganzen Welt entwickelt."
+      }
+    ]
+  }
   };
   
   export type Translation = typeof de;
