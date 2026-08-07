@@ -351,7 +351,7 @@ export const en = {
       "🎉 Thank you!",
 
     surveyThanksText:
-      "Your feedback will directly influence MegaClick's development."
+      "Your feedback will directly influence MegaClick's development.",
 
     features: [
       {
