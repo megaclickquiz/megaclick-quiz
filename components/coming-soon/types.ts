@@ -1,4 +1,8 @@
 export type ComingSoonTranslation = {
+  // ========================================
+  // Coming Soon Page
+  // ========================================
+
   badge: string;
 
   title1: string;
@@ -6,6 +10,10 @@ export type ComingSoonTranslation = {
   highlight: string;
 
   description: string;
+
+  // ========================================
+  // Email / Waitlist
+  // ========================================
 
   emailPlaceholder: string;
 
@@ -25,17 +33,29 @@ export type ComingSoonTranslation = {
 
   error: string;
 
+  // ========================================
+  // Survey Invitation
+  // ========================================
+
   surveyInviteTitle: string;
 
   surveyInviteText: string;
 
   surveyButton: string;
 
+  // ========================================
+  // Survey
+  // ========================================
+
   surveyTitle: string;
 
   surveySubtitle: string;
 
   selectOption: string;
+
+  // ========================================
+  // Question 1 — User Type
+  // ========================================
 
   userTypeQuestion: string;
 
@@ -49,12 +69,20 @@ export type ComingSoonTranslation = {
 
   userOther: string;
 
+  // ========================================
+  // Question 2 — Visit Reason
+  // ========================================
+
   visitReasonQuestion: string;
 
   reasonEducation: string;
 
   reasonBusiness: string;
 
+  /*
+   * נשמר כדי לא לשבור תרגומים/קוד קיים
+   * שמשתמש בו במקומות אחרים.
+   */
   reasonFamily: string;
 
   reasonEvents: string;
@@ -65,6 +93,10 @@ export type ComingSoonTranslation = {
 
   reasonOther: string;
 
+  // ========================================
+  // Question 3 — Usage Frequency
+  // ========================================
+
   usageQuestion: string;
 
   daily: string;
@@ -74,6 +106,17 @@ export type ComingSoonTranslation = {
   monthly: string;
 
   rarely: string;
+
+  // ========================================
+  // Legacy Survey Fields
+  // ========================================
+  /*
+   * נשארים בכוונה.
+   *
+   * הם כרגע לא נמצאים בסקר החדש,
+   * אבל אין סיבה למחוק אותם מה-type
+   * אם יש תרגומים/קוד ישן שמשתמש בהם.
+   */
 
   recommendQuestion: string;
 
@@ -95,7 +138,29 @@ export type ComingSoonTranslation = {
 
   launchWhenReady: string;
 
+  // ========================================
+  // Question 4 — Favorite Feature
+  // ========================================
+
+  featureQuestion: string;
+
+  featureAI: string;
+
+  featureQR: string;
+
+  featureIVR: string;
+
+  featureDocuments: string;
+
+  featureManual: string;
+
+  // ========================================
+  // Question 5 — Expected Price
+  // ========================================
+
   priceQuestion: string;
+
+  priceHint: string;
 
   priceFree: string;
 
@@ -109,15 +174,27 @@ export type ComingSoonTranslation = {
 
   price100: string;
 
+  // ========================================
+  // Question 6 — Biggest Need
+  // ========================================
+
   needQuestion: string;
 
   needPlaceholder: string;
+
+  // ========================================
+  // Survey Submission
+  // ========================================
 
   sendSurvey: string;
 
   surveyThanksTitle: string;
 
   surveyThanksText: string;
+
+  // ========================================
+  // Coming Soon Feature Cards
+  // ========================================
 
   features: {
     title: string;

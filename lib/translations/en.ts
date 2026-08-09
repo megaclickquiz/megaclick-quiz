@@ -241,119 +241,253 @@ export const en = {
   },
 
   comingSoon: {
+    // ========================================
+    // Coming Soon Page
+    // ========================================
+  
     badge: "Website Under Development",
-
+  
     title1: "Something Amazing",
-
+  
     highlight: "is Coming Soon",
-
+  
     description:
       "MegaClick is almost ready. Leave your email and we'll notify you on launch day.",
-
+  
+    // ========================================
+    // Email / Waitlist
+    // ========================================
+  
     emailPlaceholder: "Enter your email",
-
+  
     notifyButton: "🚀 Notify Me",
-
+  
     loading: "Joining...",
-
-    successTitle: "✅ You're on the list!",
-
+  
+    successTitle:
+      "✅ You're on the list!",
+  
     successText:
       "We'll notify you as soon as MegaClick launches.",
-
+  
     emptyEmail:
       "Please enter your email.",
-
+  
     invalidEmail:
       "Invalid email address.",
-
+  
     duplicate:
       "You're already on the waiting list.",
-
+  
     error:
       "Something went wrong.",
-
+  
+    // ========================================
+    // Survey Invitation
+    // ========================================
+  
     surveyInviteTitle:
       "One more small favor? 🙏",
-
+  
     surveyInviteText:
       "A 1-minute survey will help us build exactly what people want.",
-
+  
     surveyButton:
       "Take the Survey",
-
+  
+    // ========================================
+    // Survey
+    // ========================================
+  
     surveyTitle:
       "Help Shape MegaClick",
-
+  
     surveySubtitle:
       "Answer a few quick questions so we can build the best possible platform.",
-
-    userTypeQuestion:
-      "Who are you?",
-
-    usageQuestion:
-      "How often do you think you'll use MegaClick?",
-
-    recommendQuestion:
-      "Would you recommend MegaClick if you liked it?",
-
-    launchQuestion:
-      "When do you think MegaClick should launch?",
-
-    priceQuestion:
-      "How much would you be willing to pay?",
-
-    needQuestion:
-      "What's the biggest thing you would like MegaClick to help you with?",
-
+  
     selectOption:
       "Select...",
-
+  
+    // ========================================
+    // Question 1 — User Type
+    // ========================================
+  
+    userTypeQuestion:
+      "Who are you?",
+  
     userTeacher:
       "Teacher",
-
+  
     userStudent:
       "Student",
-
+  
     userBusiness:
       "Business",
-
+  
     userParent:
       "Parent",
-
+  
     userOther:
       "Other",
-
+  
+    // ========================================
+    // Question 2 — Visit Reason
+    // ========================================
+  
+    visitReasonQuestion:
+      "What would you mainly use MegaClick for?",
+  
+    reasonEducation:
+      "Education and teaching",
+  
+    reasonBusiness:
+      "Business and training",
+  
+    reasonFamily:
+      "Family and personal use",
+  
+    reasonEvents:
+      "Events and conferences",
+  
+    reasonMarketing:
+      "Marketing and engagement",
+  
+    reasonCurious:
+      "I'm just curious",
+  
+    reasonOther:
+      "Other",
+  
+    // ========================================
+    // Question 3 — Usage Frequency
+    // ========================================
+  
+    usageQuestion:
+      "How often do you think you'll use MegaClick?",
+  
     daily:
       "Every day",
-
+  
     weekly:
       "Every week",
-
+  
     monthly:
       "Every month",
-
+  
     rarely:
       "Only occasionally",
-
+  
+    // ========================================
+    // Legacy Survey Fields
+    // ========================================
+  
+    recommendQuestion:
+      "Would you recommend MegaClick if you liked it?",
+  
     yes:
       "Definitely",
-
+  
     maybe:
       "Maybe",
-
+  
     no:
       "Probably not",
-
+  
+    launchQuestion:
+      "When do you think MegaClick should launch?",
+  
+    launchASAP:
+      "As soon as possible",
+  
+    launch1Month:
+      "Within 1 month",
+  
+    launch3Months:
+      "Within 3 months",
+  
+    launch6Months:
+      "Within 6 months",
+  
+    launchWhenReady:
+      "Whenever it's ready",
+  
+    // ========================================
+    // Question 4 — Favorite Feature
+    // ========================================
+  
+    featureQuestion:
+      "Which MegaClick feature interests you the most?",
+  
+    featureAI:
+      "AI Game Generator",
+  
+    featureQR:
+      "QR Code Joining",
+  
+    featureIVR:
+      "Phone (IVR)",
+  
+    featureDocuments:
+      "Generate games from Word / PDF",
+  
+    featureManual:
+      "Manual Game Builder",
+  
+    // ========================================
+    // Question 5 — Expected Price
+    // ========================================
+  
+    priceQuestion:
+      "How much would you be willing to pay for MegaClick?",
+  
+    priceHint:
+      "Your answer helps us understand what pricing would feel fair and accessible.",
+  
+    priceFree:
+      "I'd only use it if it's free",
+  
+    price5:
+      "$5 per month",
+  
+    price10:
+      "$10 per month",
+  
+    price20:
+      "$20 per month",
+  
+    price50:
+      "$50 per month",
+  
+    price100:
+      "$100+ per month",
+  
+    // ========================================
+    // Question 6 — Biggest Need
+    // ========================================
+  
+    needQuestion:
+      "What's the biggest thing you would like MegaClick to help you with?",
+  
+    needPlaceholder:
+      "Tell us what would make MegaClick really useful for you...",
+  
+    // ========================================
+    // Survey Submission
+    // ========================================
+  
     sendSurvey:
       "Submit Survey",
-
+  
     surveyThanksTitle:
       "🎉 Thank you!",
-
+  
     surveyThanksText:
       "Your feedback will directly influence MegaClick's development.",
-
+  
+    // ========================================
+    // Coming Soon Feature Cards
+    // ========================================
+  
     features: [
       {
         title: "AI Powered",
@@ -369,7 +503,6 @@ export const en = {
       }
     ]
   },
-
   demoComingSoon: {
     badge: "Interactive Demo",
 

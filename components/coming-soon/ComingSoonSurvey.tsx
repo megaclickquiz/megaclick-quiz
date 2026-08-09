@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, ChevronDown } from "lucide-react";
+import { ChevronDown, Check, Sparkles } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
 
@@ -13,13 +13,15 @@ type Props = {
   email: string;
 };
 
+type Option = {
+  value: string;
+  label: string;
+};
+
 type CustomSelectProps = {
   value: string;
   placeholder: string;
-  options: {
-    value: string;
-    label: string;
-  }[];
+  options: Option[];
   onChange: (value: string) => void;
 };
 
@@ -35,15 +37,8 @@ function CustomSelect({
     (option) => option.value === value
   );
 
-  function handleSelect(optionValue: string) {
-    onChange(optionValue);
-    setOpen(false);
-  }
-
   return (
     <div className="relative">
-      {/* Trigger */}
-
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
@@ -57,12 +52,12 @@ function CustomSelect({
           px-4
           py-4
           text-left
-          outline-none
           transition-all
           duration-200
+          outline-none
           ${
             open
-              ? "border-cyan-400/60 bg-white/[0.08] shadow-[0_0_0_3px_rgba(34,211,238,0.08)]"
+              ? "border-cyan-400/50 bg-white/[0.08] shadow-[0_0_30px_rgba(34,211,238,0.08)]"
               : "border-white/10 bg-white/[0.04] hover:border-white/20 hover:bg-white/[0.06]"
           }
         `}
@@ -74,7 +69,7 @@ function CustomSelect({
               : "text-white/40"
           }
         >
-          {selectedOption?.label || placeholder}
+          {selectedOption?.label ?? placeholder}
         </span>
 
         <ChevronDown
@@ -89,88 +84,92 @@ function CustomSelect({
         />
       </button>
 
-      {/* Dropdown */}
-
       <AnimatePresence>
         {open && (
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: -6,
-              scale: 0.98,
-            }}
-            animate={{
-              opacity: 1,
-              y: 6,
-              scale: 1,
-            }}
-            exit={{
-              opacity: 0,
-              y: -4,
-              scale: 0.98,
-            }}
-            transition={{
-              duration: 0.15,
-            }}
-            className="
-              absolute
-              left-0
-              right-0
-              top-full
-              z-50
-              overflow-hidden
-              rounded-2xl
-              border
-              border-white/10
-              bg-slate-900/95
-              p-1.5
-              shadow-2xl
-              shadow-black/50
-              backdrop-blur-2xl
-            "
-          >
-            {options.map((option) => {
-              const selected =
-                option.value === value;
+          <>
+            <div
+              className="fixed inset-0 z-40"
+              onClick={() => setOpen(false)}
+            />
 
-              return (
-                <button
-                  key={option.value}
-                  type="button"
-                  onClick={() =>
-                    handleSelect(option.value)
-                  }
-                  className={`
-                    flex
-                    w-full
-                    items-center
-                    justify-between
-                    rounded-xl
-                    px-4
-                    py-3
-                    text-left
-                    text-sm
-                    transition-all
-                    duration-150
-                    ${
-                      selected
-                        ? "bg-gradient-to-r from-indigo-500/20 via-purple-500/15 to-cyan-400/10 text-white"
-                        : "text-white/70 hover:bg-white/[0.07] hover:text-white"
-                    }
-                  `}
-                >
-                  <span>{option.label}</span>
+            <motion.div
+              initial={{
+                opacity: 0,
+                y: -8,
+                scale: 0.98,
+              }}
+              animate={{
+                opacity: 1,
+                y: 4,
+                scale: 1,
+              }}
+              exit={{
+                opacity: 0,
+                y: -8,
+                scale: 0.98,
+              }}
+              transition={{
+                duration: 0.15,
+              }}
+              className="
+                absolute
+                left-0
+                right-0
+                z-50
+                overflow-hidden
+                rounded-2xl
+                border
+                border-white/10
+                bg-slate-900/95
+                p-1.5
+                shadow-2xl
+                shadow-black/40
+                backdrop-blur-2xl
+              "
+            >
+              {options.map((option) => {
+                const selected =
+                  option.value === value;
 
-                  {selected && (
-                    <Check
-                      size={17}
-                      className="text-cyan-300"
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </motion.div>
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onClick={() => {
+                      onChange(option.value);
+                      setOpen(false);
+                    }}
+                    className={`
+                      flex
+                      w-full
+                      items-center
+                      justify-between
+                      rounded-xl
+                      px-4
+                      py-3
+                      text-left
+                      text-sm
+                      transition-colors
+                      ${
+                        selected
+                          ? "bg-cyan-400/10 text-cyan-300"
+                          : "text-white/80 hover:bg-white/[0.07] hover:text-white"
+                      }
+                    `}
+                  >
+                    <span>{option.label}</span>
+
+                    {selected && (
+                      <Check
+                        size={17}
+                        className="text-cyan-300"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </div>
@@ -192,8 +191,7 @@ export default function ComingSoonSurvey({
       user_type: "",
       visit_reason: "",
       usage_frequency: "",
-      recommendation: "",
-      expected_launch: "",
+      favorite_feature: "",
       expected_price: "",
       biggest_need: "",
     });
@@ -208,8 +206,137 @@ export default function ComingSoonSurvey({
     }));
   }
 
+  const userTypeOptions: Option[] = [
+    {
+      value: "teacher",
+      label: current.userTeacher,
+    },
+    {
+      value: "student",
+      label: current.userStudent,
+    },
+    {
+      value: "business",
+      label: current.userBusiness,
+    },
+    {
+      value: "parent",
+      label: current.userParent,
+    },
+    {
+      value: "other",
+      label: current.userOther,
+    },
+  ];
+
+  const visitReasonOptions: Option[] = [
+    {
+      value: "education",
+      label: current.reasonEducation,
+    },
+    {
+      value: "business",
+      label: current.reasonBusiness,
+    },
+    {
+      value: "events",
+      label: current.reasonEvents,
+    },
+    {
+      value: "marketing",
+      label: current.reasonMarketing,
+    },
+    {
+      value: "curious",
+      label: current.reasonCurious,
+    },
+    {
+      value: "other",
+      label: current.reasonOther,
+    },
+  ];
+
+  const usageOptions: Option[] = [
+    {
+      value: "daily",
+      label: current.daily,
+    },
+    {
+      value: "weekly",
+      label: current.weekly,
+    },
+    {
+      value: "monthly",
+      label: current.monthly,
+    },
+    {
+      value: "rarely",
+      label: current.rarely,
+    },
+  ];
+
+  const featureOptions: Option[] = [
+    {
+      value: "ai",
+      label: current.featureAI,
+    },
+    {
+      value: "qr",
+      label: current.featureQR,
+    },
+    {
+      value: "ivr",
+      label: current.featureIVR,
+    },
+    {
+      value: "documents",
+      label: current.featureDocuments,
+    },
+    {
+      value: "manual",
+      label: current.featureManual,
+    },
+  ];
+
+  const priceOptions: Option[] = [
+    {
+      value: "free",
+      label: current.priceFree,
+    },
+    {
+      value: "5",
+      label: current.price5,
+    },
+    {
+      value: "10",
+      label: current.price10,
+    },
+    {
+      value: "20",
+      label: current.price20,
+    },
+    {
+      value: "50",
+      label: current.price50,
+    },
+    {
+      value: "100+",
+      label: current.price100,
+    },
+  ];
+
+  const isComplete =
+    answers.user_type &&
+    answers.visit_reason &&
+    answers.usage_frequency &&
+    answers.favorite_feature &&
+    answers.expected_price &&
+    answers.biggest_need.trim();
+
   async function submitSurvey() {
-    if (loading || done) return;
+    if (loading || done || !isComplete) {
+      return;
+    }
 
     setLoading(true);
 
@@ -221,39 +348,40 @@ export default function ComingSoonSurvey({
             email,
 
             user_type:
-              answers.user_type || null,
+              answers.user_type,
 
             visit_reason:
-              answers.visit_reason || null,
+              answers.visit_reason,
 
             usage_frequency:
-              answers.usage_frequency || null,
+              answers.usage_frequency,
 
-            recommendation:
-              answers.recommendation || null,
-
-            expected_launch:
-              answers.expected_launch || null,
+            favorite_feature:
+              answers.favorite_feature,
 
             expected_price:
-              answers.expected_price || null,
+              answers.expected_price,
 
             biggest_need:
-              answers.biggest_need.trim() ||
-              null,
+              answers.biggest_need.trim(),
           });
 
       if (error) {
         console.error(
-          "Coming soon survey error:",
+          "Coming Soon survey error:",
           error
         );
+
+        /*
+         * גם אם Supabase נכשל,
+         * לא משאירים את המשתמש תקוע.
+         */
       }
 
       setDone(true);
     } catch (error) {
       console.error(
-        "Coming soon survey unexpected error:",
+        "Coming Soon survey unexpected error:",
         error
       );
 
@@ -291,10 +419,11 @@ export default function ComingSoonSurvey({
       {/* Header */}
 
       <div className="mb-10 text-center">
+
         <div
           className="
             mx-auto
-            mb-4
+            mb-5
             flex
             h-12
             w-12
@@ -308,270 +437,148 @@ export default function ComingSoonSurvey({
             to-purple-500/20
           "
         >
-          <span className="text-xl">
-            💡
-          </span>
+          <Sparkles
+            size={21}
+            className="text-cyan-300"
+          />
         </div>
 
-        <h2 className="text-2xl font-black sm:text-3xl">
+        <h2
+          className="
+            text-2xl
+            font-black
+            tracking-tight
+            text-white
+            sm:text-3xl
+          "
+        >
           {current.surveyTitle}
         </h2>
 
-        <p className="mx-auto mt-3 max-w-xl text-sm text-gray-400 sm:text-base">
+        <p
+          className="
+            mx-auto
+            mt-3
+            max-w-xl
+            text-sm
+            leading-6
+            text-white/45
+            sm:text-base
+          "
+        >
           {current.surveySubtitle}
         </p>
+
       </div>
 
       {/* Question 1 */}
 
-      <div className="relative z-[70] mb-7">
-        <label className="mb-3 block font-semibold text-white">
+      <div className="mb-7">
+        <label className="mb-3 block text-sm font-semibold text-white/90">
           {current.userTypeQuestion}
         </label>
 
         <CustomSelect
           value={answers.user_type}
           placeholder={current.selectOption}
+          options={userTypeOptions}
           onChange={(value) =>
             updateAnswer(
               "user_type",
               value
             )
           }
-          options={[
-            {
-              value: "teacher",
-              label: current.userTeacher,
-            },
-            {
-              value: "student",
-              label: current.userStudent,
-            },
-            {
-              value: "business",
-              label: current.userBusiness,
-            },
-            {
-              value: "parent",
-              label: current.userParent,
-            },
-            {
-              value: "other",
-              label: current.userOther,
-            },
-          ]}
         />
       </div>
 
       {/* Question 2 */}
 
-      <div className="relative z-[60] mb-7">
-        <label className="mb-3 block font-semibold text-white">
+      <div className="mb-7">
+        <label className="mb-3 block text-sm font-semibold text-white/90">
           {current.visitReasonQuestion}
         </label>
 
         <CustomSelect
           value={answers.visit_reason}
           placeholder={current.selectOption}
+          options={visitReasonOptions}
           onChange={(value) =>
             updateAnswer(
               "visit_reason",
               value
             )
           }
-          options={[
-            {
-              value: "education",
-              label: current.reasonEducation,
-            },
-            {
-              value: "business",
-              label: current.reasonBusiness,
-            },
-            {
-              value: "family",
-              label: current.reasonFamily,
-            },
-            {
-              value: "events",
-              label: current.reasonEvents,
-            },
-            {
-              value: "marketing",
-              label: current.reasonMarketing,
-            },
-            {
-              value: "curious",
-              label: current.reasonCurious,
-            },
-            {
-              value: "other",
-              label: current.reasonOther,
-            },
-          ]}
         />
       </div>
 
       {/* Question 3 */}
 
-      <div className="relative z-[50] mb-7">
-        <label className="mb-3 block font-semibold text-white">
+      <div className="mb-7">
+        <label className="mb-3 block text-sm font-semibold text-white/90">
           {current.usageQuestion}
         </label>
 
         <CustomSelect
           value={answers.usage_frequency}
           placeholder={current.selectOption}
+          options={usageOptions}
           onChange={(value) =>
             updateAnswer(
               "usage_frequency",
               value
             )
           }
-          options={[
-            {
-              value: "daily",
-              label: current.daily,
-            },
-            {
-              value: "weekly",
-              label: current.weekly,
-            },
-            {
-              value: "monthly",
-              label: current.monthly,
-            },
-            {
-              value: "rarely",
-              label: current.rarely,
-            },
-          ]}
         />
       </div>
 
       {/* Question 4 */}
 
-      <div className="relative z-[40] mb-7">
-        <label className="mb-3 block font-semibold text-white">
-          {current.recommendQuestion}
+      <div className="mb-7">
+        <label className="mb-3 block text-sm font-semibold text-white/90">
+          {current.featureQuestion}
         </label>
 
         <CustomSelect
-          value={answers.recommendation}
+          value={answers.favorite_feature}
           placeholder={current.selectOption}
+          options={featureOptions}
           onChange={(value) =>
             updateAnswer(
-              "recommendation",
+              "favorite_feature",
               value
             )
           }
-          options={[
-            {
-              value: "yes",
-              label: current.yes,
-            },
-            {
-              value: "maybe",
-              label: current.maybe,
-            },
-            {
-              value: "no",
-              label: current.no,
-            },
-          ]}
         />
       </div>
 
-      {/* Question 5 */}
+      {/* Question 5 — PRICE */}
 
-      <div className="relative z-[30] mb-7">
-        <label className="mb-3 block font-semibold text-white">
-          {current.launchQuestion}
-        </label>
-
-        <CustomSelect
-          value={answers.expected_launch}
-          placeholder={current.selectOption}
-          onChange={(value) =>
-            updateAnswer(
-              "expected_launch",
-              value
-            )
-          }
-          options={[
-            {
-              value: "asap",
-              label: current.launchASAP,
-            },
-            {
-              value: "1month",
-              label: current.launch1Month,
-            },
-            {
-              value: "3months",
-              label: current.launch3Months,
-            },
-            {
-              value: "6months",
-              label: current.launch6Months,
-            },
-            {
-              value: "ready",
-              label: current.launchWhenReady,
-            },
-          ]}
-        />
-      </div>
-
-      {/* Question 6 */}
-
-      <div className="relative z-[20] mb-7">
-        <label className="mb-3 block font-semibold text-white">
+      <div className="mb-7">
+        <label className="mb-3 block text-sm font-semibold text-white/90">
           {current.priceQuestion}
         </label>
 
         <CustomSelect
           value={answers.expected_price}
           placeholder={current.selectOption}
+          options={priceOptions}
           onChange={(value) =>
             updateAnswer(
               "expected_price",
               value
             )
           }
-          options={[
-            {
-              value: "free",
-              label: current.priceFree,
-            },
-            {
-              value: "5",
-              label: current.price5,
-            },
-            {
-              value: "10",
-              label: current.price10,
-            },
-            {
-              value: "20",
-              label: current.price20,
-            },
-            {
-              value: "50",
-              label: current.price50,
-            },
-            {
-              value: "100+",
-              label: current.price100,
-            },
-          ]}
         />
+
+        <p className="mt-2 text-xs text-white/30">
+          {current.priceHint}
+        </p>
       </div>
 
-      {/* Question 7 */}
+      {/* Question 6 */}
 
       <div className="mb-8">
-        <label className="mb-3 block font-semibold text-white">
+        <label className="mb-3 block text-sm font-semibold text-white/90">
           {current.needQuestion}
         </label>
 
@@ -596,13 +603,14 @@ export default function ComingSoonSurvey({
             bg-white/[0.04]
             px-4
             py-4
+            text-sm
             text-white
             outline-none
             transition-all
-            placeholder:text-white/30
+            placeholder:text-white/25
             focus:border-cyan-400/50
             focus:bg-white/[0.06]
-            focus:shadow-[0_0_0_3px_rgba(34,211,238,0.06)]
+            focus:shadow-[0_0_30px_rgba(34,211,238,0.06)]
           "
         />
       </div>
@@ -613,7 +621,9 @@ export default function ComingSoonSurvey({
         <button
           type="button"
           onClick={submitSurvey}
-          disabled={loading}
+          disabled={
+            loading || !isComplete
+          }
           className="
             w-full
             rounded-2xl
@@ -631,7 +641,8 @@ export default function ComingSoonSurvey({
             hover:scale-[1.01]
             hover:shadow-purple-500/20
             disabled:cursor-not-allowed
-            disabled:opacity-60
+            disabled:opacity-40
+            disabled:hover:scale-100
           "
         >
           {loading
