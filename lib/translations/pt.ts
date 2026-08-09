@@ -386,7 +386,25 @@ export const pt = {
         "text": "Esteja entre as primeiras pessoas a experimentar a demonstração."
       }
     ]
-  }
+  },
+  consent: {
+    title: "Antes de continuar",
+    body: "A MegaClick utiliza tecnologias essenciais para operar o site. Tecnologias opcionais, como análise, preferências e marketing, são ativadas apenas de acordo com as suas escolhas.",
+    acceptAll: "Aceitar tudo",
+    rejectOptional: "Rejeitar opcionais",
+    manage: "Gerenciar preferências",
+    save: "Salvar escolhas",
+    analytics: "Análise",
+    preferences: "Preferências",
+    marketing: "Marketing",
+    essential: "Essenciais",
+    alwaysActive: "Sempre ativas",
+    documents: "Documentos",
+    terms: "Termos de Uso",
+    privacy: "Política de Privacidade",
+    cookies: "Política de Cookies",
+    settings: "Configurações de privacidade",
+  },
 };
 
 export type Translation = typeof pt;

@@ -386,7 +386,25 @@ export const ar = {
         "text": "كن من أوائل الأشخاص الذين جربوا العرض التوضيحي."
       }
     ]
-  }
+  },
+  consent: {
+    title: "قبل المتابعة",
+    body: "تستخدم MegaClick تقنيات أساسية لتشغيل الموقع. يتم تفعيل التقنيات الاختيارية مثل التحليلات والتفضيلات والتسويق وفقًا لاختياراتك فقط.",
+    acceptAll: "قبول الكل",
+    rejectOptional: "رفض الاختيارية",
+    manage: "إدارة التفضيلات",
+    save: "حفظ الاختيارات",
+    analytics: "التحليلات",
+    preferences: "التفضيلات",
+    marketing: "التسويق",
+    essential: "أساسية",
+    alwaysActive: "نشطة دائمًا",
+    documents: "المستندات",
+    terms: "شروط الاستخدام",
+    privacy: "سياسة الخصوصية",
+    cookies: "سياسة ملفات تعريف الارتباط",
+    settings: "إعدادات الخصوصية",
+  },
 };
 
 export type Translation = typeof ar;

@@ -671,6 +671,24 @@ export const en = {
       }
     ]
   },
+  consent: {
+    title: "Before you continue",
+    body: "MegaClick uses essential technologies to operate the website. Optional technologies such as analytics, preferences and marketing are enabled only according to your choices.",
+    acceptAll: "Accept all",
+    rejectOptional: "Reject optional",
+    manage: "Manage preferences",
+    save: "Save choices",
+    analytics: "Analytics",
+    preferences: "Preferences",
+    marketing: "Marketing",
+    essential: "Essential",
+    alwaysActive: "Always active",
+    documents: "Documents",
+    terms: "Terms of Use",
+    privacy: "Privacy Policy",
+    cookies: "Cookie Policy",
+    settings: "Privacy settings",
+  },
 };
 
 export type Translation = typeof en;

@@ -386,7 +386,25 @@ export const he = {
         "text": "היה בין האנשים הראשונים לנסות את ההדגמה."
       }
     ]
-  }
+  },
+  consent: {
+    title: "לפני שנמשיך",
+    body: "MegaClick משתמשת בטכנולוגיות חיוניות להפעלת האתר. טכנולוגיות נוספות, כגון מדידה, העדפות ושיווק, יופעלו רק בהתאם לבחירות שלך.",
+    acceptAll: "אישור הכל",
+    rejectOptional: "דחיית אופציונליות",
+    manage: "ניהול העדפות",
+    save: "שמירת הבחירה",
+    analytics: "מדידה וניתוח",
+    preferences: "העדפות",
+    marketing: "שיווק ופרסום",
+    essential: "חיוניות",
+    alwaysActive: "פעילות תמיד",
+    documents: "מסמכים",
+    terms: "תנאי שימוש",
+    privacy: "מדיניות פרטיות",
+    cookies: "מדיניות עוגיות",
+    settings: "הגדרות פרטיות",
+  },
 };
 
 export type Translation = typeof he;

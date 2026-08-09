@@ -386,7 +386,25 @@ export const tr = {
         "text": "Demoyu deneyen ilk kişilerden biri olun."
       }
     ]
-  }
+  },
+  consent: {
+    title: "Devam etmeden önce",
+    body: "MegaClick web sitesini çalıştırmak için gerekli teknolojileri kullanır. Analiz, tercihler ve pazarlama gibi isteğe bağlı teknolojiler yalnızca seçimlerinize göre etkinleştirilir.",
+    acceptAll: "Tümünü kabul et",
+    rejectOptional: "İsteğe bağlı olanları reddet",
+    manage: "Tercihleri yönet",
+    save: "Seçimleri kaydet",
+    analytics: "Analiz",
+    preferences: "Tercihler",
+    marketing: "Pazarlama",
+    essential: "Gerekli",
+    alwaysActive: "Her zaman etkin",
+    documents: "Belgeler",
+    terms: "Kullanım Koşulları",
+    privacy: "Gizlilik Politikası",
+    cookies: "Çerez Politikası",
+    settings: "Gizlilik ayarları",
+  },
 };
 
 export type Translation = typeof tr;

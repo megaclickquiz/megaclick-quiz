@@ -386,7 +386,25 @@ export const ja = {
         "text": "デモを最初に試してみましょう。"
       }
     ]
-  }
+  },
+  consent: {
+    title: "続行する前に",
+    body: "MegaClick はウェブサイトの運営に必要な技術を使用しています。分析、設定、マーケティングなどの任意の技術は、お客様の選択に応じてのみ有効になります。",
+    acceptAll: "すべて許可",
+    rejectOptional: "任意項目を拒否",
+    manage: "設定を管理",
+    save: "選択を保存",
+    analytics: "分析",
+    preferences: "設定",
+    marketing: "マーケティング",
+    essential: "必須",
+    alwaysActive: "常に有効",
+    documents: "ドキュメント",
+    terms: "利用規約",
+    privacy: "プライバシーポリシー",
+    cookies: "Cookieポリシー",
+    settings: "プライバシー設定",
+  },
 };
 
 export type Translation = typeof ja;

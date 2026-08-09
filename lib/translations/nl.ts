@@ -386,7 +386,25 @@ export const nl = {
         "text": "Wees een van de eersten die de demo probeert."
       }
     ]
-  }
+  },
+  consent: {
+    title: "Voordat je doorgaat",
+    body: "MegaClick gebruikt essentiële technologieën om de website te laten werken. Optionele technologieën zoals analyse, voorkeuren en marketing worden alleen geactiveerd volgens jouw keuzes.",
+    acceptAll: "Alles accepteren",
+    rejectOptional: "Optionele weigeren",
+    manage: "Voorkeuren beheren",
+    save: "Keuzes opslaan",
+    analytics: "Analyse",
+    preferences: "Voorkeuren",
+    marketing: "Marketing",
+    essential: "Essentieel",
+    alwaysActive: "Altijd actief",
+    documents: "Documenten",
+    terms: "Gebruiksvoorwaarden",
+    privacy: "Privacybeleid",
+    cookies: "Cookiebeleid",
+    settings: "Privacy-instellingen",
+  },
 };
 
 export type Translation = typeof nl;

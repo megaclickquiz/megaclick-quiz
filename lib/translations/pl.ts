@@ -386,7 +386,25 @@ export const pl = {
         "text": "Bądź jedną z pierwszych osób, które wypróbują wersję demonstracyjną."
       }
     ]
-  }
+  },
+  consent: {
+    title: "Zanim przejdziesz dalej",
+    body: "MegaClick używa niezbędnych technologii do działania strony. Opcjonalne technologie, takie jak analityka, preferencje i marketing, są aktywowane wyłącznie zgodnie z Twoim wyborem.",
+    acceptAll: "Akceptuj wszystko",
+    rejectOptional: "Odrzuć opcjonalne",
+    manage: "Zarządzaj preferencjami",
+    save: "Zapisz wybór",
+    analytics: "Analityka",
+    preferences: "Preferencje",
+    marketing: "Marketing",
+    essential: "Niezbędne",
+    alwaysActive: "Zawsze aktywne",
+    documents: "Dokumenty",
+    terms: "Warunki korzystania",
+    privacy: "Polityka prywatności",
+    cookies: "Polityka plików cookie",
+    settings: "Ustawienia prywatności",
+  },
 };
 
 export type Translation = typeof pl;

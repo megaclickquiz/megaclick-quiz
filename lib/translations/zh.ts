@@ -386,7 +386,25 @@ export const zh = {
         "text": "成为第一批尝试演示的人之一。"
       }
     ]
-  }
+  },
+  consent: {
+    title: "继续之前",
+    body: "MegaClick 使用网站运行所需的必要技术。分析、偏好设置和营销等可选技术仅会根据您的选择启用。",
+    acceptAll: "全部接受",
+    rejectOptional: "拒绝可选项",
+    manage: "管理偏好设置",
+    save: "保存选择",
+    analytics: "分析",
+    preferences: "偏好设置",
+    marketing: "营销",
+    essential: "必要",
+    alwaysActive: "始终启用",
+    documents: "文档",
+    terms: "使用条款",
+    privacy: "隐私政策",
+    cookies: "Cookie 政策",
+    settings: "隐私设置",
+  },
 };
 
 export type Translation = typeof zh;

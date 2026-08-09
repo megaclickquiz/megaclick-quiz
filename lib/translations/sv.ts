@@ -386,7 +386,25 @@ export const sv = {
         "text": "Var bland de första att testa demon."
       }
     ]
-  }
+  },
+  consent: {
+    title: "Innan du fortsätter",
+    body: "MegaClick använder nödvändiga tekniker för att driva webbplatsen. Valfria tekniker som analys, inställningar och marknadsföring aktiveras endast enligt dina val.",
+    acceptAll: "Acceptera alla",
+    rejectOptional: "Avvisa valfria",
+    manage: "Hantera inställningar",
+    save: "Spara val",
+    analytics: "Analys",
+    preferences: "Inställningar",
+    marketing: "Marknadsföring",
+    essential: "Nödvändiga",
+    alwaysActive: "Alltid aktiva",
+    documents: "Dokument",
+    terms: "Användarvillkor",
+    privacy: "Integritetspolicy",
+    cookies: "Cookiepolicy",
+    settings: "Integritetsinställningar",
+  },
 };
 
 export type Translation = typeof sv;

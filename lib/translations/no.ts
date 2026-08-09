@@ -386,7 +386,25 @@ export const no = {
         "text": "Vær blant de første som prøver demoen."
       }
     ]
-  }
+  },
+  consent: {
+    title: "Før du fortsetter",
+    body: "MegaClick bruker nødvendige teknologier for å drive nettstedet. Valgfrie teknologier som analyse, preferanser og markedsføring aktiveres bare etter dine valg.",
+    acceptAll: "Godta alle",
+    rejectOptional: "Avvis valgfrie",
+    manage: "Administrer preferanser",
+    save: "Lagre valg",
+    analytics: "Analyse",
+    preferences: "Preferanser",
+    marketing: "Markedsføring",
+    essential: "Nødvendige",
+    alwaysActive: "Alltid aktive",
+    documents: "Dokumenter",
+    terms: "Bruksvilkår",
+    privacy: "Personvernerklæring",
+    cookies: "Retningslinjer for informasjonskapsler",
+    settings: "Personverninnstillinger",
+  },
 };
 
 export type Translation = typeof no;
