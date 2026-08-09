@@ -8,14 +8,17 @@ import { Mail } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
 import type { DemoTranslation } from "./types";
+import type { DemoSurveyAnswers } from "./DemoSurvey";
 
 type Props = {
   current: DemoTranslation;
+  surveyAnswers: DemoSurveyAnswers | null;
   onSuccess?: (email: string) => void;
 };
 
 export default function DemoEmail({
   current,
+  surveyAnswers,
   onSuccess,
 }: Props) {
   const [email, setEmail] = useState("");
@@ -51,18 +54,24 @@ export default function DemoEmail({
     setLoading(true);
 
     try {
-      const { error } =
-        await supabase
-          .from("waitlist")
-          .upsert(
-            {
-              email: normalizedEmail,
-            },
-            {
-              onConflict: "email",
-              ignoreDuplicates: true,
-            }
-          );
+      if (!surveyAnswers) {
+        setError(current.error);
+        return;
+      }
+
+      const { error } = await supabase
+        .from("demo_surveys")
+        .insert({
+          email: normalizedEmail,
+          wanted_demo: surveyAnswers.wanted_demo || null,
+          demo_length: surveyAnswers.demo_length || null,
+          convincing_content: surveyAnswers.convincing_content || null,
+          simplicity: surveyAnswers.simplicity || null,
+          first_feature: surveyAnswers.first_feature || null,
+          comments: surveyAnswers.comments || null,
+          privacy_consent: true,
+          consent_version: "v1",
+        });
 
       if (error) {
         console.error(

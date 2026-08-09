@@ -5,12 +5,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Check, Sparkles } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
+import { getSurveyConsentText } from "@/lib/privacyConsent";
+import { useLanguage } from "@/components/LanguageProvider";
 
 import type { ComingSoonTranslation } from "./types";
 
 type Props = {
   current: ComingSoonTranslation;
   email: string;
+  language: string;
 };
 
 type Option = {
@@ -179,12 +182,17 @@ function CustomSelect({
 export default function ComingSoonSurvey({
   current,
   email,
+  language,
 }: Props) {
+  const consentText = getSurveyConsentText(language);
+
   const [loading, setLoading] =
     useState(false);
 
   const [done, setDone] =
     useState(false);
+
+  const [privacyConsent, setPrivacyConsent] = useState(false);
 
   const [answers, setAnswers] =
     useState({
@@ -334,58 +342,34 @@ export default function ComingSoonSurvey({
     answers.biggest_need.trim();
 
   async function submitSurvey() {
-    if (loading || done || !isComplete) {
+    if (loading || done || !isComplete || !privacyConsent) {
       return;
     }
 
     setLoading(true);
 
     try {
-      const { error } =
-        await supabase
-          .from("coming_soon_surveys")
-          .insert({
-            email,
-
-            user_type:
-              answers.user_type,
-
-            visit_reason:
-              answers.visit_reason,
-
-            usage_frequency:
-              answers.usage_frequency,
-
-            favorite_feature:
-              answers.favorite_feature,
-
-            expected_price:
-              answers.expected_price,
-
-            biggest_need:
-              answers.biggest_need.trim(),
-          });
+      const { error } = await supabase.rpc("submit_coming_soon", {
+        p_email: email,
+        p_language: language,
+        p_user_type: answers.user_type,
+        p_visit_reason: answers.visit_reason,
+        p_usage_frequency: answers.usage_frequency,
+        p_favorite_feature: answers.favorite_feature,
+        p_expected_price: answers.expected_price,
+        p_biggest_need: answers.biggest_need.trim(),
+        p_privacy_consent: true,
+        p_consent_version: "v1",
+      });
 
       if (error) {
-        console.error(
-          "Coming Soon survey error:",
-          error
-        );
-
-        /*
-         * גם אם Supabase נכשל,
-         * לא משאירים את המשתמש תקוע.
-         */
+        console.error("Coming Soon survey error:", error);
+        return;
       }
 
       setDone(true);
     } catch (error) {
-      console.error(
-        "Coming Soon survey unexpected error:",
-        error
-      );
-
-      setDone(true);
+      console.error("Coming Soon survey unexpected error:", error);
     } finally {
       setLoading(false);
     }
@@ -615,6 +599,20 @@ export default function ComingSoonSurvey({
         />
       </div>
 
+      {/* Consent */}
+
+      <label className="mb-6 flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+        <input
+          type="checkbox"
+          checked={privacyConsent}
+          onChange={(e) => setPrivacyConsent(e.target.checked)}
+          className="mt-1 h-4 w-4 accent-cyan-400"
+        />
+        <span className="text-sm leading-6 text-white/70">
+          {consentText}
+        </span>
+      </label>
+
       {/* Submit */}
 
       {!done ? (
@@ -622,7 +620,7 @@ export default function ComingSoonSurvey({
           type="button"
           onClick={submitSurvey}
           disabled={
-            loading || !isComplete
+            loading || !isComplete || !privacyConsent
           }
           className="
             w-full

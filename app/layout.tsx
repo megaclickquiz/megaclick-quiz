@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import "./globals.css";
 
 import { LanguageProvider } from "@/components/LanguageProvider";
+import ConsentGate from "@/components/privacy/ConsentGate";
 
 export const metadata: Metadata = {
   title: "MegaClick - משחקים אינטראקטיביים בזמן אמת",
@@ -15,43 +15,14 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const GA_ID =
-    process.env.NEXT_PUBLIC_GA_ID;
-
   return (
     <html lang="he" dir="rtl">
       <body>
-
         <LanguageProvider>
-          {children}
+          <ConsentGate>
+            {children}
+          </ConsentGate>
         </LanguageProvider>
-
-        {GA_ID && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-              strategy="afterInteractive"
-            />
-
-            <Script
-              id="google-analytics"
-              strategy="afterInteractive"
-            >
-              {`
-                window.dataLayer = window.dataLayer || [];
-
-                function gtag(){
-                  dataLayer.push(arguments);
-                }
-
-                gtag('js', new Date());
-
-                gtag('config', '${GA_ID}');
-              `}
-            </Script>
-          </>
-        )}
-
       </body>
     </html>
   );

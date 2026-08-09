@@ -63,6 +63,7 @@ const [email, setEmail] = useState("");
   <ComingSoonSurvey
     current={current}
     email={email}
+    language={language}
   />
 )}
         <ComingSoonFeatures

@@ -3,13 +3,23 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-import { supabase } from "@/lib/supabase";
+import { getSurveyConsentText } from "@/lib/privacyConsent";
+import { useLanguage } from "@/components/LanguageProvider";
 
 import type { DemoTranslation } from "./types";
 
+export type DemoSurveyAnswers = {
+  wanted_demo: string;
+  demo_length: string;
+  convincing_content: string;
+  simplicity: string;
+  first_feature: string;
+  comments: string;
+};
+
 type Props = {
   current: DemoTranslation;
-  onSuccess?: () => void;
+  onSuccess?: (answers: DemoSurveyAnswers) => void;
 };
 
 type SelectOption = {
@@ -181,8 +191,11 @@ export default function DemoSurvey({
   current,
   onSuccess,
 }: Props) {
-  const [loading, setLoading] = useState(false);
+  const { language } = useLanguage();
+  const consentText = getSurveyConsentText(language);
+
   const [done, setDone] = useState(false);
+  const [privacyConsent, setPrivacyConsent] = useState(false);
 
   const [answers, setAnswers] = useState({
     wanted_demo: "",
@@ -203,56 +216,18 @@ export default function DemoSurvey({
     }));
   }
 
-  async function submitSurvey() {
-    if (loading || done) return;
+  function submitSurvey() {
+    if (done || !privacyConsent) return;
 
-    setLoading(true);
-
-    try {
-      const { error } = await supabase
-        .from("demo_surveys")
-        .insert({
-          wanted_demo:
-            answers.wanted_demo || null,
-
-          demo_length:
-            answers.demo_length || null,
-
-          convincing_content:
-            answers.convincing_content || null,
-
-          simplicity:
-            answers.simplicity || null,
-
-          first_feature:
-            answers.first_feature || null,
-
-          comments:
-            answers.comments.trim() || null,
-        });
-
-      if (error) {
-        console.error(
-          "Demo survey error:",
-          error
-        );
-      }
-
-      setDone(true);
-
-      onSuccess?.();
-    } catch (error) {
-      console.error(
-        "Demo survey unexpected error:",
-        error
-      );
-
-      setDone(true);
-
-      onSuccess?.();
-    } finally {
-      setLoading(false);
-    }
+    setDone(true);
+    onSuccess?.({
+      wanted_demo: answers.wanted_demo || "",
+      demo_length: answers.demo_length || "",
+      convincing_content: answers.convincing_content || "",
+      simplicity: answers.simplicity || "",
+      first_feature: answers.first_feature || "",
+      comments: answers.comments.trim(),
+    });
   }
 
   return (
@@ -598,13 +573,27 @@ export default function DemoSurvey({
         />
       </div>
 
+      {/* Consent */}
+
+      <label className="mb-6 flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+        <input
+          type="checkbox"
+          checked={privacyConsent}
+          onChange={(e) => setPrivacyConsent(e.target.checked)}
+          className="mt-1 h-4 w-4 accent-cyan-400"
+        />
+        <span className="text-sm leading-6 text-white/70">
+          {consentText}
+        </span>
+      </label>
+
       {/* Submit */}
 
       {!done ? (
         <button
           type="button"
           onClick={submitSurvey}
-          disabled={loading}
+          disabled={!privacyConsent}
           className="
             w-full
             rounded-2xl
