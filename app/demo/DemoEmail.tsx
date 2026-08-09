@@ -7,7 +7,7 @@ import { Mail } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
 
-import type { demoComingSoon } from "./types";
+import type { DemoTranslation } from "./types";
 
 type Props = {
   current: DemoTranslation;
@@ -18,8 +18,7 @@ export default function DemoEmail({
   current,
   onSuccess,
 }: Props) {
-  const [email, setEmail] =
-    useState("");
+  const [email, setEmail] = useState("");
 
   const [loading, setLoading] =
     useState(false);
@@ -30,142 +29,196 @@ export default function DemoEmail({
   const [error, setError] =
     useState("");
 
-  async function joinWaitlist() {
+  async function submitEmail() {
     setError("");
 
-    if (!email.trim()) {
+    const normalizedEmail =
+      email.trim().toLowerCase();
+
+    if (!normalizedEmail) {
       setError(current.emptyEmail);
       return;
     }
 
-    const regex =
+    const emailRegex =
       /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!regex.test(email)) {
+    if (!emailRegex.test(normalizedEmail)) {
       setError(current.invalidEmail);
       return;
     }
 
     setLoading(true);
 
-    const normalizedEmail =
-      email.trim().toLowerCase();
+    try {
+      const { error } =
+        await supabase
+          .from("waitlist")
+          .upsert(
+            {
+              email: normalizedEmail,
+            },
+            {
+              onConflict: "email",
+              ignoreDuplicates: true,
+            }
+          );
 
-    const { error } =
-      await supabase
-        .from("waitlist")
-        .upsert(
-          {
-            email: normalizedEmail,
-          },
-          {
-            onConflict: "email",
-            ignoreDuplicates: true,
-          }
+      if (error) {
+        console.error(
+          "Demo email error:",
+          error
         );
 
-    setLoading(false);
+        setError(current.error);
+        return;
+      }
 
-    if (error) {
+      setSuccess(true);
+      setEmail("");
+
+      onSuccess?.(normalizedEmail);
+
+      confetti({
+        particleCount: 180,
+        spread: 110,
+        startVelocity: 40,
+        origin: {
+          y: 0.6,
+        },
+      });
+    } catch (err) {
+      console.error(
+        "Unexpected demo email error:",
+        err
+      );
+
       setError(current.error);
-      return;
+    } finally {
+      setLoading(false);
     }
-
-    setSuccess(true);
-
-    setEmail("");
-
-    onSuccess?.(normalizedEmail);
-
-    confetti({
-      particleCount: 180,
-      spread: 110,
-      startVelocity: 40,
-      origin: {
-        y: 0.6,
-      },
-    });
   }
 
   return (
-    <div
+    <motion.div
+      initial={{
+        opacity: 0,
+        y: 20,
+      }}
+      animate={{
+        opacity: 1,
+        y: 0,
+      }}
       className="
-      mt-8
-      rounded-3xl
-      border
-      border-white/10
-      bg-black/25
-      backdrop-blur-2xl
-      p-5
+        mt-8
+        rounded-3xl
+        border
+        border-white/10
+        bg-black/25
+        backdrop-blur-2xl
+        p-5
+        shadow-2xl
       "
     >
-      <div className="relative">
-        <Mail
-          size={20}
-          className="
-          absolute
-          left-5
-          top-1/2
-          -translate-y-1/2
-          text-white/40
-          "
-        />
+      {!success ? (
+        <>
+          <div className="relative">
+            <Mail
+              size={20}
+              className="
+                absolute
+                left-5
+                top-1/2
+                -translate-y-1/2
+                text-white/40
+              "
+            />
 
-        <input
-          type="email"
-          value={email}
-          onChange={(e) =>
-            setEmail(e.target.value)
-          }
-          placeholder={
-            current.emailPlaceholder
-          }
-          className="
-          w-full
-          rounded-full
-          border
-          border-white/10
-          bg-white/5
-          pl-14
-          pr-5
-          py-4
-          outline-none
-          focus:border-cyan-400
-          transition
-          "
-        />
-      </div>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) =>
+                setEmail(e.target.value)
+              }
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  submitEmail();
+                }
+              }}
+              placeholder={
+                current.emailPlaceholder
+              }
+              disabled={loading}
+              autoComplete="email"
+              className="
+                w-full
+                rounded-full
+                border
+                border-white/10
+                bg-white/5
+                pl-14
+                pr-5
+                py-4
+                text-white
+                placeholder:text-white/30
+                outline-none
+                transition
+                focus:border-cyan-400
+                focus:bg-white/10
+                disabled:opacity-60
+              "
+            />
+          </div>
 
-      <button
-        onClick={joinWaitlist}
-        disabled={loading}
-        className="
-        mt-4
-        w-full
-        rounded-full
-        py-4
-        font-bold
-        bg-gradient-to-r
-        from-purple-500
-        via-blue-500
-        to-cyan-400
-        hover:scale-[1.02]
-        transition-all
-        disabled:opacity-60
-        "
-      >
-        {loading
-          ? current.loading
-          : current.notifyButton}
-      </button>
+          <button
+            type="button"
+            onClick={submitEmail}
+            disabled={loading}
+            className="
+              mt-4
+              w-full
+              rounded-full
+              py-4
+              font-bold
+              text-white
+              bg-gradient-to-r
+              from-purple-500
+              via-blue-500
+              to-cyan-400
+              hover:scale-[1.02]
+              active:scale-[0.99]
+              transition-all
+              disabled:cursor-not-allowed
+              disabled:opacity-60
+            "
+          >
+            {loading
+              ? current.loading
+              : current.notifyButton}
+          </button>
 
-      {error && (
-        <p className="mt-4 text-red-400 text-sm">
-          {error}
-        </p>
-      )}
-
-      {success && (
+          {error && (
+            <motion.p
+              initial={{
+                opacity: 0,
+                y: -5,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              className="
+                mt-4
+                text-center
+                text-sm
+                text-red-400
+              "
+            >
+              {error}
+            </motion.p>
+          )}
+        </>
+      ) : (
         <motion.div
           initial={{
             opacity: 0,
@@ -176,23 +229,35 @@ export default function DemoEmail({
             scale: 1,
           }}
           className="
-          mt-4
-          rounded-2xl
-          border
-          border-green-500/20
-          bg-green-500/10
-          p-4
+            rounded-2xl
+            border
+            border-green-500/20
+            bg-green-500/10
+            p-5
+            text-center
           "
         >
-          <h3 className="text-green-300 font-bold">
+          <h3
+            className="
+              text-xl
+              font-bold
+              text-green-300
+            "
+          >
             {current.successTitle}
           </h3>
 
-          <p className="mt-2 text-white/70 text-sm">
+          <p
+            className="
+              mt-2
+              text-sm
+              text-white/70
+            "
+          >
             {current.successText}
           </p>
         </motion.div>
       )}
-    </div>
+    </motion.div>
   );
 }

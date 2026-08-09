@@ -272,7 +272,8 @@ export const en = {
 
     error:
       "Something went wrong.",
-      surveyInviteTitle:
+
+    surveyInviteTitle:
       "One more small favor? 🙏",
 
     surveyInviteText:
@@ -353,169 +354,179 @@ export const en = {
     surveyThanksText:
       "Your feedback will directly influence MegaClick's development.",
 
-      features: [
-        {
-          title: "AI Powered",
-          text: "Create games in seconds with AI."
-        },
-        {
-          title: "Works Everywhere",
-          text: "Desktop, tablet and mobile."
-        },
-        {
-          title: "20 Languages",
-          text: "Built for audiences worldwide."
-        }
-      ]
+    features: [
+      {
+        title: "AI Powered",
+        text: "Create games in seconds with AI."
       },
-    demoComingSoon: {
+      {
+        title: "Works Everywhere",
+        text: "Desktop, tablet and mobile."
+      },
+      {
+        title: "20 Languages",
+        text: "Built for audiences worldwide."
+      }
+    ]
+  },
 
+  demoComingSoon: {
     badge: "Interactive Demo",
 
-emailPlaceholder: "Enter your email",
+    title1: "Experience MegaClick",
 
-notifyButton: "🎮 Notify Me",
+    highlight: "Before Launch",
 
-loading: "Joining...",
+    description:
+      "We're building an interactive demo that lets you experience MegaClick before the official launch. First, tell us what you'd like to see — then leave your email so we can let you know when it's ready.",
 
-successTitle: "✅ You're on the list!",
+    emailPlaceholder:
+      "Enter your email",
 
-successText:
-  "We'll let you know as soon as the interactive demo is ready.",
+    notifyButton:
+      "🎮 Notify Me",
 
-emptyEmail:
-  "Please enter your email.",
+    loading:
+      "Joining...",
 
-invalidEmail:
-  "Please enter a valid email address.",
+    successTitle:
+      "✅ You're on the list!",
 
-duplicate:
-  "You're already on the waiting list.",
+    successText:
+      "We'll let you know as soon as the interactive demo is ready.",
 
-error:
-  "Something went wrong. Please try again.",
+    emptyEmail:
+      "Please enter your email.",
 
-surveyInviteTitle:
-  "Help us build the perfect demo",
+    invalidEmail:
+      "Please enter a valid email address.",
 
-surveyInviteText:
-  "Answer 6 quick questions and help us create the most useful demo experience.",
+    duplicate:
+      "You're already on the waiting list.",
 
-surveyButton:
-  "Start Survey",
+    error:
+      "Something went wrong. Please try again.",
 
-surveyTitle:
-  "Demo Survey",
+    surveyInviteTitle:
+      "Help us build the perfect demo",
 
-surveySubtitle:
-  "Your answers will directly influence the demo we're building.",
+    surveyInviteText:
+      "Answer 6 quick questions and help us create the most useful demo experience.",
 
-wantedDemoQuestion:
-  "What would you most like to see in the demo?",
+    surveyButton:
+      "Start Survey",
 
-demoLengthQuestion:
-  "How long should the ideal demo be?",
+    surveyTitle:
+      "Demo Survey",
 
-convincingQuestion:
-  "What would convince you to sign up?",
+    surveySubtitle:
+      "Your answers will directly influence the demo we're building.",
 
-simplicityQuestion:
-  "How important is it that MegaClick is easy to use?",
+    wantedDemoQuestion:
+      "What would you most like to see in the demo?",
 
-firstFeatureQuestion:
-  "Which feature would you try first?",
+    demoLengthQuestion:
+      "How long should the ideal demo be?",
 
-commentsQuestion:
-  "Anything else you'd like to see in the demo?",
+    convincingQuestion:
+      "What would convince you to sign up?",
 
-selectOption:
-  "Select an option",
+    simplicityQuestion:
+      "How important is it that MegaClick is easy to use?",
 
-demoAI:
-  "Create a game with AI",
+    firstFeatureQuestion:
+      "Which feature would you try first?",
 
-demoLiveGame:
-  "Live multiplayer game",
+    commentsQuestion:
+      "Anything else you'd like to see in the demo?",
 
-demoIVR:
-  "Phone (IVR) experience",
+    selectOption:
+      "Select an option",
 
-demoFullPlatform:
-  "The complete platform",
+    demoAI:
+      "Create a game with AI",
 
-lessThan2:
-  "Less than 2 minutes",
+    demoLiveGame:
+      "Live multiplayer game",
 
-between2and5:
-  "2–5 minutes",
+    demoIVR:
+      "Phone (IVR) experience",
 
-between5and10:
-  "5–10 minutes",
+    demoFullPlatform:
+      "The complete platform",
 
-moreThan10:
-  "More than 10 minutes",
+    lessThan2:
+      "Less than 2 minutes",
 
-seeGameCreation:
-  "See a game being created",
+    between2and5:
+      "2–5 minutes",
 
-seeRealPlayers:
-  "Watch real players participate",
+    between5and10:
+      "5–10 minutes",
 
-seeScoreboard:
-  "See the live scoreboard",
+    moreThan10:
+      "More than 10 minutes",
 
-seeEverything:
-  "See the entire process",
+    seeGameCreation:
+      "See a game being created",
 
-veryImportant:
-  "Very important",
+    seeRealPlayers:
+      "Watch real players participate",
 
-important:
-  "Important",
+    seeScoreboard:
+      "See the live scoreboard",
 
-notImportant:
-  "Not very important",
+    seeEverything:
+      "See the entire process",
 
-featureAI:
-  "AI Game Generator",
+    veryImportant:
+      "Very important",
 
-featureQR:
-  "QR Code Joining",
+    important:
+      "Important",
 
-featureIVR:
-  "Phone (IVR)",
+    notImportant:
+      "Not very important",
 
-featureDocuments:
-  "Generate from Word / PDF",
+    featureAI:
+      "AI Game Generator",
 
-featureManual:
-  "Manual Game Builder",
+    featureQR:
+      "QR Code Joining",
 
-sendSurvey:
-  "Submit Survey",
+    featureIVR:
+      "Phone (IVR)",
 
-surveyThanksTitle:
-  "🎉 Thank you!",
+    featureDocuments:
+      "Generate from Word / PDF",
 
-surveyThanksText:
-  "Your feedback will help us build an amazing demo for everyone.",
+    featureManual:
+      "Manual Game Builder",
 
-features: [
-  {
-    title: "Interactive Demo",
-    text: "Experience MegaClick before the official launch."
+    sendSurvey:
+      "Submit Survey",
+
+    surveyThanksTitle:
+      "🎉 Thank you!",
+
+    surveyThanksText:
+      "Your feedback will help us build an amazing demo for everyone.",
+
+    features: [
+      {
+        title: "Interactive Demo",
+        text: "Experience MegaClick before the official launch."
+      },
+      {
+        title: "Built With Your Feedback",
+        text: "The demo is designed based on community suggestions."
+      },
+      {
+        title: "Early Access",
+        text: "Be among the first to try MegaClick."
+      }
+    ]
   },
-  {
-    title: "Built With Your Feedback",
-    text: "The demo is designed based on community suggestions."
-  },
-  {
-    title: "Early Access",
-    text: "Be among the first to try MegaClick."
-  }
-]
-}
-
 };
 export type Translation = typeof en;
 export default en;

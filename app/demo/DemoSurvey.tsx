@@ -5,32 +5,28 @@ import { motion } from "framer-motion";
 
 import { supabase } from "@/lib/supabase";
 
-import type { demoComingSoon } from "./types";
+import type { DemoTranslation } from "./types";
 
 type Props = {
   current: DemoTranslation;
-  email: string;
+  onSuccess?: () => void;
 };
 
 export default function DemoSurvey({
   current,
-  email,
+  onSuccess,
 }: Props) {
-  const [loading, setLoading] =
-    useState(false);
+  const [loading, setLoading] = useState(false);
+  const [done, setDone] = useState(false);
 
-  const [done, setDone] =
-    useState(false);
-
-  const [answers, setAnswers] =
-    useState({
-      wanted_demo: "",
-      demo_length: "",
-      convincing_content: "",
-      simplicity: "",
-      first_feature: "",
-      comments: "",
-    });
+  const [answers, setAnswers] = useState({
+    wanted_demo: "",
+    demo_length: "",
+    convincing_content: "",
+    simplicity: "",
+    first_feature: "",
+    comments: "",
+  });
 
   function updateAnswer(
     key: keyof typeof answers,
@@ -43,67 +39,117 @@ export default function DemoSurvey({
   }
 
   async function submitSurvey() {
+    if (loading || done) return;
+
     setLoading(true);
 
-    const { error } =
-      await supabase
+    try {
+      const { error } = await supabase
         .from("demo_surveys")
         .insert({
-          email,
-
-          wanted_demo:
-            answers.wanted_demo,
-
-          demo_length:
-            answers.demo_length,
-
+          wanted_demo: answers.wanted_demo || null,
+          demo_length: answers.demo_length || null,
           convincing_content:
-            answers.convincing_content,
-
-          simplicity:
-            answers.simplicity,
-
-          first_feature:
-            answers.first_feature,
-
-          comments:
-            answers.comments,
+            answers.convincing_content || null,
+          simplicity: answers.simplicity || null,
+          first_feature: answers.first_feature || null,
+          comments: answers.comments.trim() || null,
         });
 
-    setLoading(false);
+      /*
+       * בכוונה לא מציגים למשתמש שגיאת Supabase.
+       * גם אם השמירה נכשלה, חוויית המשתמש ממשיכה כרגיל.
+       */
+      if (error) {
+        console.error("Demo survey error:", error);
+      }
 
-    if (error) {
-      console.error(error);
-      return;
+      setDone(true);
+
+      /*
+       * אחרי הסקר עוברים לשלב הבא —
+       * הזנת האימייל.
+       */
+      onSuccess?.();
+    } catch (error) {
+      console.error("Demo survey unexpected error:", error);
+
+      /*
+       * גם במקרה של תקלה לא עוצרים את המשתמש.
+       */
+      setDone(true);
+      onSuccess?.();
+    } finally {
+      setLoading(false);
     }
-
-    setDone(true);
   }
 
   return (
     <motion.div
       initial={{
         opacity: 0,
-        y: 20,
+        y: 24,
       }}
       animate={{
         opacity: 1,
         y: 0,
       }}
-      className="mt-8 rounded-3xl border border-white/10 bg-black/20 backdrop-blur-xl p-6"
+      transition={{
+        duration: 0.45,
+      }}
+      className="
+        mt-10
+        rounded-[2rem]
+        border
+        border-white/10
+        bg-white/[0.04]
+        backdrop-blur-2xl
+        p-6
+        sm:p-8
+        shadow-2xl
+      "
     >
-      <h2 className="text-2xl font-bold text-center mb-2">
-        {current.surveyTitle}
-      </h2>
+      {/* Header */}
 
-      <p className="text-center text-gray-400 mb-8">
-        {current.surveySubtitle}
-      </p>
+      <div className="text-center mb-10">
 
-      {/* שאלה 1 */}
+        <div
+          className="
+            mx-auto
+            mb-4
+            flex
+            h-12
+            w-12
+            items-center
+            justify-center
+            rounded-2xl
+            bg-gradient-to-br
+            from-cyan-400/20
+            to-purple-500/20
+            border
+            border-white/10
+          "
+        >
+          <span className="text-xl">
+            💡
+          </span>
+        </div>
 
-      <div className="mb-6">
-        <label className="font-semibold block mb-3">
+        <h2 className="text-2xl sm:text-3xl font-black">
+          {current.surveyTitle}
+        </h2>
+
+        <p className="mt-3 text-sm sm:text-base text-gray-400 max-w-xl mx-auto">
+          {current.surveySubtitle}
+        </p>
+
+      </div>
+
+      {/* Question 1 */}
+
+      <div className="mb-7">
+
+        <label className="block mb-3 font-semibold">
           {current.wantedDemoQuestion}
         </label>
 
@@ -115,7 +161,19 @@ export default function DemoSurvey({
               e.target.value
             )
           }
-          className="w-full rounded-xl bg-white/5 border border-white/10 p-3"
+          className="
+            w-full
+            rounded-2xl
+            border
+            border-white/10
+            bg-slate-900
+            px-4
+            py-4
+            text-white
+            outline-none
+            transition
+            focus:border-cyan-400/50
+          "
         >
           <option value="">
             {current.selectOption}
@@ -137,12 +195,14 @@ export default function DemoSurvey({
             {current.demoFullPlatform}
           </option>
         </select>
+
       </div>
 
-      {/* שאלה 2 */}
+      {/* Question 2 */}
 
-      <div className="mb-6">
-        <label className="font-semibold block mb-3">
+      <div className="mb-7">
+
+        <label className="block mb-3 font-semibold">
           {current.demoLengthQuestion}
         </label>
 
@@ -154,34 +214,48 @@ export default function DemoSurvey({
               e.target.value
             )
           }
-          className="w-full rounded-xl bg-white/5 border border-white/10 p-3"
+          className="
+            w-full
+            rounded-2xl
+            border
+            border-white/10
+            bg-slate-900
+            px-4
+            py-4
+            text-white
+            outline-none
+            transition
+            focus:border-cyan-400/50
+          "
         >
           <option value="">
             {current.selectOption}
           </option>
 
-          <option value="2">
+          <option value="less_than_2">
             {current.lessThan2}
           </option>
 
-          <option value="5">
+          <option value="2_to_5">
             {current.between2and5}
           </option>
 
-          <option value="10">
+          <option value="5_to_10">
             {current.between5and10}
           </option>
 
-          <option value="more">
+          <option value="more_than_10">
             {current.moreThan10}
           </option>
         </select>
+
       </div>
 
-      {/* שאלה 3 */}
+      {/* Question 3 */}
 
-      <div className="mb-6">
-        <label className="font-semibold block mb-3">
+      <div className="mb-7">
+
+        <label className="block mb-3 font-semibold">
           {current.convincingQuestion}
         </label>
 
@@ -193,7 +267,19 @@ export default function DemoSurvey({
               e.target.value
             )
           }
-          className="w-full rounded-xl bg-white/5 border border-white/10 p-3"
+          className="
+            w-full
+            rounded-2xl
+            border
+            border-white/10
+            bg-slate-900
+            px-4
+            py-4
+            text-white
+            outline-none
+            transition
+            focus:border-cyan-400/50
+          "
         >
           <option value="">
             {current.selectOption}
@@ -215,12 +301,14 @@ export default function DemoSurvey({
             {current.seeEverything}
           </option>
         </select>
+
       </div>
 
-      {/* שאלה 4 */}
+      {/* Question 4 */}
 
-      <div className="mb-6">
-        <label className="font-semibold block mb-3">
+      <div className="mb-7">
+
+        <label className="block mb-3 font-semibold">
           {current.simplicityQuestion}
         </label>
 
@@ -232,7 +320,19 @@ export default function DemoSurvey({
               e.target.value
             )
           }
-          className="w-full rounded-xl bg-white/5 border border-white/10 p-3"
+          className="
+            w-full
+            rounded-2xl
+            border
+            border-white/10
+            bg-slate-900
+            px-4
+            py-4
+            text-white
+            outline-none
+            transition
+            focus:border-cyan-400/50
+          "
         >
           <option value="">
             {current.selectOption}
@@ -250,12 +350,14 @@ export default function DemoSurvey({
             {current.notImportant}
           </option>
         </select>
+
       </div>
 
-      {/* שאלה 5 */}
+      {/* Question 5 */}
 
-      <div className="mb-6">
-        <label className="font-semibold block mb-3">
+      <div className="mb-7">
+
+        <label className="block mb-3 font-semibold">
           {current.firstFeatureQuestion}
         </label>
 
@@ -267,7 +369,19 @@ export default function DemoSurvey({
               e.target.value
             )
           }
-          className="w-full rounded-xl bg-white/5 border border-white/10 p-3"
+          className="
+            w-full
+            rounded-2xl
+            border
+            border-white/10
+            bg-slate-900
+            px-4
+            py-4
+            text-white
+            outline-none
+            transition
+            focus:border-cyan-400/50
+          "
         >
           <option value="">
             {current.selectOption}
@@ -293,12 +407,14 @@ export default function DemoSurvey({
             {current.featureManual}
           </option>
         </select>
+
       </div>
 
-      {/* שאלה 6 */}
+      {/* Question 6 */}
 
       <div className="mb-8">
-        <label className="font-semibold block mb-3">
+
+        <label className="block mb-3 font-semibold">
           {current.commentsQuestion}
         </label>
 
@@ -311,41 +427,95 @@ export default function DemoSurvey({
               e.target.value
             )
           }
-          className="w-full rounded-xl bg-white/5 border border-white/10 p-3 resize-none"
+          placeholder={current.commentsPlaceholder}
+          className="
+            w-full
+            rounded-2xl
+            border
+            border-white/10
+            bg-slate-900
+            px-4
+            py-4
+            text-white
+            placeholder:text-gray-500
+            outline-none
+            transition
+            resize-none
+            focus:border-cyan-400/50
+          "
         />
+
       </div>
 
+      {/* Submit / Finished */}
+
       {!done ? (
+
         <button
+          type="button"
           onClick={submitSurvey}
           disabled={loading}
-          className="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 py-4 font-bold transition"
+          className="
+            w-full
+            rounded-2xl
+            bg-gradient-to-r
+            from-indigo-600
+            via-purple-600
+            to-cyan-500
+            py-4
+            font-bold
+            text-white
+            shadow-lg
+            shadow-indigo-500/10
+            transition
+            hover:scale-[1.01]
+            hover:shadow-indigo-500/20
+            disabled:cursor-not-allowed
+            disabled:opacity-60
+          "
         >
           {loading
             ? current.loading
             : current.sendSurvey}
         </button>
+
       ) : (
+
         <motion.div
           initial={{
             opacity: 0,
-            scale: .95,
+            scale: 0.96,
           }}
           animate={{
             opacity: 1,
             scale: 1,
           }}
-          className="rounded-2xl border border-green-500/20 bg-green-500/10 p-5 text-center"
+          className="
+            rounded-2xl
+            border
+            border-green-400/20
+            bg-green-400/10
+            p-5
+            text-center
+          "
         >
+
+          <div className="text-3xl mb-2">
+            🎉
+          </div>
+
           <h3 className="text-xl font-bold text-green-300">
             {current.surveyThanksTitle}
           </h3>
 
-          <p className="mt-2 text-gray-300">
+          <p className="mt-2 text-sm text-gray-300">
             {current.surveyThanksText}
           </p>
+
         </motion.div>
+
       )}
+
     </motion.div>
   );
 }
