@@ -14,215 +14,215 @@ export const no = {
   "hero": {
     "titlePart1": "Snu hver interaksjon",
     "titleHighlight": "til en minneverdig opplevelse.",
-    "subtitle": "Lag en interaktiv opplevelse på få minutter, del en lenke eller QR og la alle bli med i sanntid fra hvilken som helst enhet.",
-    "ctaPrimary": "Lag gratis spill",
+    "subtitle": "Lag interaktive opplevelser, del en lenke eller QR-kode, og la deltakerne bli med i sanntid fra hvilken som helst enhet.",
+    "ctaPrimary": "Lag et spill",
     "bullets": [
       "Opprett på minutter",
-      "Innebygd AI",
-      "Støtter 20 språk"
+      "AI-drevne verktøy",
+      "Flerspråklig støtte"
     ]
   },
   "features": {
     "titlePart1": "Alt du trenger for å bygge",
-    "titleHighlight": "et vinnerspill",
-    "description": "Lag interaktive spill enkelt, administrer deltakere i sanntid og nyt alle verktøyene på ett sted – gratis.",
+    "titleHighlight": "et engasjerende spill",
+    "description": "Bygg interaktive spill, administrer deltakere i sanntid og utforsk kraftige verktøy på ett sted.",
     "items": [
       {
         "title": "Smart AI",
-        "description": "Forfatterspørsmål, svar og forklaringer på sekunder."
+        "description": "Bruk AI-drevne verktøy for å lage spørsmål, svar og forklaringer på sekunder."
       },
       {
-        "title": "Rike medier",
-        "description": "Inkluder bilder og videoer i hvert spørsmål."
+        "title": "Rich Media",
+        "description": "Legg til bilder og videoer i spillinnholdet ditt."
       },
       {
         "title": "Resultattavle",
-        "description": "Leaderboard-oppdateringer i sanntid under spillet."
+        "description": "Følg ledertavleoppdateringer i sanntid under spillet."
       },
       {
         "title": "Enhver enhet",
-        "description": "Telefon, nettbrett og skrivebord uten installasjon."
+        "description": "Deltakere kan bli med fra telefoner, nettbrett og stasjonære enheter uten å installere en app."
       },
       {
-        "title": "IVR system",
-        "description": "Spill også via telefonsamtaler."
+        "title": "IVR-system",
+        "description": "Bli med i spill på telefon gjennom IVR i støttede regioner."
       },
       {
-        "title": "20 språk",
-        "description": "Plattformen er tilgjengelig på store språk over hele verden."
+        "title": "Flere språk",
+        "description": "Lag og spill interaktive opplevelser på flere språk."
       },
       {
         "title": "Tilpasning",
-        "description": "Logo, farger og bilder kan tilpasses fullt ut."
+        "description": "Tilpass spillene dine med logoer, farger, bilder og andre støttede alternativer."
       },
       {
-        "title": "Minutter til start",
-        "description": "Åpne et nytt spill og start med en gang."
+        "title": "Rask å starte",
+        "description": "Lag et spill og kom i gang på få minutter."
       }
     ]
   },
   "ai": {
     "title": "The Smart Game Generator av",
     "brand": "MegaClick",
-    "description": "Skriv inn et emne eller last opp et dokument, og AI vil generere et komplett interaktivt spill på sekunder, inkludert spørsmål, svar og tilpasningsmuligheter.",
-    "button": "Lag et spill med AI gratis",
+    "description": "Skriv inn et emne eller last opp et støttet dokument og bruk AI til å generere et interaktivt spill med spørsmål, svar og tilpasningsmuligheter.",
+    "button": "Lag et spill med AI",
     "cards": [
       {
         "title": "Nytt spill",
-        "text": "Generer et spill fra et hvilket som helst emne på sekunder."
+        "text": "Generer et spill fra et hvilket som helst emne ved hjelp av AI."
       },
       {
         "title": "Word / PDF",
-        "text": "Generer spørsmål fra dokumenter og presentasjoner."
+        "text": "Generer spørsmål fra støttede dokumenter og presentasjoner."
       },
       {
-        "title": "20 språk",
-        "text": "Automatisk oversettelse for hele spillet."
+        "title": "Flere språk",
+        "text": "Lag og oversett spillinnhold på tvers av støttede språk."
       },
       {
         "title": "Vanskelighetsgrad",
-        "text": "Tilpass spillet til publikum."
+        "text": "Juster vanskelighetsgraden til spillet ditt for publikum."
       },
       {
         "title": "AI-bilder",
-        "text": "Generer matchende bilder for hvert spørsmål."
+        "text": "Lag matchende bilder for spillinnholdet ditt."
       },
       {
         "title": "Spar tid",
-        "text": "Spar timer med manuelt arbeid."
+        "text": "Reduser manuelt arbeid med AI-assistert spillskaping."
       }
     ]
   },
   "ivr": {
     "title": "Smart IVR-system",
     "highlight": "for telefonspill",
-    "description": "Ingen internett eller app kreves. Spillere ringer ganske enkelt, lytter til spørsmålene og deltar i sanntid.",
+    "description": "La spillere delta via telefon uten å ha internettforbindelse eller smarttelefon. Tilgjengeligheten av IVR avhenger av støttede regioner og tjenester.",
     "cards": [
       {
         "title": "Telefonsamtale",
-        "text": "Bli med i spillet ved å ringe."
+        "text": "Bli med ved hjelp av et støttet telefonnummer."
       },
       {
         "title": "Stemmespørsmål",
-        "text": "Spørsmål spilles automatisk."
+        "text": "Spørsmål kan spilles av automatisk gjennom telefonsystemet."
       },
       {
         "title": "Telefontastatur",
-        "text": "Svar med telefonsifre."
+        "text": "Svar på spørsmål ved å bruke telefonens tastatur."
       },
       {
         "title": "Sanntid",
-        "text": "Resultatene oppdateres umiddelbart."
+        "text": "Følg spillresultatene i sanntid."
       },
       {
-        "title": "For alle",
-        "text": "Passer for alle aldre og ferdighetsnivåer."
+        "title": "Tilgjengelighet",
+        "text": "Gi deltakerne en annen måte å bli med i spillet ditt."
       },
       {
         "title": "Flerspråklig",
-        "text": "Spill på flere språk."
+        "text": "Bruk støttede språk for telefonbaserte opplevelser."
       }
     ],
     "bottom": {
-      "title": "Ingen internett? Ingen smarttelefon? Trenger du bedre tilgjengelighet?",
-      "highlight": "MegaClick IVR lar alle delta."
+      "title": "Ingen internett? Ingen smarttelefon? Trenger du en annen måte å delta på?",
+      "highlight": "MegaClick IVR bringer telefonbasert deltakelse til støttede regioner."
     }
   },
   "demo": {
     "title": "Prøve",
     "highlight": "MegaClick",
-    "description": "Ikke nøye deg med skjermbilder. Bli med i live-demospillet og opplev MegaClick akkurat som spillerne dine.",
+    "description": "Ikke nøye deg med skjermbilder. Utforsk MegaClick-demoen og opplev hvordan interaktive spill kan fungere for spillerne dine.",
     "liveTitle": "🎮 Live demospill",
     "demoUrl": "https://megaclick.co.il/demo",
-    "joinButton": "🎮 Bli med i demoen nå",
+    "joinButton": "🎮 Bli med i Demo",
     "scanText": "Eller skann QR-koden med telefonen",
     "benefits": [
       "Bli med på sekunder",
       "Ingen app kreves",
-      "Ekte spillopplevelse"
+      "Opplev plattformen"
     ],
-    "cta": "🚀 Lag ditt gratis spill"
+    "cta": "🚀 Lag et spill"
   },
   "faq": {
     "title": "Ofte stilte spørsmål",
-    "description": "Vi har samlet de vanligste spørsmålene.\nHvis du ikke finner svar, hjelper vi deg gjerne.",
+    "description": "Vi har samlet noen av de vanligste spørsmålene om MegaClick.",
     "items": [
       {
-        "q": "Er MegaClick virkelig gratis?",
-        "a": "Ja. Alle kjernefunksjoner er tilgjengelige gratis."
+        "q": "Er MegaClick gratis?",
+        "a": "MegaClick tilbyr gratis funksjoner og opplevelser. Noen avanserte funksjoner eller tjenester kan kreve betaling. Priser og tilgjengelighet kan endres etter hvert som plattformen utvikler seg."
       },
       {
         "q": "Må jeg installere en app?",
-        "a": "Nei. Deltakere blir med direkte fra nettleseren ved hjelp av en lenke eller QR-kode."
+        "a": "Nei. For støttede opplevelser kan deltakerne bli med direkte fra nettleseren ved hjelp av en lenke eller QR-kode."
       },
       {
         "q": "Hvor mange spillere kan bli med?",
-        "a": "MegaClick støtter et stort antall samtidige deltakere."
+        "a": "Antallet samtidige deltakere kan avhenge av spillet, infrastrukturen og tjenestegrensene."
       },
       {
         "q": "Hvilke enheter støttes?",
-        "a": "Telefoner, nettbrett og stasjonære datamaskiner."
+        "a": "MegaClick er designet for telefoner, nettbrett og stasjonære enheter. Kompatibiliteten kan variere avhengig av nettleseren og funksjonen."
       },
       {
         "q": "Kan jeg lage spill med AI?",
-        "a": "Ja. AI-generatoren lager spill på sekunder."
+        "a": "Ja. MegaClick inkluderer AI-drevne verktøy designet for å hjelpe deg med å lage spill og spørsmål raskere."
       },
       {
         "q": "Kan jeg legge til bilder og videoer?",
-        "a": "Ja. Hvert spørsmål kan inkludere rike medier."
+        "a": "Ja. Støttet spillinnhold kan inkludere bilder og videoer."
       },
       {
         "q": "Støtter MegaClick flere språk?",
-        "a": "Ja. MegaClick støtter 20 språk."
+        "a": "Ja. MegaClick utvikles med støtte for flere språk. Tilgjengeligheten kan variere etter funksjon og region."
       },
       {
         "q": "Hvordan blir spillere med i et spill?",
-        "a": "Ved hjelp av en lenke, QR-kode eller IVR-telefonsystemet."
+        "a": "Spillere kan bli med ved hjelp av en lenke eller QR-kode, og telefonbasert deltakelse er tilgjengelig gjennom støttede IVR-tjenester."
       }
     ]
   },
   "about": {
     "badge": "Hyggelig å møte deg",
     "title": "MegaClick",
-    "description": "MegaClick er en plattform for å lage interaktive spill i sanntid som lar alle bygge engasjerende opplevelser raskt og enkelt.",
-    "description2": "Plattformen kombinerer AI, IVR, støtte for 20 språk, kompatibilitet på tvers av enheter og sanntidsoppdateringer slik at hver leksjon, begivenhet eller konferanse blir minneverdig.",
-    "description3": "Enten du er lærer, foreleser, bedriftseier eller arrangementsarrangør, ble MegaClick bygget for å gjøre prosessen enkel, rask og tilgjengelig.",
-    "button": "🚀 Begynn å lage",
+    "description": "MegaClick er en plattform for å skape og delta i interaktive sanntidsopplevelser.",
+    "description2": "Plattformen kombinerer AI-drevne verktøy, IVR, flerspråklig støtte, tilgang på tvers av enheter og sanntidsfunksjoner for å gjøre interaktive opplevelser enkle og engasjerende.",
+    "description3": "Enten du er lærer, foreleser, bedriftseier, eventarrangør eller bare leter etter en bedre måte å engasjere folk på, er MegaClick bygget for å gjøre spillskaping raskt og tilgjengelig.",
+    "button": "🚀 Begynn å utforske",
     "cards": [
       {
-        "title": "Avansert AI",
-        "text": "Lager spill og spørsmål på sekunder."
+        "title": "AI-drevet",
+        "text": "Lag spill og spørsmål raskere med AI-assisterte verktøy."
       },
       {
-        "title": "Pålitelig",
-        "text": "Perfekt for skoler, arrangementer og bedrifter."
+        "title": "Bygget for å vokse",
+        "text": "MegaClick blir kontinuerlig forbedret med nye funksjoner."
       },
       {
-        "title": "Lynrask",
-        "text": "Lag et nytt spill i løpet av minutter."
+        "title": "Rask å lage",
+        "text": "Bygg et interaktivt spill på få minutter."
       },
       {
         "title": "Moderne opplevelse",
-        "text": "Vakkert design med en enestående brukeropplevelse."
+        "text": "En ren og engasjerende opplevelse designet for spillere og skapere."
       }
     ]
   },
   "final": {
     "badge": "MegaClick",
     "title1": "Din neste",
-    "highlight": "uforglemmelig spill",
+    "highlight": "interaktivt spill",
     "title2": "starter her.",
-    "description": "Lag et interaktivt spill på få minutter, del en lenke eller QR-kode og la alle bli med i sanntid fra hvilken som helst enhet.",
-    "createButton": "🚀 Lag spill gratis",
+    "description": "Lag en interaktiv opplevelse, del en lenke eller QR-kode og la deltakerne bli med i sanntid.",
+    "createButton": "🚀 Lag et spill",
     "demoButton": "Se Demo",
     "stats": [
       "Støttede språk",
-      "AI Game Creation",
-      "Spill på telefon"
+      "AI-drevet kreasjon",
+      "Telefondeltakelse der dette er tilgjengelig"
     ]
   },
   "footer": {
-    "logoParagraph": "MegaClick er en plattform for å skape interaktive opplevelser i sanntid med støtte for AI, QR og IVR.",
+    "logoParagraph": "MegaClick er en plattform for å skape sanntids interaktive opplevelser med AI-drevne verktøy, QR-deltakelse og IVR-tjenester der det er tilgjengelig.",
     "linksTitle": "Hurtigkoblinger",
     "links": [
       "Lag spill",
@@ -235,8 +235,8 @@ export const no = {
     "email": "megaclick.quiz@gmail.com",
     "site": "megaclick-quiz.vercel.app",
     "readyTitle": "Klar til å komme i gang?",
-    "readyDesc": "Lag ditt første spill gratis i løpet av minutter.",
-    "ctaButton": "🚀 Lag spill",
+    "readyDesc": "Lag et interaktivt spill og utforsk verktøyene som er tilgjengelige på MegaClick.",
+    "ctaButton": "🚀 Lag et spill",
     "copyright": "© 2026 MegaClick. Alle rettigheter forbeholdt.",
     "builtWith": "Bygget med ❤️ med Next.js"
   },
@@ -244,28 +244,146 @@ export const no = {
     "badge": "Nettsted under utvikling",
     "title1": "Noe utrolig",
     "highlight": "kommer snart",
-    "description": "MegaClick er nesten klar. Legg igjen e-posten din, så gir vi deg beskjed på lanseringsdagen.",
+    "description": "MegaClick er for tiden under utvikling. Legg igjen e-posten din, så varsler vi deg om viktige oppdateringer og fremtidig tilgjengelighet.",
     "emailPlaceholder": "Skriv inn e-postadressen din",
     "notifyButton": "🚀 Gi meg beskjed",
     "loading": "Blir med...",
     "successTitle": "✅ Du er på listen!",
-    "successText": "Vi vil varsle deg så snart MegaClick lanseres.",
+    "successText": "Vi varsler deg når det er relevante oppdateringer.",
     "emptyEmail": "Vennligst skriv inn e-postadressen din.",
     "invalidEmail": "Ugyldig e-postadresse.",
     "duplicate": "Du er allerede på venteliste.",
     "error": "Noe gikk galt.",
+    "surveyInviteTitle": "En liten tjeneste til? 🙏",
+    "surveyInviteText": "En kort undersøkelse vil hjelpe oss å forstå hva folk vil ha fra MegaClick mens vi fortsetter å utvikle plattformen.",
+    "surveyButton": "Ta undersøkelsen",
+    "surveyTitle": "Hjelp til å forme MegaClick",
+    "surveySubtitle": "Svar på noen raske spørsmål for å hjelpe oss å forstå hvilke funksjoner og priser som vil være mest nyttige.",
+    "selectOption": "Velge...",
+    "userTypeQuestion": "Hvem er du?",
+    "userTeacher": "Lærer",
+    "userStudent": "Student",
+    "userBusiness": "Business",
+    "userParent": "Foreldre",
+    "userOther": "Annen",
+    "visitReasonQuestion": "Hva ville du hovedsakelig brukt MegaClick til?",
+    "reasonEducation": "Utdanning og undervisning",
+    "reasonBusiness": "Business og opplæring",
+    "reasonFamily": "Familie og personlig bruk",
+    "reasonEvents": "Arrangementer og konferanser",
+    "reasonMarketing": "Markedsføring og engasjement",
+    "reasonCurious": "Jeg er bare nysgjerrig",
+    "reasonOther": "Annen",
+    "usageQuestion": "Hvor ofte tror du at du vil bruke MegaClick?",
+    "daily": "Hver dag",
+    "weekly": "Hver uke",
+    "monthly": "Hver måned",
+    "rarely": "Bare av og til",
+    "recommendQuestion": "Vil du anbefale MegaClick hvis du likte det?",
+    "yes": "Definitivt",
+    "maybe": "Kanskje",
+    "no": "Sannsynligvis ikke",
+    "launchQuestion": "Når vil du at MegaClick skal lanseres?",
+    "launchASAP": "Så snart som mulig",
+    "launch1Month": "Innen 1 måned",
+    "launch3Months": "Innen 3 måneder",
+    "launch6Months": "Innen 6 måneder",
+    "launchWhenReady": "Når den er klar",
+    "featureQuestion": "Hvilken MegaClick-funksjon interesserer deg mest?",
+    "featureAI": "AI Game Generator",
+    "featureQR": "QR-kode blir med",
+    "featureIVR": "Telefon (IVR)",
+    "featureDocuments": "Generer spill fra Word / PDF",
+    "featureManual": "Manuell spillbygger",
+    "priceQuestion": "Hvor mye ville du vært villig til å betale for MegaClick?",
+    "priceHint": "Svaret ditt hjelper oss å forstå hvilke priser som kan føles rettferdige og tilgjengelige. Prisen er ikke endelig og kan endres.",
+    "priceFree": "Jeg ville bare brukt det hvis det er gratis",
+    "price5": "$5 per måned",
+    "price10": "$10 per måned",
+    "price20": "$20 per måned",
+    "price50": "$50 per måned",
+    "price100": "$100+ per måned",
+    "needQuestion": "Hva er det største du vil at MegaClick skal hjelpe deg med?",
+    "needPlaceholder": "Fortell oss hva som ville gjøre MegaClick veldig nyttig for deg...",
+    "sendSurvey": "Send inn undersøkelsen",
+    "surveyThanksTitle": "🎉 Tusen takk!",
+    "surveyThanksText": "Tilbakemeldingen din vil hjelpe oss å forstå hva vi skal bygge videre.",
     "features": [
       {
         "title": "AI-drevet",
-        "text": "Lag spill på sekunder med AI."
+        "text": "AI-assistert spilloppretting."
       },
       {
-        "title": "Fungerer overalt",
-        "text": "Desktop, nettbrett og mobil."
+        "title": "Fungerer på tvers av enheter",
+        "text": "Designet for skrivebord, nettbrett og mobil."
       },
       {
-        "title": "20 språk",
-        "text": "Bygget for publikum over hele verden."
+        "title": "Flere språk",
+        "text": "Støtte for flere språk på tvers av plattformen."
+      }
+    ]
+  },
+  "demoComingSoon": {
+    "badge": "Interaktiv demo",
+    "title1": "Opplev MegaClick",
+    "highlight": "Før lansering",
+    "description": "Vi bygger en interaktiv demo slik at du kan utforske MegaClick før lansering. Demofunksjonene kan avvike fra den endelige plattformen.",
+    "emailPlaceholder": "Skriv inn e-postadressen din",
+    "notifyButton": "🎮 Gi meg beskjed",
+    "loading": "Blir med...",
+    "successTitle": "✅ Du er på listen!",
+    "successText": "Vi gir deg beskjed når den interaktive demoen er klar.",
+    "emptyEmail": "Vennligst skriv inn e-postadressen din.",
+    "invalidEmail": "Vennligst skriv inn en gyldig e-postadresse.",
+    "duplicate": "Du er allerede på venteliste.",
+    "error": "Noe gikk galt. Vennligst prøv igjen.",
+    "surveyInviteTitle": "Hjelp oss å bygge den perfekte demoen",
+    "surveyInviteText": "Svar på 6 raske spørsmål for å hjelpe oss med å bestemme hva demoen skal inneholde.",
+    "surveyButton": "Start undersøkelsen",
+    "surveyTitle": "Demoundersøkelse",
+    "surveySubtitle": "Tilbakemeldingen din vil hjelpe deg med å veilede demoen og dens utvikling.",
+    "wantedDemoQuestion": "Hva vil du helst se i demoen?",
+    "demoLengthQuestion": "Hvor lang bør den ideelle demoen være?",
+    "convincingQuestion": "Hva vil overbevise deg om å prøve eller registrere deg for MegaClick?",
+    "simplicityQuestion": "How important is ease of use to you?",
+    "firstFeatureQuestion": "Hvilken funksjon ville du prøve først?",
+    "commentsQuestion": "Noe annet du vil se i demoen?",
+    "selectOption": "Velg et alternativ",
+    "demoAI": "Lag et spill med AI",
+    "demoLiveGame": "Live flerspillerspill",
+    "demoIVR": "Telefon (IVR) erfaring",
+    "demoFullPlatform": "Den komplette plattformen",
+    "lessThan2": "Mindre enn 2 minutter",
+    "between2and5": "2–5 minutter",
+    "between5and10": "5–10 minutter",
+    "moreThan10": "Mer enn 10 minutter",
+    "seeGameCreation": "Se et spill som blir opprettet",
+    "seeRealPlayers": "Se ekte spillere delta",
+    "seeScoreboard": "Se live resultattavlen",
+    "seeEverything": "Se hele prosessen",
+    "veryImportant": "Veldig viktig",
+    "important": "Viktig",
+    "notImportant": "Ikke veldig viktig",
+    "featureAI": "AI Game Generator",
+    "featureQR": "QR-kode blir med",
+    "featureIVR": "Telefon (IVR)",
+    "featureDocuments": "Generer fra Word / PDF",
+    "featureManual": "Manuell spillbygger",
+    "sendSurvey": "Send inn undersøkelsen",
+    "surveyThanksTitle": "🎉 Tusen takk!",
+    "surveyThanksText": "Tilbakemeldingen din vil hjelpe oss med å bygge en fantastisk demo.",
+    "features": [
+      {
+        "title": "Interaktiv demo",
+        "text": "Utforsk MegaClick før den offisielle lanseringen."
+      },
+      {
+        "title": "Bygget med din tilbakemelding",
+        "text": "Tilbakemeldingen din er med på å veilede utviklingen av demoen."
+      },
+      {
+        "title": "Tidlig tilgang",
+        "text": "Vær blant de første som prøver demoen."
       }
     ]
   }

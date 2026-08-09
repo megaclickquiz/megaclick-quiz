@@ -14,7 +14,7 @@ export const fr = {
   "hero": {
     "titlePart1": "Transformez chaque interaction",
     "titleHighlight": "en une expérience mémorable.",
-    "subtitle": "Créez des expériences interactives, partagez un lien ou un code QR et permettez aux participants de se joindre en temps réel. Les fonctionnalités, la disponibilité et l'accès peuvent varier en fonction de la plateforme, de la région et de la disponibilité actuelle du service.",
+    "subtitle": "Créez des expériences interactives, partagez un lien ou un code QR et permettez aux participants de se joindre en temps réel depuis n'importe quel appareil.",
     "ctaPrimary": "Créer un jeu",
     "bullets": [
       "Créez en quelques minutes",
@@ -25,51 +25,51 @@ export const fr = {
   "features": {
     "titlePart1": "Tout ce dont vous avez besoin pour construire",
     "titleHighlight": "un jeu engageant",
-    "description": "Créez des jeux interactifs, gérez les participants en temps réel et explorez un ensemble croissant d'outils en un seul endroit. Les fonctionnalités et la disponibilité peuvent changer à mesure que MegaClick continue de se développer.",
+    "description": "Créez des jeux interactifs, gérez les participants en temps réel et explorez des outils puissants en un seul endroit.",
     "items": [
       {
         "title": "IA intelligente",
-        "description": "Utilisez des outils basés sur l'IA pour vous aider à créer des questions, des réponses et des explications."
+        "description": "Utilisez des outils basés sur l'IA pour créer des questions, des réponses et des explications en quelques secondes."
       },
       {
         "title": "Médias riches",
-        "description": "Ajoutez des images et des vidéos au contenu du jeu pris en charge."
+        "description": "Ajoutez des images et des vidéos au contenu de votre jeu."
       },
       {
         "title": "Tableau de bord",
-        "description": "Affichez les mises à jour du classement en temps réel lorsqu'elles sont prises en charge."
+        "description": "Suivez les mises à jour du classement en temps réel pendant le jeu."
       },
       {
         "title": "N'importe quel appareil",
-        "description": "Les participants peuvent participer à partir de téléphones, tablettes et appareils de bureau pris en charge sans installer d'application."
+        "description": "Les participants peuvent participer depuis des téléphones, des tablettes et des appareils de bureau sans installer d'application."
       },
       {
         "title": "Système RVI",
-        "description": "La participation par téléphone peut être disponible dans les régions et services pris en charge."
+        "description": "Rejoignez des jeux par téléphone via IVR dans les régions prises en charge."
       },
       {
         "title": "Plusieurs langues",
-        "description": "MegaClick est développé avec la prise en charge de plusieurs langues. La disponibilité peut varier selon les fonctionnalités."
+        "description": "Créez et jouez à des expériences interactives dans plusieurs langues."
       },
       {
         "title": "Personnalisation",
-        "description": "Personnalisez les éléments de jeu pris en charge tels que les logos, les couleurs et les images."
+        "description": "Personnalisez vos jeux avec des logos, des couleurs, des images et d'autres options prises en charge."
       },
       {
         "title": "Démarrage rapide",
-        "description": "Créez rapidement un jeu en utilisant les fonctionnalités actuellement disponibles sur la plateforme."
+        "description": "Créez un jeu et commencez en quelques minutes."
       }
     ]
   },
   "ai": {
     "title": "Le générateur de jeux intelligent par",
     "brand": "MegaClick",
-    "description": "Saisissez un sujet ou téléchargez un document pris en charge et utilisez des outils basés sur l'IA pour vous aider à générer un jeu interactif, comprenant des questions, des réponses et des options de personnalisation. Les fonctionnalités et limites de l’IA peuvent changer avec le temps.",
+    "description": "Saisissez un sujet ou téléchargez un document pris en charge et utilisez l'IA pour générer un jeu interactif avec des questions, des réponses et des options de personnalisation.",
     "button": "Créer un jeu avec l'IA",
     "cards": [
       {
         "title": "Nouveau jeu",
-        "text": "Générez un jeu à partir d'un sujet à l'aide d'outils basés sur l'IA."
+        "text": "Générez un jeu à partir de n'importe quel sujet à l'aide de l'IA."
       },
       {
         "title": "Mot/PDF",
@@ -77,15 +77,15 @@ export const fr = {
       },
       {
         "title": "Plusieurs langues",
-        "text": "Utilisez les fonctionnalités de langue et de traduction disponibles lorsqu’elles sont prises en charge."
+        "text": "Créez et traduisez le contenu du jeu dans les langues prises en charge."
       },
       {
         "title": "Niveau de difficulté",
-        "text": "Ajustez les options de difficulté disponibles pour votre public."
+        "text": "Ajustez la difficulté de votre jeu à votre public."
       },
       {
         "title": "Images IA",
-        "text": "Générez ou utilisez des images correspondantes lorsque cette fonctionnalité est disponible."
+        "text": "Créez des images correspondantes pour le contenu de votre jeu."
       },
       {
         "title": "Gagnez du temps",
@@ -96,114 +96,114 @@ export const fr = {
   "ivr": {
     "title": "Système SVI intelligent",
     "highlight": "pour les jeux téléphoniques",
-    "description": "MegaClick peut prendre en charge la participation par téléphone via les services IVR dans certaines régions et configurations. L’accès à Internet ou à un smartphone peut ne pas être requis lorsque l’IVR est disponible. La disponibilité, les pays pris en charge, les numéros de téléphone, les langues et les fonctionnalités peuvent varier.",
+    "description": "Permettez aux joueurs de participer par téléphone sans avoir besoin d’une connexion Internet ou d’un smartphone. La disponibilité du SVI dépend des régions et des services pris en charge.",
     "cards": [
       {
         "title": "Coup de fil",
-        "text": "Rejoignez-nous en utilisant un numéro de téléphone pris en charge où le service IVR est disponible."
+        "text": "Rejoignez-nous en utilisant un numéro de téléphone pris en charge."
       },
       {
         "title": "Questions vocales",
-        "text": "Les questions peuvent être diffusées automatiquement via le système téléphonique."
+        "text": "Les questions peuvent être lues automatiquement via le système téléphonique."
       },
       {
         "title": "Clavier du téléphone",
-        "text": "Répondez en utilisant les chiffres du clavier du téléphone lorsque cela est pris en charge."
+        "text": "Répondez aux questions à l’aide du clavier du téléphone."
       },
       {
         "title": "En temps réel",
-        "text": "Les résultats peuvent être mis à jour en temps réel en fonction du service disponible."
+        "text": "Suivez les résultats du jeu en temps réel."
       },
       {
         "title": "Accessibilité",
-        "text": "La participation par téléphone peut constituer une autre façon de s'inscrire, lorsqu'elle est disponible."
+        "text": "Offrez aux participants une autre façon de rejoindre votre jeu."
       },
       {
         "title": "Multilingue",
-        "text": "Les langues IVR prises en charge peuvent varier selon la région et la disponibilité du service."
+        "text": "Utilisez les langues prises en charge pour les expériences téléphoniques."
       }
     ],
     "bottom": {
       "title": "Pas d'internet ? Pas de smartphone ? Besoin d’une autre façon de participer ?",
-      "highlight": "MegaClick IVR peut fournir une participation par téléphone lorsque cela est disponible."
+      "highlight": "MegaClick IVR apporte la participation par téléphone aux régions prises en charge."
     }
   },
   "demo": {
     "title": "Essayer",
     "highlight": "MegaClick",
-    "description": "Ne vous contentez pas de captures d'écran. Explorez l'expérience de démonstration disponible et voyez comment MegaClick peut fonctionner pour vos joueurs. Les fonctionnalités de démonstration sont destinées à des fins de démonstration et peuvent différer de la plateforme finale.",
+    "description": "Ne vous contentez pas de captures d'écran. Explorez la démo MegaClick et découvrez comment les jeux interactifs peuvent fonctionner pour vos joueurs.",
     "liveTitle": "🎮 Jeu de démonstration en direct",
     "demoUrl": "https://megaclick.co.il/demo",
     "joinButton": "🎮 Rejoignez la démo",
     "scanText": "Ou scannez le code QR avec votre téléphone",
     "benefits": [
-      "Rejoignez-nous en quelques secondes là où c'est pris en charge",
-      "Aucune application requise pour les expériences prises en charge",
-      "Découvrez la plateforme avant le lancement"
+      "Rejoignez-nous en quelques secondes",
+      "Aucune application requise",
+      "Découvrez la plateforme"
     ],
     "cta": "🚀 Créer un jeu"
   },
   "faq": {
     "title": "Foire aux questions",
-    "description": "Nous avons rassemblé quelques questions courantes. MegaClick évolue continuellement, de sorte que les fonctionnalités, la disponibilité et les prix peuvent changer au fil du temps.",
+    "description": "Nous avons rassemblé certaines des questions les plus courantes concernant MegaClick.",
     "items": [
       {
         "q": "Est-ce que MegaClick est gratuit ?",
-        "a": "Certaines fonctionnalités ou services peuvent être disponibles gratuitement, tandis que d'autres peuvent nécessiter un paiement. La disponibilité et les prix peuvent changer à mesure que la plateforme se développe."
+        "a": "MegaClick propose des fonctionnalités et des expériences gratuites. Certaines fonctionnalités ou services avancés peuvent nécessiter un paiement. Les prix et la disponibilité peuvent changer à mesure que la plateforme se développe."
       },
       {
         "q": "Dois-je installer une application ?",
-        "a": "Pour les expériences prises en charge, les participants peuvent rejoindre directement depuis un navigateur à l'aide d'un lien ou d'un code QR. Les exigences spécifiques peuvent varier selon les fonctionnalités."
+        "a": "Non. Pour les expériences prises en charge, les participants peuvent rejoindre directement depuis leur navigateur à l'aide d'un lien ou d'un code QR."
       },
       {
         "q": "Combien de joueurs peuvent rejoindre ?",
-        "a": "La capacité des participants peut dépendre du jeu, de l'infrastructure, du plan et des limites de service actuelles. Nous ne garantissons pas un nombre spécifique de participants simultanés, sauf indication contraire."
+        "a": "Le nombre de participants simultanés peut dépendre des limites du jeu, de l'infrastructure et du service."
       },
       {
         "q": "Quels appareils sont pris en charge ?",
-        "a": "MegaClick est conçu pour fonctionner sur les téléphones, tablettes et appareils de bureau pris en charge. La compatibilité peut varier selon le navigateur, le système d'exploitation et les fonctionnalités."
+        "a": "MegaClick est conçu pour les téléphones, tablettes et appareils de bureau. La compatibilité peut varier en fonction du navigateur et des fonctionnalités."
       },
       {
         "q": "Puis-je créer des jeux en utilisant l'IA ?",
-        "a": "La création de jeux basée sur l'IA est en cours de développement dans le cadre de MegaClick. La disponibilité, les limites et les fonctionnalités peuvent changer au fil du temps."
+        "a": "Oui. MegaClick comprend des outils basés sur l'IA conçus pour vous aider à créer des jeux et des questions plus rapidement."
       },
       {
         "q": "Puis-je ajouter des images et des vidéos ?",
-        "a": "Les jeux pris en charge peuvent autoriser les images et les vidéos. Les fonctionnalités multimédias disponibles peuvent varier en fonction du jeu et des capacités actuelles de la plateforme."
+        "a": "Oui. Le contenu du jeu pris en charge peut inclure des images et des vidéos."
       },
       {
         "q": "MegaClick prend-il en charge plusieurs langues ?",
-        "a": "MegaClick est développé avec la prise en charge de plusieurs langues. Toutes les fonctionnalités ou tous les services ne sont pas nécessairement disponibles dans toutes les langues."
+        "a": "Oui. MegaClick est développé avec la prise en charge de plusieurs langues. La disponibilité peut varier selon les fonctionnalités et la région."
       },
       {
         "q": "Comment les joueurs rejoignent-ils une partie ?",
-        "a": "En fonction de l'expérience disponible, les joueurs peuvent rejoindre le jeu en utilisant un lien, un code QR ou un service téléphonique IVR pris en charge. Toutes les méthodes d’adhésion ne sont pas disponibles dans toutes les régions."
+        "a": "Les joueurs peuvent s'inscrire à l'aide d'un lien ou d'un code QR, et la participation par téléphone est disponible via les services IVR pris en charge."
       }
     ]
   },
   "about": {
     "badge": "Ravi de vous rencontrer",
     "title": "MegaClick",
-    "description": "MegaClick est une plateforme en cours de développement pour aider les gens à créer et à participer à des expériences interactives en temps réel.",
-    "description2": "La plate-forme est développée avec des outils basés sur l'IA, un SVI, une prise en charge multilingue, un accès multi-appareils et des fonctionnalités en temps réel. La disponibilité peut varier selon les fonctionnalités, la région et le stade de développement.",
-    "description3": "Que vous soyez enseignant, conférencier, propriétaire d'entreprise, organisateur d'événements ou simplement explorant des expériences interactives, MegaClick vise à rendre la création de jeux simple et accessible.",
+    "description": "MegaClick est une plateforme permettant de créer et de participer à des expériences interactives en temps réel.",
+    "description2": "La plateforme combine des outils basés sur l'IA, un SVI, une prise en charge multilingue, un accès multi-appareils et des fonctionnalités en temps réel pour rendre les expériences interactives simples et attrayantes.",
+    "description3": "Que vous soyez enseignant, conférencier, propriétaire d'entreprise, organisateur d'événements ou simplement à la recherche d'un meilleur moyen d'impliquer les gens, MegaClick est conçu pour rendre la création de jeux rapide et accessible.",
     "button": "🚀 Commencez à explorer",
     "cards": [
       {
         "title": "Alimenté par l'IA",
-        "text": "Utilisez les outils assistés par l’IA lorsqu’ils sont disponibles."
+        "text": "Créez des jeux et des questions plus rapidement grâce aux outils assistés par l'IA."
       },
       {
         "title": "Conçu pour grandir",
-        "text": "MegaClick est continuellement développé et amélioré."
+        "text": "MegaClick est continuellement amélioré avec de nouvelles fonctionnalités."
       },
       {
         "title": "Rapide à créer",
-        "text": "Créez des jeux rapidement en utilisant les outils actuellement disponibles."
+        "text": "Créez un jeu interactif en quelques minutes."
       },
       {
         "title": "Expérience moderne",
-        "text": "Une interface moderne conçue pour des expériences interactives."
+        "text": "Une expérience claire et engageante conçue pour les joueurs et les créateurs."
       }
     ]
   },
@@ -212,7 +212,7 @@ export const fr = {
     "title1": "Votre prochain",
     "highlight": "jeu interactif",
     "title2": "commence ici.",
-    "description": "Explorez MegaClick et créez une expérience interactive en utilisant les fonctionnalités actuellement disponibles. La disponibilité, les fonctionnalités et les prix peuvent changer à mesure que la plateforme se développe.",
+    "description": "Créez une expérience interactive, partagez un lien ou un code QR et permettez aux participants de se joindre en temps réel.",
     "createButton": "🚀 Créer un jeu",
     "demoButton": "Regarder la démo",
     "stats": [
@@ -222,7 +222,7 @@ export const fr = {
     ]
   },
   "footer": {
-    "logoParagraph": "MegaClick est une plate-forme en cours de développement pour créer des expériences interactives en temps réel avec des outils basés sur l'IA, la participation QR et les services IVR lorsqu'ils sont disponibles.",
+    "logoParagraph": "MegaClick est une plate-forme permettant de créer des expériences interactives en temps réel avec des outils basés sur l'IA, la participation QR et les services IVR lorsqu'ils sont disponibles.",
     "linksTitle": "Liens rapides",
     "links": [
       "Créer un jeu",
@@ -235,8 +235,8 @@ export const fr = {
     "email": "megaclick.quiz@gmail.com",
     "site": "megaclick-quiz.vercel.app",
     "readyTitle": "Prêt à commencer ?",
-    "readyDesc": "Explorez MegaClick et essayez les fonctionnalités actuellement disponibles. Certaines fonctionnalités peuvent nécessiter un paiement ou ne pas être encore disponibles dans votre région.",
-    "ctaButton": "🚀 Explorez MegaClick",
+    "readyDesc": "Créez un jeu interactif et explorez les outils disponibles sur MegaClick.",
+    "ctaButton": "🚀 Créer un jeu",
     "copyright": "© 2026 MegaClick. Tous droits réservés.",
     "builtWith": "Construit avec ❤️ en utilisant Next.js"
   },
@@ -244,12 +244,12 @@ export const fr = {
     "badge": "Site Web en cours de développement",
     "title1": "Quelque chose d'incroyable",
     "highlight": "arrive bientôt",
-    "description": "MegaClick est actuellement en cours de développement. Laissez votre e-mail et nous vous informerons des mises à jour importantes et des disponibilités futures. Nous ne garantissons pas une date de lancement spécifique, un ensemble de fonctionnalités ou une disponibilité dans une région particulière.",
+    "description": "MegaClick est actuellement en cours de développement. Laissez votre e-mail et nous vous informerons des mises à jour importantes et des disponibilités futures.",
     "emailPlaceholder": "Entrez votre email",
     "notifyButton": "🚀 Prévenez-moi",
     "loading": "Adhésion...",
     "successTitle": "✅Vous êtes sur la liste !",
-    "successText": "Nous vous informerons lorsqu'il y aura des mises à jour pertinentes. Rejoindre la liste ne garantit pas l'accès, la disponibilité ou une date de lancement spécifique.",
+    "successText": "Nous vous informerons lorsqu'il y aura des mises à jour pertinentes.",
     "emptyEmail": "Veuillez entrer votre email.",
     "invalidEmail": "Adresse e-mail invalide.",
     "duplicate": "Vous êtes déjà sur la liste d'attente.",
@@ -258,7 +258,7 @@ export const fr = {
     "surveyInviteText": "Une courte enquête nous aidera à comprendre ce que les gens attendent de MegaClick à mesure que nous continuons à développer la plateforme.",
     "surveyButton": "Participez à l'enquête",
     "surveyTitle": "Aidez à façonner MegaClick",
-    "surveySubtitle": "Répondez à quelques questions rapides pour nous aider à comprendre quelles fonctionnalités et quels tarifs seraient les plus utiles. Vos réponses ne garantissent pas qu’une fonctionnalité spécifique sera ajoutée.",
+    "surveySubtitle": "Répondez à quelques questions rapides pour nous aider à comprendre quelles fonctionnalités et quels tarifs seraient les plus utiles.",
     "selectOption": "Sélectionner...",
     "userTypeQuestion": "Qui es-tu?",
     "userTeacher": "Professeur",
@@ -307,19 +307,19 @@ export const fr = {
     "needPlaceholder": "Dites-nous ce qui rendrait MegaClick vraiment utile pour vous...",
     "sendSurvey": "Soumettre le sondage",
     "surveyThanksTitle": "🎉 Merci !",
-    "surveyThanksText": "Vos commentaires nous aideront à comprendre ce qu’il faut construire ensuite. Il ne garantit pas que des fonctionnalités, des prix ou des services spécifiques seront proposés.",
+    "surveyThanksText": "Vos commentaires nous aideront à comprendre ce qu’il faut construire ensuite.",
     "features": [
       {
         "title": "Alimenté par l'IA",
-        "text": "Création de jeux assistée par l'IA si disponible."
+        "text": "Création de jeux assistée par l'IA."
       },
       {
         "title": "Fonctionne sur tous les appareils",
-        "text": "Conçu pour les ordinateurs de bureau, les tablettes et les appareils mobiles pris en charge."
+        "text": "Conçu pour ordinateur de bureau, tablette et mobile."
       },
       {
         "title": "Plusieurs langues",
-        "text": "La disponibilité linguistique peut varier selon les fonctionnalités et la région."
+        "text": "Prise en charge de plusieurs langues sur la plateforme."
       }
     ]
   },
@@ -327,12 +327,12 @@ export const fr = {
     "badge": "Démo interactive",
     "title1": "Découvrez MegaClick",
     "highlight": "Avant le lancement",
-    "description": "Nous construisons une démo interactive afin que vous puissiez explorer MegaClick avant le lancement. Les fonctionnalités de démonstration sont uniquement destinées à des fins de démonstration et peuvent différer du produit final.",
+    "description": "Nous construisons une démo interactive afin que vous puissiez explorer MegaClick avant le lancement. Les fonctionnalités de démonstration peuvent différer de la plateforme finale.",
     "emailPlaceholder": "Entrez votre email",
     "notifyButton": "🎮 Me prévenir",
     "loading": "Adhésion...",
     "successTitle": "✅Vous êtes sur la liste !",
-    "successText": "Nous vous informerons lorsque la démo interactive sera prête. L'accès, le calendrier et les fonctionnalités disponibles ne sont pas garantis.",
+    "successText": "Nous vous informerons lorsque la démo interactive sera prête.",
     "emptyEmail": "Veuillez entrer votre email.",
     "invalidEmail": "S'il vous plaît, mettez une adresse email valide.",
     "duplicate": "Vous êtes déjà sur la liste d'attente.",
@@ -341,7 +341,7 @@ export const fr = {
     "surveyInviteText": "Répondez à 6 questions rapides pour nous aider à décider ce que la démo devrait inclure.",
     "surveyButton": "Commencer l'enquête",
     "surveyTitle": "Enquête de démonstration",
-    "surveySubtitle": "Vos commentaires aideront à guider la démo. Cela ne garantit pas que des fonctionnalités spécifiques seront incluses.",
+    "surveySubtitle": "Vos commentaires aideront à guider la démo et son développement.",
     "wantedDemoQuestion": "Qu’aimeriez-vous le plus voir dans la démo ?",
     "demoLengthQuestion": "Quelle devrait être la durée de la démo idéale ?",
     "convincingQuestion": "Qu'est-ce qui vous convaincrait d'essayer ou de vous inscrire à MegaClick ?",
@@ -371,7 +371,7 @@ export const fr = {
     "featureManual": "Générateur de jeu manuel",
     "sendSurvey": "Soumettre le sondage",
     "surveyThanksTitle": "🎉 Merci !",
-    "surveyThanksText": "Vos commentaires nous aideront à créer une démo incroyable, mais le contenu, le calendrier et la disponibilité de la démo ne sont pas garantis.",
+    "surveyThanksText": "Vos commentaires nous aideront à créer une démo incroyable.",
     "features": [
       {
         "title": "Démo interactive",
@@ -379,11 +379,11 @@ export const fr = {
       },
       {
         "title": "Construit avec vos commentaires",
-        "text": "Vos commentaires aident à guider le développement, mais ne garantissent pas des changements spécifiques."
+        "text": "Vos commentaires aident à guider le développement de la démo."
       },
       {
         "title": "Accès anticipé",
-        "text": "Faites partie des personnes susceptibles d’avoir accès à la démo en avance."
+        "text": "Soyez parmi les premiers à essayer la démo."
       }
     ]
   }

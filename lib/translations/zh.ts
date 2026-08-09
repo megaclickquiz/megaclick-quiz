@@ -14,7 +14,7 @@ export const zh = {
   "hero": {
     "titlePart1": "转动每一次互动",
     "titleHighlight": "成为一次难忘的经历。",
-    "subtitle": "创建互动体验、共享链接或二维码，并让参与者实时加入。功能、可用性和访问权限可能会因平台、区域和当前服务可用性而异。",
+    "subtitle": "创建交互式体验、共享链接或二维码，并让参与者通过任何设备实时加入。",
     "ctaPrimary": "创建游戏",
     "bullets": [
       "只需几分钟即可创建",
@@ -25,51 +25,51 @@ export const zh = {
   "features": {
     "titlePart1": "构建所需的一切",
     "titleHighlight": "一个引人入胜的游戏",
-    "description": "在一个地方构建互动游戏、实时管理参与者并探索不断增长的工具集。随着 MegaClick 的不断发展，功能和可用性可能会发生变化。",
+    "description": "一站式构建互动游戏、实时管理参与者并探索强大的工具。",
     "items": [
       {
         "title": "智能人工智能",
-        "description": "使用人工智能驱动的工具来帮助创建问题、答案和解释。"
+        "description": "使用人工智能驱动的工具在几秒钟内创建问题、答案和解释。"
       },
       {
         "title": "富媒体",
-        "description": "将图像和视频添加到支持的游戏内容。"
+        "description": "将图像和视频添加到您的游戏内容中。"
       },
       {
         "title": "记分牌",
-        "description": "支持时实时查看排行榜更新。"
+        "description": "在游戏过程中实时关注排行榜更新。"
       },
       {
         "title": "任何设备",
-        "description": "参与者可以通过支持的手机、平板电脑和桌面设备加入，无需安装应用程序。"
+        "description": "参与者可以通过手机、平板电脑和桌面设备加入，无需安装应用程序。"
       },
       {
         "title": "交互式语音应答系统",
-        "description": "基于电话的参与可能在受支持的区域和服务中提供。"
+        "description": "在支持的地区通过 IVR 电话加入游戏。"
       },
       {
         "title": "多种语言",
-        "description": "MegaClick 的开发支持多种语言。可用性可能因功能而异。"
+        "description": "用多种语言创建和播放交互式体验。"
       },
       {
         "title": "定制化",
-        "description": "自定义支持的游戏元素，例如徽标、颜色和图像。"
+        "description": "使用徽标、颜色、图像和其他支持的选项自定义您的游戏。"
       },
       {
         "title": "快速开始",
-        "description": "使用平台上当前可用的功能快速创建游戏。"
+        "description": "创建一个游戏并在几分钟内开始。"
       }
     ]
   },
   "ai": {
     "title": "智能游戏生成器",
     "brand": "MegaClick",
-    "description": "输入主题或上传受支持的文档，并使用人工智能驱动的工具来帮助生成交互式游戏，包括问题、答案和自定义选项。人工智能的功能和限制可能会随着时间的推移而改变。",
+    "description": "输入主题或上传受支持的文档，然后使用人工智能生成包含问题、答案和自定义选项的互动游戏。",
     "button": "用 AI 创建游戏",
     "cards": [
       {
         "title": "新游戏",
-        "text": "使用人工智能工具根据主题生成游戏。"
+        "text": "使用 AI 从任何主题生成游戏。"
       },
       {
         "title": "文字/PDF",
@@ -77,15 +77,15 @@ export const zh = {
       },
       {
         "title": "多种语言",
-        "text": "在支持的情况下使用可用的语言和翻译功能。"
+        "text": "跨受支持的语言创建和翻译游戏内容。"
       },
       {
         "title": "难度等级",
-        "text": "为您的观众调整可用的难度选项。"
+        "text": "为观众调整游戏的难度。"
       },
       {
         "title": "人工智能图像",
-        "text": "如果此功能可用，则生成或使用匹配图像。"
+        "text": "为您的游戏内容创建匹配的图像。"
       },
       {
         "title": "节省时间",
@@ -96,11 +96,11 @@ export const zh = {
   "ivr": {
     "title": "智能IVR系统",
     "highlight": "手机游戏",
-    "description": "MegaClick 可能支持在选定区域和配置中通过 IVR 服务进行基于电话的参与。在提供 IVR 的情况下，可能不需要互联网接入或智能手机。可用性、支持的国家/地区、电话号码、语言和功能可能会有所不同。",
+    "description": "让玩家通过电话参与，无需互联网连接或智能手机。 IVR 可用性取决于支持的区域和服务。",
     "cards": [
       {
         "title": "电话",
-        "text": "使用支持 IVR 服务的电话号码加入。"
+        "text": "使用支持的电话号码加入。"
       },
       {
         "title": "语音问题",
@@ -108,102 +108,102 @@ export const zh = {
       },
       {
         "title": "电话键盘",
-        "text": "在支持的情况下使用电话键盘数字接听。"
+        "text": "使用电话键盘回答问题。"
       },
       {
         "title": "即时的",
-        "text": "结果可能会根据可用服务实时更新。"
+        "text": "实时关注比赛结果。"
       },
       {
         "title": "无障碍",
-        "text": "基于电话的参与可能会提供另一种可行的加入方式。"
+        "text": "为参与者提供另一种加入游戏的方式。"
       },
       {
         "title": "多语言",
-        "text": "支持的 IVR 语言可能因地区和服务可用性而异。"
+        "text": "使用受支持的语言来获得基于电话的体验。"
       }
     ],
     "bottom": {
       "title": "没有互联网？没有智能手机？需要其他方式参与吗？",
-      "highlight": "MegaClick IVR 可能会在可用的情况下提供基于电话的参与。"
+      "highlight": "MegaClick IVR 为受支持的地区带来了基于电话的参与。"
     }
   },
   "demo": {
     "title": "尝试",
     "highlight": "MegaClick",
-    "description": "不要满足于屏幕截图。探索可用的演示体验并了解 MegaClick 如何为您的玩家服务。演示功能仅用于演示目的，可能与最终平台有所不同。",
+    "description": "不要满足于屏幕截图。探索 MegaClick 演示并体验交互式游戏如何为您的玩家服务。",
     "liveTitle": "🎮 现场演示游戏",
     "demoUrl": "https://megaclick.co.il/demo",
     "joinButton": "🎮 加入演示",
     "scanText": "或用手机扫描二维码",
     "benefits": [
-      "在支持的情况下几秒钟内即可加入",
-      "无需应用即可获得受支持的体验",
-      "上线前体验平台"
+      "几秒钟内加入",
+      "无需应用程序",
+      "体验平台"
     ],
     "cta": "🚀 创建游戏"
   },
   "faq": {
     "title": "常见问题解答",
-    "description": "我们收集了一些常见问题。 MegaClick 正在不断发展，因此功能、可用性和定价可能会随着时间而变化。",
+    "description": "我们收集了一些有关 MegaClick 的最常见问题。",
     "items": [
       {
         "q": "MegaClick 是免费的吗？",
-        "a": "某些功能或服务可能免费提供，而其他功能或服务可能需要付费。随着平台的发展，可用性和定价可能会发生变化。"
+        "a": "MegaClick 提供免费的功能和体验。某些高级功能或服务可能需要付费。随着平台的发展，定价和可用性可能会发生变化。"
       },
       {
         "q": "我需要安装应用程序吗？",
-        "a": "对于受支持的体验，参与者可以使用链接或二维码直接从浏览器加入。具体要求可能因功能而异。"
+        "a": "不需要。对于受支持的体验，参与者可以使用链接或二维码直接从浏览器加入。"
       },
       {
         "q": "有多少玩家可以加入？",
-        "a": "参与者的容量可能取决于游戏、基础设施、计划和当前的服务限制。除非明确说明，否则我们不保证同时参加者的具体数量。"
+        "a": "同时参与者的数量可能取决于游戏、基础设施和服务限制。"
       },
       {
         "q": "支持哪些设备？",
-        "a": "MegaClick 旨在跨受支持的手机、平板电脑和桌面设备运行。兼容性可能因浏览器、操作系统和功能而异。"
+        "a": "MegaClick 专为手机、平板电脑和桌面设备而设计。兼容性可能因浏览器和功能而异。"
       },
       {
         "q": "我可以使用人工智能创建游戏吗？",
-        "a": "人工智能驱动的游戏创作正在作为 MegaClick 的一部分进行开发。可用性、限制和功能可能会随着时间的推移而改变。"
+        "a": "是的。 MegaClick 包含人工智能驱动的工具，旨在帮助您更快地创建游戏和问题。"
       },
       {
         "q": "我可以添加图像和视频吗？",
-        "a": "支持的游戏可能允许图像和视频。可用的媒体功能可能会因游戏和当前平台功能而异。"
+        "a": "是的。支持的游戏内容可以包括图像和视频。"
       },
       {
         "q": "MegaClick 支持多种语言吗？",
-        "a": "MegaClick 的开发支持多种语言。并非所有功能或服务都必然以每种语言提供。"
+        "a": "是的。 MegaClick 的开发支持多种语言。可用性可能因功能和地区而异。"
       },
       {
         "q": "玩家如何加入游戏？",
-        "a": "根据可用的体验，玩家可以使用链接、二维码或支持的 IVR 电话服务加入。并非所有加入方法都适用于每个地区。"
+        "a": "玩家可以使用链接或二维码加入，并且可以通过支持的 IVR 服务进行基于电话的参与。"
       }
     ]
   },
   "about": {
     "badge": "很高兴见到你",
     "title": "MegaClick",
-    "description": "MegaClick 是一个正在开发的平台，旨在帮助人们创建和参与交互式实时体验。",
-    "description2": "该平台正在开发人工智能驱动的工具、IVR、多语言支持、跨设备访问和实时功能。可用性可能因功能、区域和开发阶段而异。",
-    "description3": "无论您是教师、讲师、企业主、活动组织者还是只是探索互动体验，MegaClick 都致力于让游戏创建变得简单且易于访问。",
+    "description": "MegaClick 是一个用于创建和参与交互式实时体验的平台。",
+    "description2": "该平台结合了人工智能工具、IVR、多语言支持、跨设备访问和实时功能，使交互体验变得简单而有吸引力。",
+    "description3": "无论您是教师、讲师、企业主、活动组织者，还是只是在寻找更好的方式来吸引人们，MegaClick 都旨在让游戏创建变得快速且易于访问。",
     "button": "🚀 开始探索",
     "cards": [
       {
         "title": "人工智能驱动",
-        "text": "尽可能使用人工智能辅助工具。"
+        "text": "使用人工智能辅助工具更快地创建游戏和问题。"
       },
       {
         "title": "为成长而生",
-        "text": "MegaClick 正在不断开发和改进。"
+        "text": "MegaClick 不断通过新功能进行改进。"
       },
       {
         "title": "快速创建",
-        "text": "使用当前可用的工具快速创建游戏。"
+        "text": "在几分钟内构建一个互动游戏。"
       },
       {
         "title": "现代体验",
-        "text": "专为交互式体验而设计的现代界面。"
+        "text": "专为玩家和创作者设计的干净且引人入胜的体验。"
       }
     ]
   },
@@ -212,7 +212,7 @@ export const zh = {
     "title1": "你的下一个",
     "highlight": "互动游戏",
     "title2": "从这里开始。",
-    "description": "探索 MegaClick 并使用当前可用的功能创建交互式体验。随着平台的发展，可用性、功能和定价可能会发生变化。",
+    "description": "创建互动体验、共享链接或二维码并让参与者实时加入。",
     "createButton": "🚀 创建游戏",
     "demoButton": "观看演示",
     "stats": [
@@ -222,7 +222,7 @@ export const zh = {
     ]
   },
   "footer": {
-    "logoParagraph": "MegaClick 是一个正在开发的平台，旨在利用人工智能工具、二维码参与和可用的 IVR 服务创建实时交互体验。",
+    "logoParagraph": "MegaClick 是一个利用人工智能工具、二维码参与和 IVR 服务（如果可用）创建实时交互体验的平台。",
     "linksTitle": "快速链接",
     "links": [
       "创建游戏",
@@ -235,8 +235,8 @@ export const zh = {
     "email": "megaclick.quiz@gmail.com",
     "site": "megaclick-quiz.vercel.app",
     "readyTitle": "准备好开始了吗？",
-    "readyDesc": "探索 MegaClick 并尝试当前可用的功能。某些功能可能需要付费，或者在您所在的地区可能尚不可用。",
-    "ctaButton": "🚀 探索 MegaClick",
+    "readyDesc": "创建一个互动游戏并探索 MegaClick 上提供的工具。",
+    "ctaButton": "🚀 创建游戏",
     "copyright": "© 2026 MegaClick。版权所有。",
     "builtWith": "使用 Next.js 与 ❤️ 构建"
   },
@@ -244,12 +244,12 @@ export const zh = {
     "badge": "网站正在开发中",
     "title1": "令人惊奇的事情",
     "highlight": "即将推出",
-    "description": "MegaClick 目前正在开发中。留下您的电子邮件，我们将通知您有关重要更新和未来可用性的信息。我们不保证特定的发布日期、功能集或在任何特定区域的可用性。",
+    "description": "MegaClick 目前正在开发中。留下您的电子邮件，我们将通知您有关重要更新和未来可用性的信息。",
     "emailPlaceholder": "输入您的电子邮件",
     "notifyButton": "🚀 通知我",
     "loading": "加入...",
     "successTitle": "✅ 你在名单上！",
-    "successText": "当有相关更新时，我们会通知您。加入该列表并不保证访问、可用性或特定的发布日期。",
+    "successText": "当有相关更新时，我们会通知您。",
     "emptyEmail": "请输入您的电子邮件。",
     "invalidEmail": "电子邮件地址无效。",
     "duplicate": "您已经在等候名单上了。",
@@ -258,7 +258,7 @@ export const zh = {
     "surveyInviteText": "在我们继续开发该平台时，一项简短的调查将帮助我们了解人们对 MegaClick 的需求。",
     "surveyButton": "参加调查",
     "surveyTitle": "帮助塑造 MegaClick",
-    "surveySubtitle": "请回答几个简单的问题，以帮助我们了解哪些功能和定价最有用。您的回答并不能保证会添加特定功能。",
+    "surveySubtitle": "请回答几个简单的问题，以帮助我们了解哪些功能和定价最有用。",
     "selectOption": "选择...",
     "userTypeQuestion": "你是谁？",
     "userTeacher": "老师",
@@ -307,19 +307,19 @@ export const zh = {
     "needPlaceholder": "告诉我们什么会让 MegaClick 对您真正有用......",
     "sendSurvey": "提交调查",
     "surveyThanksTitle": "🎉谢谢！",
-    "surveyThanksText": "您的反馈将帮助我们了解下一步要构建什么。它不保证将提供特定的功能、价格或服务。",
+    "surveyThanksText": "您的反馈将帮助我们了解下一步要构建什么。",
     "features": [
       {
         "title": "人工智能驱动",
-        "text": "人工智能辅助游戏创建（如果可用）。"
+        "text": "AI辅助游戏创作。"
       },
       {
         "title": "跨设备工作",
-        "text": "专为受支持的台式机、平板电脑和移动设备而设计。"
+        "text": "专为台式机、平板电脑和移动设备而设计。"
       },
       {
         "title": "多种语言",
-        "text": "语言可用性可能因功能和地区而异。"
+        "text": "跨平台支持多种语言。"
       }
     ]
   },
@@ -327,12 +327,12 @@ export const zh = {
     "badge": "互动演示",
     "title1": "体验MegaClick",
     "highlight": "发布前",
-    "description": "我们正在构建一个交互式演示，以便您可以在发布之前探索 MegaClick。演示功能仅用于演示目的，可能与最终产品有所不同。",
+    "description": "我们正在构建一个交互式演示，以便您可以在发布之前探索 MegaClick。演示功能可能与最终平台有所不同。",
     "emailPlaceholder": "输入您的电子邮件",
     "notifyButton": "🎮 通知我",
     "loading": "加入...",
     "successTitle": "✅ 你在名单上！",
-    "successText": "当交互式演示准备就绪时，我们会通知您。不保证访问、时间安排和可用功能。",
+    "successText": "当交互式演示准备就绪时，我们会通知您。",
     "emptyEmail": "请输入您的电子邮件。",
     "invalidEmail": "请输入有效的电子邮件地址。",
     "duplicate": "您已经在等候名单上了。",
@@ -341,7 +341,7 @@ export const zh = {
     "surveyInviteText": "回答 6 个简单问题，帮助我们决定演示应包含哪些内容。",
     "surveyButton": "开始调查",
     "surveyTitle": "演示调查",
-    "surveySubtitle": "您的反馈将有助于指导演示。它不保证将包含特定功能。",
+    "surveySubtitle": "您的反馈将有助于指导演示及其开发。",
     "wantedDemoQuestion": "您最想在演示中看到什么？",
     "demoLengthQuestion": "理想的演示应该多长？",
     "convincingQuestion": "什么会说服您尝试或注册 MegaClick？",
@@ -371,7 +371,7 @@ export const zh = {
     "featureManual": "手动游戏生成器",
     "sendSurvey": "提交调查",
     "surveyThanksTitle": "🎉谢谢！",
-    "surveyThanksText": "您的反馈将帮助我们构建令人惊叹的演示，但不能保证演示内容、时间安排和可用性。",
+    "surveyThanksText": "您的反馈将帮助我们构建令人惊叹的演示。",
     "features": [
       {
         "title": "互动演示",
@@ -379,11 +379,11 @@ export const zh = {
       },
       {
         "title": "根据您的反馈构建",
-        "text": "您的反馈有助于指导开发，但不保证具体的更改。"
+        "text": "您的反馈有助于指导演示的开发。"
       },
       {
         "title": "抢先体验",
-        "text": "成为可能尽早访问演示的人之一。"
+        "text": "成为第一批尝试演示的人之一。"
       }
     ]
   }

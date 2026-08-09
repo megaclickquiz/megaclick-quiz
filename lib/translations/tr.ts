@@ -14,215 +14,215 @@ export const tr = {
   "hero": {
     "titlePart1": "Her etkileşimi çevirin",
     "titleHighlight": "unutulmaz bir deneyime dönüştürün.",
-    "subtitle": "Dakikalar içinde etkileşimli bir deneyim oluşturun, bir bağlantı veya QR paylaşın ve herkesin herhangi bir cihazdan gerçek zamanlı olarak katılmasına izin verin.",
-    "ctaPrimary": "Ücretsiz oyun oluştur",
+    "subtitle": "Etkileşimli deneyimler oluşturun, bir bağlantı veya QR kodu paylaşın ve katılımcıların herhangi bir cihazdan gerçek zamanlı olarak katılmasına olanak tanıyın.",
+    "ctaPrimary": "Bir Oyun Oluştur",
     "bullets": [
       "Dakikalar içinde oluşturun",
-      "Yerleşik yapay zeka",
-      "20 dili destekler"
+      "Yapay zeka destekli araçlar",
+      "Çoklu dil desteği"
     ]
   },
   "features": {
     "titlePart1": "İnşa etmek için ihtiyacınız olan her şey",
-    "titleHighlight": "kazanan bir oyun",
-    "description": "Kolayca etkileşimli oyunlar oluşturun, katılımcıları gerçek zamanlı olarak yönetin ve tüm araçların keyfini tek bir yerde ücretsiz olarak çıkarın.",
+    "titleHighlight": "ilgi çekici bir oyun",
+    "description": "Tek bir yerden etkileşimli oyunlar oluşturun, katılımcıları gerçek zamanlı olarak yönetin ve güçlü araçları keşfedin.",
     "items": [
       {
         "title": "Akıllı Yapay Zeka",
-        "description": "Soruları, cevapları ve açıklamaları saniyeler içinde yazın."
+        "description": "Saniyeler içinde sorular, cevaplar ve açıklamalar oluşturmak için yapay zeka destekli araçları kullanın."
       },
       {
-        "title": "Zengin medya",
-        "description": "Her soruya resim ve video ekleyin."
+        "title": "Zengin Medya",
+        "description": "Oyun içeriğinize görseller ve videolar ekleyin."
       },
       {
         "title": "Skor Tablosu",
-        "description": "Skor tablosu oyun sırasında gerçek zamanlı olarak güncellenir."
+        "description": "Oyun sırasında liderlik tablosu güncellemelerini gerçek zamanlı olarak takip edin."
       },
       {
-        "title": "Herhangi bir cihaz",
-        "description": "Kurulum gerektirmeden telefon, tablet ve masaüstü."
+        "title": "Herhangi Bir Cihaz",
+        "description": "Katılımcılar herhangi bir uygulama yüklemeden telefon, tablet ve masaüstü cihazlarından katılabilirler."
       },
       {
-        "title": "IVR sistemi",
-        "description": "Telefon görüşmeleri yoluyla da oynayın."
+        "title": "IVR Sistemi",
+        "description": "Desteklenen bölgelerde IVR aracılığıyla oyunlara telefonla katılın."
       },
       {
-        "title": "20 dil",
-        "description": "Platform dünya çapında başlıca dillerde mevcuttur."
+        "title": "Çoklu Dil",
+        "description": "Birden çok dilde etkileşimli deneyimler oluşturun ve oynayın."
       },
       {
         "title": "Özelleştirme",
-        "description": "Logo, renkler ve resimler tamamen özelleştirilebilir."
+        "description": "Oyunlarınızı logolar, renkler, resimler ve desteklenen diğer seçeneklerle özelleştirin."
       },
       {
-        "title": "Başlamak için dakikalar",
-        "description": "Yeni bir oyun açın ve hemen başlayın."
+        "title": "Hızlı Başlangıç",
+        "description": "Bir oyun oluşturun ve birkaç dakika içinde başlayın."
       }
     ]
   },
   "ai": {
     "title": "Akıllı Oyun Oluşturucu",
     "brand": "MegaClick",
-    "description": "Bir konu girin veya bir belge yükleyin; yapay zeka, sorular, yanıtlar ve özelleştirme seçenekleri de dahil olmak üzere saniyeler içinde eksiksiz bir etkileşimli oyun oluşturacaktır.",
-    "button": "Yapay Zeka ile Ücretsiz Bir Oyun Oluşturun",
+    "description": "Bir konu girin veya desteklenen bir belgeyi yükleyin ve yapay zekayı kullanarak sorular, yanıtlar ve özelleştirme seçenekleriyle etkileşimli bir oyun oluşturun.",
+    "button": "Yapay Zeka ile Oyun Oluşturun",
     "cards": [
       {
         "title": "Yeni Oyun",
-        "text": "Herhangi bir konudan saniyeler içinde bir oyun oluşturun."
+        "text": "Yapay zekayı kullanarak herhangi bir konudan oyun oluşturun."
       },
       {
         "title": "Kelime / PDF",
-        "text": "Belgelerden ve sunumlardan sorular oluşturun."
+        "text": "Desteklenen belgelerden ve sunumlardan sorular oluşturun."
       },
       {
-        "title": "20 Dil",
-        "text": "Oyunun tamamı için otomatik çeviri."
+        "title": "Çoklu Dil",
+        "text": "Desteklenen dillerde oyun içeriği oluşturun ve çevirin."
       },
       {
         "title": "Zorluk Seviyesi",
-        "text": "Oyunu hedef kitlenize göre ayarlayın."
+        "text": "Hedef kitleniz için oyununuzun zorluğunu ayarlayın."
       },
       {
         "title": "Yapay Zeka Görselleri",
-        "text": "Her soru için eşleşen görseller oluşturun."
+        "text": "Oyun içeriğiniz için eşleşen görseller oluşturun."
       },
       {
         "title": "Zamandan Tasarruf Edin",
-        "text": "Saatlerce süren manuel çalışmadan tasarruf edin."
+        "text": "Yapay zeka destekli oyun oluşturmayla manuel çalışmayı azaltın."
       }
     ]
   },
   "ivr": {
     "title": "Akıllı IVR Sistemi",
     "highlight": "Telefon Oyunları için",
-    "description": "İnternet veya uygulama gerekmez. Oyuncular sadece arar, soruları dinler ve gerçek zamanlı olarak katılırlar.",
+    "description": "Oyuncuların internet bağlantısına veya akıllı telefona ihtiyaç duymadan telefonla katılmasına izin verin. IVR'nin kullanılabilirliği desteklenen bölgelere ve hizmetlere bağlıdır.",
     "cards": [
       {
         "title": "Telefon Görüşmesi",
-        "text": "Numarayı arayarak oyuna katılın."
+        "text": "Desteklenen bir telefon numarasını kullanarak katılın."
       },
       {
         "title": "Sesli Sorular",
-        "text": "Sorular otomatik olarak oynatılır."
+        "text": "Sorular telefon sistemi üzerinden otomatik olarak oynatılabilmektedir."
       },
       {
         "title": "Telefon Tuş Takımı",
-        "text": "Telefon rakamlarını kullanarak cevap verin."
+        "text": "Telefonun tuş takımını kullanarak soruları yanıtlayın."
       },
       {
         "title": "Gerçek zamanlı",
-        "text": "Sonuçlar anında güncellenir."
+        "text": "Oyun sonuçlarını gerçek zamanlı olarak takip edin."
       },
       {
-        "title": "Herkes İçin",
-        "text": "Her yaşa ve beceri seviyesine uygundur."
+        "title": "Erişilebilirlik",
+        "text": "Katılımcılara oyununuza katılmaları için başka bir yol sunun."
       },
       {
         "title": "Çoklu dil",
-        "text": "Birden fazla dilde oynayın."
+        "text": "Telefon tabanlı deneyimler için desteklenen dilleri kullanın."
       }
     ],
     "bottom": {
-      "title": "İnternet yok mu? Akıllı telefon yok mu? Daha iyi erişilebilirliğe mi ihtiyacınız var?",
-      "highlight": "MegaClick IVR herkesin katılmasına olanak tanır."
+      "title": "İnternet yok mu? Akıllı telefon yok mu? Katılmak için başka bir yola mı ihtiyacınız var?",
+      "highlight": "MegaClick IVR, desteklenen bölgelere telefon tabanlı katılım sağlar."
     }
   },
   "demo": {
     "title": "Denemek",
     "highlight": "MegaClick",
-    "description": "Ekran görüntüleri ile yetinmeyin. Canlı demo oyununa katılın ve MegaClick'i tıpkı oyuncularınız gibi deneyimleyin.",
+    "description": "Ekran görüntüleri ile yetinmeyin. MegaClick demosunu keşfedin ve etkileşimli oyunların oyuncularınız için nasıl çalışabileceğini deneyimleyin.",
     "liveTitle": "🎮 Canlı Demo Oyunu",
     "demoUrl": "https://megaclick.co.il/demo",
-    "joinButton": "🎮 Demoya Şimdi Katılın",
+    "joinButton": "🎮 Demoya Katılın",
     "scanText": "Veya QR kodunu telefonunuzla tarayın",
     "benefits": [
       "Saniyeler içinde katılın",
       "Uygulamaya gerek yok",
-      "Gerçek oyun deneyimi"
+      "Platformu deneyimleyin"
     ],
-    "cta": "🚀 Ücretsiz Oyununuzu Yaratın"
+    "cta": "🚀 Bir Oyun Oluştur"
   },
   "faq": {
     "title": "Sıkça Sorulan Sorular",
-    "description": "En sık sorulan soruları bir araya getirdik.\nEğer bir cevap bulamazsanız, size yardımcı olmaktan memnuniyet duyarız.",
+    "description": "MegaClick hakkında en sık sorulan sorulardan bazılarını bir araya getirdik.",
     "items": [
       {
-        "q": "MegaClick gerçekten ücretsiz mi?",
-        "a": "Evet. Tüm temel özellikler ücretsiz olarak mevcuttur."
+        "q": "MegaClick ücretsiz mi?",
+        "a": "MegaClick ücretsiz özellikler ve deneyimler sunar. Bazı gelişmiş özellikler veya hizmetler ödeme gerektirebilir. Platform geliştikçe fiyatlandırma ve kullanılabilirlik değişebilir."
       },
       {
         "q": "Bir uygulama yüklemem gerekiyor mu?",
-        "a": "Hayır. Katılımcılar bir bağlantı veya QR kodu kullanarak doğrudan tarayıcılarından katılırlar."
+        "a": "Hayır. Desteklenen deneyimlere katılımcılar bir bağlantı veya QR kodu kullanarak doğrudan tarayıcılarından katılabilirler."
       },
       {
         "q": "Kaç oyuncu katılabilir?",
-        "a": "MegaClick çok sayıda eşzamanlı katılımcıyı destekler."
+        "a": "Eş zamanlı katılımcı sayısı oyuna, altyapıya ve hizmet limitlerine bağlı olabilir."
       },
       {
         "q": "Hangi cihazlar destekleniyor?",
-        "a": "Telefonlar, tabletler ve masaüstü bilgisayarlar."
+        "a": "MegaClick telefonlar, tabletler ve masaüstü cihazlar için tasarlanmıştır. Uyumluluk, tarayıcıya ve özelliğe bağlı olarak değişiklik gösterebilir."
       },
       {
         "q": "Yapay zeka kullanarak oyunlar oluşturabilir miyim?",
-        "a": "Evet. Yapay zeka oluşturucu saniyeler içinde oyunlar yaratır."
+        "a": "Evet. MegaClick, oyunları ve soruları daha hızlı oluşturmanıza yardımcı olmak için tasarlanmış yapay zeka destekli araçlar içerir."
       },
       {
         "q": "Resim ve video ekleyebilir miyim?",
-        "a": "Evet. Her soru zengin medyayı içerebilir."
+        "a": "Evet. Desteklenen oyun içeriği görselleri ve videoları içerebilir."
       },
       {
         "q": "MegaClick birden fazla dili destekliyor mu?",
-        "a": "Evet. MegaClick 20 dili desteklemektedir."
+        "a": "Evet. MegaClick birden fazla dil desteğiyle geliştirilmektedir. Kullanılabilirlik, özelliğe ve bölgeye göre değişebilir."
       },
       {
         "q": "Oyuncular oyuna nasıl katılır?",
-        "a": "Bir bağlantı, QR kodu veya IVR telefon sistemini kullanma."
+        "a": "Oyuncular bir bağlantı veya QR kodu kullanarak katılabilir ve desteklenen IVR hizmetleri aracılığıyla telefon tabanlı katılım mümkündür."
       }
     ]
   },
   "about": {
     "badge": "Tanıştığıma memnun oldum",
     "title": "MegaClick",
-    "description": "MegaClick, herkesin hızlı ve kolay bir şekilde ilgi çekici deneyimler oluşturmasına olanak tanıyan, gerçek zamanlı etkileşimli oyunlar oluşturmaya yönelik bir platformdur.",
-    "description2": "Platform, yapay zeka, IVR, 20 dil desteği, cihazlar arası uyumluluk ve gerçek zamanlı güncellemeleri birleştirerek her dersin, etkinliğin veya konferansın unutulmaz olmasını sağlar.",
-    "description3": "İster öğretmen, öğretim görevlisi, işletme sahibi veya etkinlik organizatörü olun, MegaClick süreci basit, hızlı ve erişilebilir kılmak için tasarlandı.",
-    "button": "🚀 Oluşturmaya Başlayın",
+    "description": "MegaClick, etkileşimli gerçek zamanlı deneyimler oluşturmaya ve bunlara katılmaya yönelik bir platformdur.",
+    "description2": "Platform, etkileşimli deneyimleri basit ve ilgi çekici hale getirmek için yapay zeka destekli araçları, IVR'yi, çoklu dil desteğini, cihazlar arası erişimi ve gerçek zamanlı özellikleri birleştiriyor.",
+    "description3": "İster öğretmen, öğretim görevlisi, işletme sahibi, etkinlik organizatörü olun, ister yalnızca insanlarla etkileşim kurmanın daha iyi bir yolunu arıyor olun, MegaClick oyun oluşturmayı hızlı ve erişilebilir kılmak için tasarlanmıştır.",
+    "button": "🚀 Keşfetmeye Başlayın",
     "cards": [
       {
-        "title": "Gelişmiş Yapay Zeka",
-        "text": "Saniyeler içinde oyunlar ve sorular oluşturur."
+        "title": "Yapay Zeka Destekli",
+        "text": "Yapay zeka destekli araçlarla oyunları ve soruları daha hızlı oluşturun."
       },
       {
-        "title": "Güvenilir",
-        "text": "Okullar, etkinlikler ve işletmeler için mükemmeldir."
+        "title": "Büyümek için Tasarlandı",
+        "text": "MegaClick yeni özelliklerle sürekli olarak geliştirilmektedir."
       },
       {
-        "title": "Yıldırım Hızında",
-        "text": "Dakikalar içinde yeni bir oyun oluşturun."
+        "title": "Hızlı Oluşturulur",
+        "text": "Dakikalar içinde etkileşimli bir oyun oluşturun."
       },
       {
         "title": "Modern Deneyim",
-        "text": "Olağanüstü bir kullanıcı deneyimi sunan güzel tasarım."
+        "text": "Oyuncular ve yaratıcılar için tasarlanmış temiz ve ilgi çekici bir deneyim."
       }
     ]
   },
   "final": {
     "badge": "MegaClick",
     "title1": "Bir sonraki",
-    "highlight": "unutulmaz oyun",
+    "highlight": "interaktif oyun",
     "title2": "burada başlıyor.",
-    "description": "Dakikalar içinde etkileşimli bir oyun oluşturun, bir bağlantıyı veya QR kodunu paylaşın ve herkesin herhangi bir cihazdan gerçek zamanlı olarak katılmasına izin verin.",
-    "createButton": "🚀 Ücretsiz Oyun Oluştur",
+    "description": "Etkileşimli bir deneyim yaratın, bir bağlantı veya QR kodu paylaşın ve katılımcıların gerçek zamanlı olarak katılmasına olanak tanıyın.",
+    "createButton": "🚀 Bir Oyun Oluştur",
     "demoButton": "Demoyu İzle",
     "stats": [
       "Desteklenen Diller",
-      "Yapay Zeka Oyunu Oluşturma",
-      "Telefonla Oynat"
+      "Yapay Zeka Destekli Yaratım",
+      "Mümkün Olduğunda Telefonla Katılım"
     ]
   },
   "footer": {
-    "logoParagraph": "MegaClick, AI, QR ve IVR desteğiyle gerçek zamanlı etkileşimli deneyimler oluşturmaya yönelik bir platformdur.",
+    "logoParagraph": "MegaClick, yapay zeka destekli araçlar, QR katılımı ve mevcut olduğunda IVR hizmetleriyle gerçek zamanlı etkileşimli deneyimler oluşturmaya yönelik bir platformdur.",
     "linksTitle": "Hızlı Bağlantılar",
     "links": [
       "Oyun Oluştur",
@@ -235,8 +235,8 @@ export const tr = {
     "email": "megaclick.quiz@gmail.com",
     "site": "megaclick-quiz.vercel.app",
     "readyTitle": "Başlamaya hazır mısınız?",
-    "readyDesc": "İlk oyununuzu birkaç dakika içinde ücretsiz olarak oluşturun.",
-    "ctaButton": "🚀 Oyun Oluştur",
+    "readyDesc": "Etkileşimli bir oyun oluşturun ve MegaClick'te bulunan araçları keşfedin.",
+    "ctaButton": "🚀 Bir Oyun Oluştur",
     "copyright": "© 2026 MegaClick. Her hakkı saklıdır.",
     "builtWith": "Next.js kullanılarak ❤️ ile oluşturuldu"
   },
@@ -244,28 +244,146 @@ export const tr = {
     "badge": "Web Sitesi Geliştirme Aşamasında",
     "title1": "İnanılmaz bir şey",
     "highlight": "Yakında Geliyor",
-    "description": "MegaClick neredeyse hazır. E-postanızı bırakın, lansman gününde sizi bilgilendireceğiz.",
+    "description": "MegaClick şu anda geliştirilme aşamasındadır. E-postanızı bırakın, sizi önemli güncellemeler ve gelecekteki kullanılabilirlik hakkında bilgilendirelim.",
     "emailPlaceholder": "E-postanızı girin",
     "notifyButton": "🚀 Bana Bildir",
     "loading": "Katılıyor...",
     "successTitle": "✅ Listedesiniz!",
-    "successText": "MegaClick başlatıldığında sizi bilgilendireceğiz.",
+    "successText": "İlgili güncellemeler olduğunda sizi bilgilendireceğiz.",
     "emptyEmail": "Lütfen e-postanızı girin.",
     "invalidEmail": "Geçersiz e-posta adresi.",
     "duplicate": "Zaten bekleme listesindesiniz.",
     "error": "Bir şeyler ters gitti.",
+    "surveyInviteTitle": "Küçük bir iyilik daha mı? 🙏",
+    "surveyInviteText": "Kısa bir anket, biz platformu geliştirmeye devam ederken insanların MegaClick'ten ne istediğini anlamamıza yardımcı olacak.",
+    "surveyButton": "Ankete Katılın",
+    "surveyTitle": "MegaClick'i Şekillendirmeye Yardım Edin",
+    "surveySubtitle": "Hangi özelliklerin ve fiyatlandırmanın en yararlı olacağını anlamamıza yardımcı olacak birkaç kısa soruyu yanıtlayın.",
+    "selectOption": "Seçme...",
+    "userTypeQuestion": "Sen kimsin?",
+    "userTeacher": "Öğretmen",
+    "userStudent": "Öğrenci",
+    "userBusiness": "İşletme",
+    "userParent": "Ebeveyn",
+    "userOther": "Diğer",
+    "visitReasonQuestion": "MegaClick'i esas olarak ne için kullanırsınız?",
+    "reasonEducation": "Eğitim ve öğretim",
+    "reasonBusiness": "İş ve eğitim",
+    "reasonFamily": "Aile ve kişisel kullanım",
+    "reasonEvents": "Etkinlikler ve konferanslar",
+    "reasonMarketing": "Pazarlama ve katılım",
+    "reasonCurious": "sadece merak ediyorum",
+    "reasonOther": "Diğer",
+    "usageQuestion": "MegaClick'i ne sıklıkla kullanacağınızı düşünüyorsunuz?",
+    "daily": "Her gün",
+    "weekly": "Her hafta",
+    "monthly": "Her ay",
+    "rarely": "Sadece ara sıra",
+    "recommendQuestion": "Beğendiyseniz MegaClick'i önerir misiniz?",
+    "yes": "Kesinlikle",
+    "maybe": "Belki",
+    "no": "Muhtemelen hayır",
+    "launchQuestion": "MegaClick'in ne zaman başlatılmasını istiyorsunuz?",
+    "launchASAP": "Mümkün olan en kısa sürede",
+    "launch1Month": "1 ay içinde",
+    "launch3Months": "3 ay içinde",
+    "launch6Months": "6 ay içinde",
+    "launchWhenReady": "Ne zaman hazır olursa",
+    "featureQuestion": "Hangi MegaClick özelliği sizi en çok ilgilendiriyor?",
+    "featureAI": "Yapay Zeka Oyun Oluşturucu",
+    "featureQR": "QR Kod Katılma",
+    "featureIVR": "Telefon (IVR)",
+    "featureDocuments": "Word / PDF'den oyunlar oluşturun",
+    "featureManual": "Manuel Oyun Oluşturucu",
+    "priceQuestion": "MegaClick için ne kadar ödemeye hazırsınız?",
+    "priceHint": "Cevabınız hangi fiyatlandırmanın adil ve erişilebilir olabileceğini anlamamıza yardımcı olur. Fiyatlandırma nihai değildir ve değişebilir.",
+    "priceFree": "Sadece bedavaysa kullanırım",
+    "price5": "ayda 5$",
+    "price10": "Aylık 10$",
+    "price20": "Aylık 20$",
+    "price50": "Aylık 50$",
+    "price100": "Aylık 100$+",
+    "needQuestion": "MegaClick'in size yardımcı olmasını istediğiniz en büyük şey nedir?",
+    "needPlaceholder": "MegaClick'i sizin için neyin gerçekten yararlı kılacağını bize bildirin...",
+    "sendSurvey": "Anketi Gönder",
+    "surveyThanksTitle": "🎉 Teşekkür ederiz!",
+    "surveyThanksText": "Geri bildiriminiz bundan sonra ne yapacağımızı anlamamıza yardımcı olacaktır.",
     "features": [
       {
         "title": "Yapay Zeka Destekli",
-        "text": "Yapay zeka ile saniyeler içinde oyunlar oluşturun."
+        "text": "Yapay zeka destekli oyun oluşturma."
       },
       {
-        "title": "Her Yerde Çalışır",
-        "text": "Masaüstü, tablet ve mobil."
+        "title": "Cihazlarda Çalışır",
+        "text": "Masaüstü, tablet ve mobil cihazlar için tasarlanmıştır."
       },
       {
-        "title": "20 Dil",
-        "text": "Dünya çapındaki izleyiciler için tasarlandı."
+        "title": "Çoklu Dil",
+        "text": "Platform genelinde birden fazla dil desteği."
+      }
+    ]
+  },
+  "demoComingSoon": {
+    "badge": "İnteraktif Demo",
+    "title1": "MegaClick'i deneyimleyin",
+    "highlight": "Lansmandan Önce",
+    "description": "MegaClick'i lansmandan önce keşfedebilmeniz için etkileşimli bir demo oluşturuyoruz. Demo özellikleri son platformdan farklı olabilir.",
+    "emailPlaceholder": "E-postanızı girin",
+    "notifyButton": "🎮 Bana Bildir",
+    "loading": "Katılıyor...",
+    "successTitle": "✅ Listedesiniz!",
+    "successText": "İnteraktif demo hazır olduğunda size haber vereceğiz.",
+    "emptyEmail": "Lütfen e-postanızı girin.",
+    "invalidEmail": "Geçerli bir e.",
+    "duplicate": "Zaten bekleme listesindesiniz.",
+    "error": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "surveyInviteTitle": "Mükemmel demoyu oluşturmamıza yardımcı olun",
+    "surveyInviteText": "Demonun neleri içermesi gerektiğine karar vermemize yardımcı olacak 6 kısa soruyu yanıtlayın.",
+    "surveyButton": "Anketi Başlat",
+    "surveyTitle": "Demo Anketi",
+    "surveySubtitle": "Geri bildiriminiz demoyu ve gelişimini yönlendirmeye yardımcı olacaktır.",
+    "wantedDemoQuestion": "Demoda en çok neyi görmek istersiniz?",
+    "demoLengthQuestion": "İdeal demo ne kadar uzunlukta olmalıdır?",
+    "convincingQuestion": "Sizi MegaClick'i denemeye veya kaydolmaya ne ikna eder?",
+    "simplicityQuestion": "Kullanım kolaylığı sizin için ne kadar önemli?",
+    "firstFeatureQuestion": "İlk önce hangi özelliği denersiniz?",
+    "commentsQuestion": "Demoda görmek istediğiniz başka bir şey var mı?",
+    "selectOption": "Bir seçenek seçin",
+    "demoAI": "Yapay zeka ile oyun yaratın",
+    "demoLiveGame": "Canlı çok oyunculu oyun",
+    "demoIVR": "Telefon (IVR) deneyimi",
+    "demoFullPlatform": "Eksiksiz platform",
+    "lessThan2": "2 dakikadan az",
+    "between2and5": "2–5 dakika",
+    "between5and10": "5–10 dakika",
+    "moreThan10": "10 dakikadan fazla",
+    "seeGameCreation": "Bir oyunun yaratıldığını görün",
+    "seeRealPlayers": "Gerçek oyuncuların katılımını izleyin",
+    "seeScoreboard": "Canlı skor tablosunu görün",
+    "seeEverything": "Tüm süreci görün",
+    "veryImportant": "Çok önemli",
+    "important": "Önemli",
+    "notImportant": "Çok önemli değil",
+    "featureAI": "Yapay Zeka Oyun Oluşturucu",
+    "featureQR": "QR Kod Katılma",
+    "featureIVR": "Telefon (IVR)",
+    "featureDocuments": "Word / PDF'den oluştur",
+    "featureManual": "Manuel Oyun Oluşturucu",
+    "sendSurvey": "Anketi Gönder",
+    "surveyThanksTitle": "🎉 Teşekkür ederiz!",
+    "surveyThanksText": "Geri bildiriminiz harika bir demo oluşturmamıza yardımcı olacaktır.",
+    "features": [
+      {
+        "title": "İnteraktif Demo",
+        "text": "Resmi lansmandan önce MegaClick'i keşfedin."
+      },
+      {
+        "title": "Geri Bildirimlerinizle Oluşturuldu",
+        "text": "Geri bildiriminiz demonun geliştirilmesine rehberlik etmeye yardımcı olur."
+      },
+      {
+        "title": "Erken Erişim",
+        "text": "Demoyu deneyen ilk kişilerden biri olun."
       }
     ]
   }
