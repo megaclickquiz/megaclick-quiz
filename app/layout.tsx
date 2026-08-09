@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 import { LanguageProvider } from "@/components/LanguageProvider";
-import ConsentGate from "@/components/privacy/ConsentGate";
-
+import ConsentGate from "@/components/ConsentGate";
 export const metadata: Metadata = {
   title: "MegaClick - משחקים אינטראקטיביים בזמן אמת",
   description:
