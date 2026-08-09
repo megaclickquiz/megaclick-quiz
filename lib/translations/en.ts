@@ -9,7 +9,7 @@ export const en = {
     titlePart1: 'Turn every interaction',
     titleHighlight: 'into a memorable experience.',
     subtitle:
-      'Create interactive experiences, share a link or QR code, and let participants join in real time. Features, availability and access may vary depending on the platform, region and current service availability.',
+      'Create interactive experiences, share a link or QR code, and let participants join in real time from any device.',
     ctaPrimary: 'Create a Game',
     bullets: [
       'Create in minutes',
@@ -22,47 +22,47 @@ export const en = {
     titlePart1: 'Everything you need to build',
     titleHighlight: 'an engaging game',
     description:
-      'Build interactive games, manage participants in real time and explore a growing set of tools in one place. Features and availability may change as MegaClick continues to develop.',
+      'Build interactive games, manage participants in real time and explore powerful tools in one place.',
     items: [
       {
         title: 'Smart AI',
         description:
-          'Use AI-powered tools to help create questions, answers and explanations.'
+          'Use AI-powered tools to create questions, answers and explanations in seconds.'
       },
       {
         title: 'Rich Media',
         description:
-          'Add images and videos to supported game content.'
+          'Add images and videos to your game content.'
       },
       {
         title: 'Scoreboard',
         description:
-          'View leaderboard updates in real time when supported.'
+          'Follow leaderboard updates in real time during the game.'
       },
       {
         title: 'Any Device',
         description:
-          'Participants can join from supported phones, tablets and desktop devices without installing an app.'
+          'Participants can join from phones, tablets and desktop devices without installing an app.'
       },
       {
         title: 'IVR System',
         description:
-          'Phone-based participation may be available in supported regions and services.'
+          'Join games by phone through IVR in supported regions.'
       },
       {
         title: 'Multiple Languages',
         description:
-          'MegaClick is being developed with support for multiple languages. Availability may vary by feature.'
+          'Create and play interactive experiences in multiple languages.'
       },
       {
         title: 'Customization',
         description:
-          'Customize supported game elements such as logos, colors and images.'
+          'Customize your games with logos, colors, images and other supported options.'
       },
       {
         title: 'Quick to Start',
         description:
-          'Create a game quickly using the features currently available on the platform.'
+          'Create a game and get started in minutes.'
       }
     ]
   },
@@ -72,14 +72,14 @@ export const en = {
     brand: "MegaClick",
 
     description:
-      "Enter a topic or upload a supported document and use AI-powered tools to help generate an interactive game, including questions, answers and customization options. AI features and limits may change over time.",
+      "Enter a topic or upload a supported document and use AI to generate an interactive game with questions, answers and customization options.",
 
     button: "Create a Game with AI",
 
     cards: [
       {
         title: "New Game",
-        text: "Generate a game from a topic using AI-powered tools."
+        text: "Generate a game from any topic using AI."
       },
       {
         title: "Word / PDF",
@@ -87,15 +87,15 @@ export const en = {
       },
       {
         title: "Multiple Languages",
-        text: "Use available language and translation features where supported."
+        text: "Create and translate game content across supported languages."
       },
       {
         title: "Difficulty Level",
-        text: "Adjust available difficulty options for your audience."
+        text: "Adjust the difficulty of your game for your audience."
       },
       {
         title: "AI Images",
-        text: "Generate or use matching images where this feature is available."
+        text: "Create matching images for your game content."
       },
       {
         title: "Save Time",
@@ -109,32 +109,32 @@ export const en = {
     highlight: "for Phone Games",
 
     description:
-      "MegaClick may support phone-based participation through IVR services in selected regions and configurations. Internet access or a smartphone may not be required where IVR is available. Availability, supported countries, phone numbers, languages and functionality may vary.",
+      "Let players participate by phone without needing an internet connection or smartphone. IVR availability depends on supported regions and services.",
 
     cards: [
       {
         title: "Phone Call",
-        text: "Join using a supported phone number where IVR service is available."
+        text: "Join using a supported phone number."
       },
       {
         title: "Voice Questions",
-        text: "Questions may be played automatically through the phone system."
+        text: "Questions can be played automatically through the phone system."
       },
       {
         title: "Phone Keypad",
-        text: "Answer using phone keypad digits where supported."
+        text: "Answer questions using the phone keypad."
       },
       {
         title: "Real-Time",
-        text: "Results may be updated in real time depending on the available service."
+        text: "Follow game results in real time."
       },
       {
         title: "Accessibility",
-        text: "Phone-based participation may provide an alternative way to join where available."
+        text: "Give participants another way to join your game."
       },
       {
         title: "Multi-language",
-        text: "Supported IVR languages may vary by region and service availability."
+        text: "Use supported languages for phone-based experiences."
       }
     ],
 
@@ -142,7 +142,7 @@ export const en = {
       title:
         "No internet? No smartphone? Need another way to participate?",
       highlight:
-        "MegaClick IVR may provide phone-based participation where available."
+        "MegaClick IVR brings phone-based participation to supported regions."
     }
   },
 
@@ -151,7 +151,7 @@ export const en = {
     highlight: "MegaClick",
 
     description:
-      "Don't settle for screenshots. Explore the available demo experience and see how MegaClick may work for your players. Demo features are for demonstration purposes and may differ from the final platform.",
+      "Don't settle for screenshots. Explore the MegaClick demo and experience how interactive games can work for your players.",
 
     liveTitle: "🎮 Live Demo Game",
 
@@ -162,9 +162,9 @@ export const en = {
     scanText: "Or scan the QR code with your phone",
 
     benefits: [
-      "Join in seconds where supported",
-      "No app required for supported experiences",
-      "Experience the platform before launch",
+      "Join in seconds",
+      "No app required",
+      "Experience the platform",
     ],
 
     cta: "🚀 Create a Game",
@@ -174,40 +174,40 @@ export const en = {
     title: "Frequently Asked Questions",
 
     description:
-      "We've gathered some common questions. MegaClick is continuously evolving, so features, availability and pricing may change over time.",
+      "We've gathered some of the most common questions about MegaClick.",
 
     items: [
       {
         q: "Is MegaClick free?",
-        a: "Some features or services may be available at no cost, while others may require payment. Availability and pricing may change as the platform develops."
+        a: "MegaClick offers free features and experiences. Some advanced features or services may require payment. Pricing and availability may change as the platform develops."
       },
       {
         q: "Do I need to install an app?",
-        a: "For supported experiences, participants can join directly from a browser using a link or QR code. Specific requirements may vary by feature."
+        a: "No. For supported experiences, participants can join directly from their browser using a link or QR code."
       },
       {
         q: "How many players can join?",
-        a: "Participant capacity may depend on the game, infrastructure, plan and current service limits. We do not guarantee a specific number of simultaneous participants unless explicitly stated."
+        a: "The number of simultaneous participants may depend on the game, infrastructure and service limits."
       },
       {
         q: "Which devices are supported?",
-        a: "MegaClick is designed to work across supported phones, tablets and desktop devices. Compatibility may vary by browser, operating system and feature."
+        a: "MegaClick is designed for phones, tablets and desktop devices. Compatibility may vary depending on the browser and feature."
       },
       {
         q: "Can I create games using AI?",
-        a: "AI-powered game creation is being developed as part of MegaClick. Availability, limits and functionality may change over time."
+        a: "Yes. MegaClick includes AI-powered tools designed to help you create games and questions faster."
       },
       {
         q: "Can I add images and videos?",
-        a: "Supported games may allow images and videos. Available media features may vary depending on the game and current platform capabilities."
+        a: "Yes. Supported game content can include images and videos."
       },
       {
         q: "Does MegaClick support multiple languages?",
-        a: "MegaClick is being developed with support for multiple languages. Not every feature or service is necessarily available in every language."
+        a: "Yes. MegaClick is being developed with support for multiple languages. Availability may vary by feature and region."
       },
       {
         q: "How do players join a game?",
-        a: "Depending on the available experience, players may join using a link, QR code or supported IVR phone service. Not every joining method is available in every region."
+        a: "Players can join using a link or QR code, and phone-based participation is available through supported IVR services."
       }
     ]
   },
@@ -217,32 +217,32 @@ export const en = {
     title: "MegaClick",
 
     description:
-      "MegaClick is a platform being developed to help people create and participate in interactive real-time experiences.",
+      "MegaClick is a platform for creating and participating in interactive real-time experiences.",
 
     description2:
-      "The platform is being developed with AI-powered tools, IVR, multi-language support, cross-device access and real-time features. Availability may vary by feature, region and stage of development.",
+      "The platform combines AI-powered tools, IVR, multi-language support, cross-device access and real-time features to make interactive experiences simple and engaging.",
 
     description3:
-      "Whether you're a teacher, lecturer, business owner, event organizer or simply exploring interactive experiences, MegaClick aims to make game creation simple and accessible.",
+      "Whether you're a teacher, lecturer, business owner, event organizer or simply looking for a better way to engage people, MegaClick is built to make game creation fast and accessible.",
 
     button: "🚀 Start Exploring",
 
     cards: [
       {
         title: "AI-Powered",
-        text: "Use AI-assisted tools where available."
+        text: "Create games and questions faster with AI-assisted tools."
       },
       {
         title: "Built to Grow",
-        text: "MegaClick is continuously being developed and improved."
+        text: "MegaClick is continuously being improved with new features."
       },
       {
         title: "Quick to Create",
-        text: "Create games quickly using the tools currently available."
+        text: "Build an interactive game in minutes."
       },
       {
         title: "Modern Experience",
-        text: "A modern interface designed for interactive experiences."
+        text: "A clean and engaging experience designed for players and creators."
       }
     ]
   },
@@ -257,7 +257,7 @@ export const en = {
     title2: "starts here.",
 
     description:
-      "Explore MegaClick and create an interactive experience using the features currently available. Availability, functionality and pricing may change as the platform develops.",
+      "Create an interactive experience, share a link or QR code and let participants join in real time.",
 
     createButton: "🚀 Create a Game",
 
@@ -272,7 +272,7 @@ export const en = {
 
   footer: {
     logoParagraph:
-      "MegaClick is a platform being developed for creating real-time interactive experiences with AI-powered tools, QR participation and IVR services where available.",
+      "MegaClick is a platform for creating real-time interactive experiences with AI-powered tools, QR participation and IVR services where available.",
 
     linksTitle: "Quick Links",
 
@@ -293,9 +293,9 @@ export const en = {
     readyTitle: "Ready to get started?",
 
     readyDesc:
-      "Explore MegaClick and try the features currently available. Some features may require payment or may not yet be available in your region.",
+      "Create an interactive game and explore the tools available on MegaClick.",
 
-    ctaButton: "🚀 Explore MegaClick",
+    ctaButton: "🚀 Create a Game",
 
     copyright: "© 2026 MegaClick. All rights reserved.",
 
@@ -310,7 +310,7 @@ export const en = {
     highlight: "is Coming Soon",
 
     description:
-      "MegaClick is currently under development. Leave your email and we'll notify you about important updates and future availability. We do not guarantee a specific launch date, feature set or availability in any particular region.",
+      "MegaClick is currently under development. Leave your email and we'll notify you about important updates and future availability.",
 
     emailPlaceholder: "Enter your email",
 
@@ -322,7 +322,7 @@ export const en = {
       "✅ You're on the list!",
 
     successText:
-      "We'll notify you when there are relevant updates. Joining the list does not guarantee access, availability or a specific launch date.",
+      "We'll notify you when there are relevant updates.",
 
     emptyEmail:
       "Please enter your email.",
@@ -349,7 +349,7 @@ export const en = {
       "Help Shape MegaClick",
 
     surveySubtitle:
-      "Answer a few quick questions to help us understand what features and pricing would be most useful. Your answers do not guarantee that a specific feature will be added.",
+      "Answer a few quick questions to help us understand what features and pricing would be most useful.",
 
     selectOption:
       "Select...",
@@ -496,20 +496,20 @@ export const en = {
       "🎉 Thank you!",
 
     surveyThanksText:
-      "Your feedback will help us understand what to build next. It does not guarantee that specific features, prices or services will be offered.",
+      "Your feedback will help us understand what to build next.",
 
     features: [
       {
         title: "AI Powered",
-        text: "AI-assisted game creation where available."
+        text: "AI-assisted game creation."
       },
       {
         title: "Works Across Devices",
-        text: "Designed for supported desktop, tablet and mobile devices."
+        text: "Designed for desktop, tablet and mobile."
       },
       {
         title: "Multiple Languages",
-        text: "Language availability may vary by feature and region."
+        text: "Support for multiple languages across the platform."
       }
     ]
   },
@@ -522,7 +522,7 @@ export const en = {
     highlight: "Before Launch",
 
     description:
-      "We're building an interactive demo so you can explore MegaClick before launch. Demo features are for demonstration purposes only and may differ from the final product.",
+      "We're building an interactive demo so you can explore MegaClick before launch. Demo features may differ from the final platform.",
 
     emailPlaceholder:
       "Enter your email",
@@ -537,7 +537,7 @@ export const en = {
       "✅ You're on the list!",
 
     successText:
-      "We'll let you know when the interactive demo is ready. Access, timing and available features are not guaranteed.",
+      "We'll let you know when the interactive demo is ready.",
 
     emptyEmail:
       "Please enter your email.",
@@ -564,7 +564,7 @@ export const en = {
       "Demo Survey",
 
     surveySubtitle:
-      "Your feedback will help guide the demo. It does not guarantee that specific features will be included.",
+      "Your feedback will help guide the demo and its development.",
 
     wantedDemoQuestion:
       "What would you most like to see in the demo?",
@@ -654,7 +654,7 @@ export const en = {
       "🎉 Thank you!",
 
     surveyThanksText:
-      "Your feedback will help us build an amazing demo, but demo content, timing and availability are not guaranteed.",
+      "Your feedback will help us build an amazing demo.",
 
     features: [
       {
@@ -663,11 +663,11 @@ export const en = {
       },
       {
         title: "Built With Your Feedback",
-        text: "Your feedback helps guide development, but does not guarantee specific changes."
+        text: "Your feedback helps guide the development of the demo."
       },
       {
         title: "Early Access",
-        text: "Be among the people who may get access to the demo early."
+        text: "Be among the first people to try the demo."
       }
     ]
   },
