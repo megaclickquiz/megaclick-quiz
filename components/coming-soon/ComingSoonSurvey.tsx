@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { Check, ChevronDown } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
 
@@ -11,6 +12,170 @@ type Props = {
   current: ComingSoonTranslation;
   email: string;
 };
+
+type CustomSelectProps = {
+  value: string;
+  placeholder: string;
+  options: {
+    value: string;
+    label: string;
+  }[];
+  onChange: (value: string) => void;
+};
+
+function CustomSelect({
+  value,
+  placeholder,
+  options,
+  onChange,
+}: CustomSelectProps) {
+  const [open, setOpen] = useState(false);
+
+  const selectedOption = options.find(
+    (option) => option.value === value
+  );
+
+  function handleSelect(optionValue: string) {
+    onChange(optionValue);
+    setOpen(false);
+  }
+
+  return (
+    <div className="relative">
+      {/* Trigger */}
+
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        className={`
+          flex
+          w-full
+          items-center
+          justify-between
+          rounded-2xl
+          border
+          px-4
+          py-4
+          text-left
+          outline-none
+          transition-all
+          duration-200
+          ${
+            open
+              ? "border-cyan-400/60 bg-white/[0.08] shadow-[0_0_0_3px_rgba(34,211,238,0.08)]"
+              : "border-white/10 bg-white/[0.04] hover:border-white/20 hover:bg-white/[0.06]"
+          }
+        `}
+      >
+        <span
+          className={
+            selectedOption
+              ? "text-white"
+              : "text-white/40"
+          }
+        >
+          {selectedOption?.label || placeholder}
+        </span>
+
+        <ChevronDown
+          size={19}
+          className={`
+            shrink-0
+            text-white/50
+            transition-transform
+            duration-200
+            ${open ? "rotate-180 text-cyan-300" : ""}
+          `}
+        />
+      </button>
+
+      {/* Dropdown */}
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{
+              opacity: 0,
+              y: -6,
+              scale: 0.98,
+            }}
+            animate={{
+              opacity: 1,
+              y: 6,
+              scale: 1,
+            }}
+            exit={{
+              opacity: 0,
+              y: -4,
+              scale: 0.98,
+            }}
+            transition={{
+              duration: 0.15,
+            }}
+            className="
+              absolute
+              left-0
+              right-0
+              top-full
+              z-50
+              overflow-hidden
+              rounded-2xl
+              border
+              border-white/10
+              bg-slate-900/95
+              p-1.5
+              shadow-2xl
+              shadow-black/50
+              backdrop-blur-2xl
+            "
+          >
+            {options.map((option) => {
+              const selected =
+                option.value === value;
+
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() =>
+                    handleSelect(option.value)
+                  }
+                  className={`
+                    flex
+                    w-full
+                    items-center
+                    justify-between
+                    rounded-xl
+                    px-4
+                    py-3
+                    text-left
+                    text-sm
+                    transition-all
+                    duration-150
+                    ${
+                      selected
+                        ? "bg-gradient-to-r from-indigo-500/20 via-purple-500/15 to-cyan-400/10 text-white"
+                        : "text-white/70 hover:bg-white/[0.07] hover:text-white"
+                    }
+                  `}
+                >
+                  <span>{option.label}</span>
+
+                  {selected && (
+                    <Check
+                      size={17}
+                      className="text-cyan-300"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 export default function ComingSoonSurvey({
   current,
@@ -44,395 +209,369 @@ export default function ComingSoonSurvey({
   }
 
   async function submitSurvey() {
+    if (loading || done) return;
+
     setLoading(true);
 
-    const { error } =
-      await supabase
-        .from("coming_soon_surveys")
-        .insert({
-          email,
+    try {
+      const { error } =
+        await supabase
+          .from("coming_soon_surveys")
+          .insert({
+            email,
 
-          user_type:
-            answers.user_type,
+            user_type:
+              answers.user_type || null,
 
-          visit_reason:
-            answers.visit_reason,
+            visit_reason:
+              answers.visit_reason || null,
 
-          usage_frequency:
-            answers.usage_frequency,
+            usage_frequency:
+              answers.usage_frequency || null,
 
-          recommendation:
-            answers.recommendation,
+            recommendation:
+              answers.recommendation || null,
 
-          expected_launch:
-            answers.expected_launch,
+            expected_launch:
+              answers.expected_launch || null,
 
-          expected_price:
-            answers.expected_price,
+            expected_price:
+              answers.expected_price || null,
 
-          biggest_need:
-            answers.biggest_need,
-        });
+            biggest_need:
+              answers.biggest_need.trim() ||
+              null,
+          });
 
-    setLoading(false);
+      if (error) {
+        console.error(
+          "Coming soon survey error:",
+          error
+        );
+      }
 
-    if (error) {
-      console.error(error);
-      return;
+      setDone(true);
+    } catch (error) {
+      console.error(
+        "Coming soon survey unexpected error:",
+        error
+      );
+
+      setDone(true);
+    } finally {
+      setLoading(false);
     }
-
-    setDone(true);
   }
 
   return (
     <motion.div
       initial={{
         opacity: 0,
-        y: 20,
+        y: 24,
       }}
       animate={{
         opacity: 1,
         y: 0,
       }}
+      transition={{
+        duration: 0.45,
+      }}
       className="
-        mt-8
-        rounded-3xl
+        mt-10
+        rounded-[2rem]
         border
         border-white/10
-        bg-black/20
-        backdrop-blur-xl
+        bg-white/[0.04]
         p-6
+        shadow-2xl
+        backdrop-blur-2xl
+        sm:p-8
       "
     >
+      {/* Header */}
 
-      <h2 className="text-2xl font-bold text-center mb-2">
-        {current.surveyTitle}
-      </h2>
+      <div className="mb-10 text-center">
+        <div
+          className="
+            mx-auto
+            mb-4
+            flex
+            h-12
+            w-12
+            items-center
+            justify-center
+            rounded-2xl
+            border
+            border-white/10
+            bg-gradient-to-br
+            from-cyan-400/20
+            to-purple-500/20
+          "
+        >
+          <span className="text-xl">
+            💡
+          </span>
+        </div>
 
-      <p className="text-center text-gray-400 mb-8">
-        {current.surveySubtitle}
-      </p>
+        <h2 className="text-2xl font-black sm:text-3xl">
+          {current.surveyTitle}
+        </h2>
 
-      {/* מי אתה */}
-      <div className="mb-6">
+        <p className="mx-auto mt-3 max-w-xl text-sm text-gray-400 sm:text-base">
+          {current.surveySubtitle}
+        </p>
+      </div>
 
-        <label className="font-semibold block mb-3">
+      {/* Question 1 */}
+
+      <div className="relative z-[70] mb-7">
+        <label className="mb-3 block font-semibold text-white">
           {current.userTypeQuestion}
         </label>
 
-        <select
+        <CustomSelect
           value={answers.user_type}
-          onChange={(e) =>
+          placeholder={current.selectOption}
+          onChange={(value) =>
             updateAnswer(
               "user_type",
-              e.target.value
+              value
             )
           }
-          className="
-            w-full
-            rounded-xl
-            bg-white/5
-            border
-            border-white/10
-            p-3
-          "
-        >
-
-          <option value="">
-            {current.selectOption}
-          </option>
-
-          <option value="teacher">
-            {current.userTeacher}
-          </option>
-
-          <option value="student">
-            {current.userStudent}
-          </option>
-
-          <option value="business">
-            {current.userBusiness}
-          </option>
-
-          <option value="parent">
-            {current.userParent}
-          </option>
-
-          <option value="other">
-            {current.userOther}
-          </option>
-
-        </select>
-
+          options={[
+            {
+              value: "teacher",
+              label: current.userTeacher,
+            },
+            {
+              value: "student",
+              label: current.userStudent,
+            },
+            {
+              value: "business",
+              label: current.userBusiness,
+            },
+            {
+              value: "parent",
+              label: current.userParent,
+            },
+            {
+              value: "other",
+              label: current.userOther,
+            },
+          ]}
+        />
       </div>
 
-      {/* למה הגעת ל-MegaClick */}
-      <div className="mb-6">
+      {/* Question 2 */}
 
-        <label className="font-semibold block mb-3">
+      <div className="relative z-[60] mb-7">
+        <label className="mb-3 block font-semibold text-white">
           {current.visitReasonQuestion}
         </label>
 
-        <select
+        <CustomSelect
           value={answers.visit_reason}
-          onChange={(e) =>
+          placeholder={current.selectOption}
+          onChange={(value) =>
             updateAnswer(
               "visit_reason",
-              e.target.value
+              value
             )
           }
-          className="
-            w-full
-            rounded-xl
-            bg-white/5
-            border
-            border-white/10
-            p-3
-          "
-        >
-
-          <option value="">
-            {current.selectOption}
-          </option>
-
-          <option value="education">
-            {current.reasonEducation}
-          </option>
-
-          <option value="business">
-            {current.reasonBusiness}
-          </option>
-
-          <option value="family">
-            {current.reasonFamily}
-          </option>
-
-          <option value="events">
-            {current.reasonEvents}
-          </option>
-
-          <option value="marketing">
-            {current.reasonMarketing}
-          </option>
-
-          <option value="curious">
-            {current.reasonCurious}
-          </option>
-
-          <option value="other">
-            {current.reasonOther}
-          </option>
-
-        </select>
-
+          options={[
+            {
+              value: "education",
+              label: current.reasonEducation,
+            },
+            {
+              value: "business",
+              label: current.reasonBusiness,
+            },
+            {
+              value: "family",
+              label: current.reasonFamily,
+            },
+            {
+              value: "events",
+              label: current.reasonEvents,
+            },
+            {
+              value: "marketing",
+              label: current.reasonMarketing,
+            },
+            {
+              value: "curious",
+              label: current.reasonCurious,
+            },
+            {
+              value: "other",
+              label: current.reasonOther,
+            },
+          ]}
+        />
       </div>
-            {/* תדירות שימוש */}
-            <div className="mb-6">
 
-<label className="font-semibold block mb-3">
-  {current.usageQuestion}
-</label>
+      {/* Question 3 */}
 
-<select
-  value={answers.usage_frequency}
-  onChange={(e) =>
-    updateAnswer(
-      "usage_frequency",
-      e.target.value
-    )
-  }
-  className="
-    w-full
-    rounded-xl
-    bg-white/5
-    border
-    border-white/10
-    p-3
-  "
->
+      <div className="relative z-[50] mb-7">
+        <label className="mb-3 block font-semibold text-white">
+          {current.usageQuestion}
+        </label>
 
-  <option value="">
-    {current.selectOption}
-  </option>
+        <CustomSelect
+          value={answers.usage_frequency}
+          placeholder={current.selectOption}
+          onChange={(value) =>
+            updateAnswer(
+              "usage_frequency",
+              value
+            )
+          }
+          options={[
+            {
+              value: "daily",
+              label: current.daily,
+            },
+            {
+              value: "weekly",
+              label: current.weekly,
+            },
+            {
+              value: "monthly",
+              label: current.monthly,
+            },
+            {
+              value: "rarely",
+              label: current.rarely,
+            },
+          ]}
+        />
+      </div>
 
-  <option value="daily">
-    {current.daily}
-  </option>
+      {/* Question 4 */}
 
-  <option value="weekly">
-    {current.weekly}
-  </option>
+      <div className="relative z-[40] mb-7">
+        <label className="mb-3 block font-semibold text-white">
+          {current.recommendQuestion}
+        </label>
 
-  <option value="monthly">
-    {current.monthly}
-  </option>
+        <CustomSelect
+          value={answers.recommendation}
+          placeholder={current.selectOption}
+          onChange={(value) =>
+            updateAnswer(
+              "recommendation",
+              value
+            )
+          }
+          options={[
+            {
+              value: "yes",
+              label: current.yes,
+            },
+            {
+              value: "maybe",
+              label: current.maybe,
+            },
+            {
+              value: "no",
+              label: current.no,
+            },
+          ]}
+        />
+      </div>
 
-  <option value="rarely">
-    {current.rarely}
-  </option>
+      {/* Question 5 */}
 
-</select>
+      <div className="relative z-[30] mb-7">
+        <label className="mb-3 block font-semibold text-white">
+          {current.launchQuestion}
+        </label>
 
-</div>
+        <CustomSelect
+          value={answers.expected_launch}
+          placeholder={current.selectOption}
+          onChange={(value) =>
+            updateAnswer(
+              "expected_launch",
+              value
+            )
+          }
+          options={[
+            {
+              value: "asap",
+              label: current.launchASAP,
+            },
+            {
+              value: "1month",
+              label: current.launch1Month,
+            },
+            {
+              value: "3months",
+              label: current.launch3Months,
+            },
+            {
+              value: "6months",
+              label: current.launch6Months,
+            },
+            {
+              value: "ready",
+              label: current.launchWhenReady,
+            },
+          ]}
+        />
+      </div>
 
-{/* האם תמליץ */}
-<div className="mb-6">
+      {/* Question 6 */}
 
-<label className="font-semibold block mb-3">
-  {current.recommendQuestion}
-</label>
+      <div className="relative z-[20] mb-7">
+        <label className="mb-3 block font-semibold text-white">
+          {current.priceQuestion}
+        </label>
 
-<select
-  value={answers.recommendation}
-  onChange={(e) =>
-    updateAnswer(
-      "recommendation",
-      e.target.value
-    )
-  }
-  className="
-    w-full
-    rounded-xl
-    bg-white/5
-    border
-    border-white/10
-    p-3
-  "
->
+        <CustomSelect
+          value={answers.expected_price}
+          placeholder={current.selectOption}
+          onChange={(value) =>
+            updateAnswer(
+              "expected_price",
+              value
+            )
+          }
+          options={[
+            {
+              value: "free",
+              label: current.priceFree,
+            },
+            {
+              value: "5",
+              label: current.price5,
+            },
+            {
+              value: "10",
+              label: current.price10,
+            },
+            {
+              value: "20",
+              label: current.price20,
+            },
+            {
+              value: "50",
+              label: current.price50,
+            },
+            {
+              value: "100+",
+              label: current.price100,
+            },
+          ]}
+        />
+      </div>
 
-  <option value="">
-    {current.selectOption}
-  </option>
+      {/* Question 7 */}
 
-  <option value="yes">
-    {current.yes}
-  </option>
-
-  <option value="maybe">
-    {current.maybe}
-  </option>
-
-  <option value="no">
-    {current.no}
-  </option>
-
-</select>
-
-</div>
-
-{/* מתי לדעתך כדאי להשיק */}
-<div className="mb-6">
-
-<label className="font-semibold block mb-3">
-  {current.launchQuestion}
-</label>
-
-<select
-  value={answers.expected_launch}
-  onChange={(e) =>
-    updateAnswer(
-      "expected_launch",
-      e.target.value
-    )
-  }
-  className="
-    w-full
-    rounded-xl
-    bg-white/5
-    border
-    border-white/10
-    p-3
-  "
->
-
-  <option value="">
-    {current.selectOption}
-  </option>
-
-  <option value="asap">
-    {current.launchASAP}
-  </option>
-
-  <option value="1month">
-    {current.launch1Month}
-  </option>
-
-  <option value="3months">
-    {current.launch3Months}
-  </option>
-
-  <option value="6months">
-    {current.launch6Months}
-  </option>
-
-  <option value="ready">
-    {current.launchWhenReady}
-  </option>
-
-</select>
-
-</div>
-
-{/* כמה היית מוכן לשלם */}
-<div className="mb-6">
-
-<label className="font-semibold block mb-3">
-  {current.priceQuestion}
-</label>
-
-<select
-  value={answers.expected_price}
-  onChange={(e) =>
-    updateAnswer(
-      "expected_price",
-      e.target.value
-    )
-  }
-  className="
-    w-full
-    rounded-xl
-    bg-white/5
-    border
-    border-white/10
-    p-3
-  "
->
-
-  <option value="">
-    {current.selectOption}
-  </option>
-
-  <option value="free">
-    {current.priceFree}
-  </option>
-
-  <option value="5">
-    {current.price5}
-  </option>
-
-  <option value="10">
-    {current.price10}
-  </option>
-
-  <option value="20">
-    {current.price20}
-  </option>
-
-  <option value="50">
-    {current.price50}
-  </option>
-
-  <option value="100+">
-    {current.price100}
-  </option>
-
-</select>
-
-</div>
-      {/* מה הכי חשוב לך? */}
       <div className="mb-8">
-
-        <label className="font-semibold block mb-3">
+        <label className="mb-3 block font-semibold text-white">
           {current.needQuestion}
         </label>
 
@@ -450,97 +589,87 @@ export default function ComingSoonSurvey({
           }
           className="
             w-full
-            rounded-xl
-            bg-white/5
+            resize-none
+            rounded-2xl
             border
             border-white/10
-            p-3
-            resize-none
+            bg-white/[0.04]
+            px-4
+            py-4
+            text-white
+            outline-none
+            transition-all
+            placeholder:text-white/30
+            focus:border-cyan-400/50
+            focus:bg-white/[0.06]
+            focus:shadow-[0_0_0_3px_rgba(34,211,238,0.06)]
           "
         />
-
       </div>
 
-      {!done ? (
+      {/* Submit */}
 
+      {!done ? (
         <button
+          type="button"
           onClick={submitSurvey}
           disabled={loading}
           className="
             w-full
-            rounded-xl
+            rounded-2xl
             bg-gradient-to-r
             from-purple-500
             via-blue-500
             to-cyan-400
             py-4
             font-bold
-            hover:scale-[1.02]
+            text-white
+            shadow-lg
+            shadow-purple-500/10
             transition-all
+            duration-200
+            hover:scale-[1.01]
+            hover:shadow-purple-500/20
+            disabled:cursor-not-allowed
             disabled:opacity-60
           "
         >
-
           {loading
             ? current.loading
             : current.sendSurvey}
-
         </button>
-
       ) : (
-
         <motion.div
-
           initial={{
             opacity: 0,
-            scale: 0.95,
+            scale: 0.96,
           }}
-
           animate={{
             opacity: 1,
             scale: 1,
           }}
-
           className="
             rounded-2xl
             border
-            border-green-500/20
-            bg-green-500/10
+            border-green-400/20
+            bg-green-400/10
             p-6
             text-center
           "
-
         >
+          <div className="mb-2 text-3xl">
+            🎉
+          </div>
 
-          <h3
-            className="
-              text-xl
-              font-bold
-              text-green-300
-            "
-          >
-
+          <h3 className="text-xl font-bold text-green-300">
             {current.surveyThanksTitle}
-
           </h3>
 
-          <p
-            className="
-              mt-3
-              text-gray-300
-            "
-          >
-
+          <p className="mt-3 text-sm text-gray-300">
             {current.surveyThanksText}
-
           </p>
-
         </motion.div>
-
       )}
-
     </motion.div>
-
   );
-
 }
