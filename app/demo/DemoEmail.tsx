@@ -6,6 +6,8 @@ import confetti from "canvas-confetti";
 import { Mail } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
+import { getSurveyConsentText } from "@/lib/privacyConsent";
+import { useLanguage } from "@/components/LanguageProvider";
 
 import type { DemoTranslation } from "./types";
 import type { DemoSurveyAnswers } from "./DemoSurvey";
@@ -21,6 +23,11 @@ export default function DemoEmail({
   surveyAnswers,
   onSuccess,
 }: Props) {
+  const { language } = useLanguage();
+
+  const consentText =
+    getSurveyConsentText(language);
+
   const [email, setEmail] = useState("");
 
   const [loading, setLoading] =
@@ -51,26 +58,54 @@ export default function DemoEmail({
       return;
     }
 
+    if (!surveyAnswers) {
+      setError(current.error);
+      return;
+    }
+
+    if (
+      !surveyAnswers.terms_privacy_consent ||
+      !surveyAnswers.data_usage_consent
+    ) {
+      setError(consentText.required);
+      return;
+    }
+
     setLoading(true);
 
     try {
-      if (!surveyAnswers) {
-        setError(current.error);
-        return;
-      }
-
       const { error } = await supabase
         .from("demo_surveys")
         .insert({
           email: normalizedEmail,
-          wanted_demo: surveyAnswers.wanted_demo || null,
-          demo_length: surveyAnswers.demo_length || null,
-          convincing_content: surveyAnswers.convincing_content || null,
-          simplicity: surveyAnswers.simplicity || null,
-          first_feature: surveyAnswers.first_feature || null,
-          comments: surveyAnswers.comments || null,
-          privacy_consent: true,
-          consent_version: "v1",
+
+          wanted_demo:
+            surveyAnswers.wanted_demo || null,
+
+          demo_length:
+            surveyAnswers.demo_length || null,
+
+          convincing_content:
+            surveyAnswers.convincing_content ||
+            null,
+
+          simplicity:
+            surveyAnswers.simplicity || null,
+
+          first_feature:
+            surveyAnswers.first_feature || null,
+
+          comments:
+            surveyAnswers.comments || null,
+
+          terms_privacy_consent:
+            surveyAnswers.terms_privacy_consent,
+
+          data_usage_consent:
+            surveyAnswers.data_usage_consent,
+
+          consent_version:
+            "2026-08-10-v3",
         });
 
       if (error) {
@@ -124,9 +159,9 @@ export default function DemoEmail({
         border
         border-white/10
         bg-black/25
-        backdrop-blur-2xl
         p-5
         shadow-2xl
+        backdrop-blur-2xl
       "
     >
       {!success ? (
@@ -165,9 +200,9 @@ export default function DemoEmail({
                 border
                 border-white/10
                 bg-white/5
+                py-4
                 pl-14
                 pr-5
-                py-4
                 text-white
                 placeholder:text-white/30
                 outline-none
@@ -179,6 +214,42 @@ export default function DemoEmail({
             />
           </div>
 
+          {/* Confirmation summary */}
+
+          <div
+            className="
+              mt-4
+              rounded-2xl
+              border
+              border-white/10
+              bg-white/[0.03]
+              p-4
+            "
+          >
+            <div className="flex items-start gap-3">
+              <span
+                className="
+                  mt-0.5
+                  text-green-400
+                "
+              >
+                ✓
+              </span>
+
+              <p
+                className="
+                  text-sm
+                  leading-6
+                  text-white/60
+                "
+              >
+                {language === "he"
+                  ? "שתי ההסכמות אושרו. שליחת האימייל תשלח את כתובת האימייל ואת תשובות הסקר ל-MegaClick בהתאם להסכמות שסימנת."
+                  : "Both consent options have been accepted. Submitting your email will send your email address and survey answers to MegaClick according to the consents you provided."}
+              </p>
+            </div>
+          </div>
+
           <button
             type="button"
             onClick={submitEmail}
@@ -187,16 +258,16 @@ export default function DemoEmail({
               mt-4
               w-full
               rounded-full
-              py-4
-              font-bold
-              text-white
               bg-gradient-to-r
               from-purple-500
               via-blue-500
               to-cyan-400
+              py-4
+              font-bold
+              text-white
+              transition-all
               hover:scale-[1.02]
               active:scale-[0.99]
-              transition-all
               disabled:cursor-not-allowed
               disabled:opacity-60
             "

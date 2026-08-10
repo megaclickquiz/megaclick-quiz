@@ -1,4 +1,4 @@
-type SupportedLanguage =
+export type SupportedLanguage =
   | "he"
   | "en"
   | "es"
@@ -20,83 +20,203 @@ type SupportedLanguage =
   | "no"
   | "th";
 
+export type SurveyConsentText = {
+  termsPrivacy: string;
+  dataUsage: string;
+  required: string;
+};
+
 const consentTexts: Record<
   SupportedLanguage,
-  string
+  SurveyConsentText
 > = {
-  he:
-    "אני מאשר/ת שקראתי את מדיניות הפרטיות ואת תנאי השימוש, ומסכים/ה לכך ש-MegaClick תאסוף ותשמור את כתובת האימייל ואת התשובות שאשלח במסגרת הסקר, לצורך ניהול הסקר, ניתוח המשוב ועדכונים הקשורים ל-MegaClick. פרטים נוספים זמינים במדיניות הפרטיות.",
+  he: {
+    termsPrivacy:
+      "אני מאשר/ת שקראתי ואני מסכים/ה לתנאי השימוש ולמדיניות הפרטיות של MegaClick.",
+    dataUsage:
+      "אני מאשר/ת ל-MegaClick לאסוף ולשמור את כתובת האימייל שלי במאגר MegaClick, לשלוח אליי מיילים הקשורים ל-MegaClick, ולהשתמש בתשובות ובמשוב שאמסור לצורך בקרת איכות, שיפור השירות, פיתוח ותכנון מוצרים, ניתוח צרכים, תמחור וקבלת החלטות עסקיות.",
+    required: "יש לאשר את שתי האפשרויות כדי לשלוח.",
+  },
 
-  en:
-    "I confirm that I have read the Privacy Policy and Terms of Use, and consent to MegaClick collecting and storing my email address and the answers I submit as part of this survey for survey administration, feedback analysis, and MegaClick-related updates. More information is available in the Privacy Policy.",
+  en: {
+    termsPrivacy:
+      "I confirm that I have read and agree to MegaClick's Terms of Service and Privacy Policy.",
+    dataUsage:
+      "I consent to MegaClick collecting and storing my email address in the MegaClick database, sending me emails related to MegaClick, and using my answers and feedback for quality control, service improvement, product development and planning, needs analysis, pricing, and business decision-making.",
+    required:
+      "Both options must be accepted before submitting.",
+  },
 
-  es:
-    "Confirmo que he leído la Política de Privacidad y los Términos de Uso, y doy mi consentimiento para que MegaClick recopile y almacene mi dirección de correo electrónico y las respuestas que envíe como parte de esta encuesta para administrar la encuesta, analizar los comentarios y enviar actualizaciones relacionadas con MegaClick. Más información está disponible en la Política de Privacidad.",
+  es: {
+    termsPrivacy:
+      "Confirmo que he leído y acepto los Términos de Servicio y la Política de Privacidad de MegaClick.",
+    dataUsage:
+      "Doy mi consentimiento para que MegaClick recopile y almacene mi dirección de correo electrónico en la base de datos de MegaClick, me envíe correos relacionados con MegaClick y utilice mis respuestas y comentarios para el control de calidad, la mejora del servicio, el desarrollo y planificación de productos, el análisis de necesidades, la fijación de precios y la toma de decisiones comerciales.",
+    required:
+      "Debes aceptar ambas opciones antes de enviar.",
+  },
 
-  fr:
-    "Je confirme avoir lu la Politique de confidentialité et les Conditions d'utilisation, et j'accepte que MegaClick collecte et conserve mon adresse e-mail ainsi que les réponses que j'envoie dans le cadre de cette enquête afin d'administrer l'enquête, d'analyser les retours et d'envoyer des mises à jour liées à MegaClick. Plus d'informations sont disponibles dans la Politique de confidentialité.",
+  fr: {
+    termsPrivacy:
+      "Je confirme avoir lu et accepté les Conditions d'utilisation et la Politique de confidentialité de MegaClick.",
+    dataUsage:
+      "J'accepte que MegaClick collecte et conserve mon adresse e-mail dans sa base de données, m'envoie des e-mails liés à MegaClick et utilise mes réponses et commentaires à des fins de contrôle qualité, d'amélioration du service, de développement et de planification des produits, d'analyse des besoins, de tarification et de prise de décisions commerciales.",
+    required:
+      "Les deux options doivent être acceptées avant l'envoi.",
+  },
 
-  de:
-    "Ich bestätige, dass ich die Datenschutzerklärung und die Nutzungsbedingungen gelesen habe, und stimme zu, dass MegaClick meine E-Mail-Adresse sowie meine im Rahmen dieser Umfrage übermittelten Antworten zur Durchführung der Umfrage, zur Analyse des Feedbacks und für Updates zu MegaClick erhebt und speichert. Weitere Informationen finden Sie in der Datenschutzerklärung.",
+  de: {
+    termsPrivacy:
+      "Ich bestätige, dass ich die Nutzungsbedingungen und die Datenschutzerklärung von MegaClick gelesen habe und ihnen zustimme.",
+    dataUsage:
+      "Ich stimme zu, dass MegaClick meine E-Mail-Adresse in der MegaClick-Datenbank erhebt und speichert, mir E-Mails im Zusammenhang mit MegaClick sendet und meine Antworten und mein Feedback zur Qualitätskontrolle, Verbesserung des Dienstes, Produktentwicklung und -planung, Bedarfsanalyse, Preisgestaltung und geschäftlichen Entscheidungsfindung verwendet.",
+    required:
+      "Beide Optionen müssen vor dem Absenden akzeptiert werden.",
+  },
 
-  ar:
-    "أؤكد أنني قرأت سياسة الخصوصية وشروط الاستخدام، وأوافق على أن تقوم MegaClick بجمع وحفظ عنوان بريدي الإلكتروني والإجابات التي أرسلها ضمن هذا الاستبيان لأغراض إدارة الاستبيان وتحليل الملاحظات وإرسال التحديثات المتعلقة بـ MegaClick. تتوفر معلومات إضافية في سياسة الخصوصية.",
+  ar: {
+    termsPrivacy:
+      "أؤكد أنني قرأت ووافقت على شروط استخدام MegaClick وسياسة الخصوصية.",
+    dataUsage:
+      "أوافق على أن تقوم MegaClick بجمع عنوان بريدي الإلكتروني وتخزينه في قاعدة بيانات MegaClick، وإرسال رسائل بريد إلكتروني مرتبطة بـ MegaClick إليّ، واستخدام إجاباتي وملاحظاتي لأغراض مراقبة الجودة وتحسين الخدمة وتطوير المنتجات والتخطيط لها وتحليل الاحتياجات والتسعير واتخاذ القرارات التجارية.",
+    required:
+      "يجب الموافقة على الخيارين قبل الإرسال.",
+  },
 
-  zh:
-    "我确认已阅读《隐私政策》和《使用条款》，并同意 MegaClick 收集和保存我在本调查中提交的电子邮件地址及回答，用于管理调查、分析反馈以及发送与 MegaClick 相关的更新。更多信息请参阅《隐私政策》。",
+  zh: {
+    termsPrivacy:
+      "我确认已阅读并同意 MegaClick 的服务条款和隐私政策。",
+    dataUsage:
+      "我同意 MegaClick 收集并将我的电子邮件地址存储在 MegaClick 数据库中，向我发送与 MegaClick 相关的电子邮件，并将我的回答和反馈用于质量控制、服务改进、产品开发与规划、需求分析、定价以及业务决策。",
+    required:
+      "提交前必须同意这两个选项。",
+  },
 
-  ja:
-    "プライバシーポリシーおよび利用規約を読み、同意したことを確認します。また、アンケートの管理、フィードバックの分析、MegaClick に関する更新情報の提供を目的として、MegaClick が私のメールアドレスおよびこのアンケートで送信する回答を収集・保存することに同意します。詳しくはプライバシーポリシーをご覧ください。",
+  ja: {
+    termsPrivacy:
+      "MegaClick の利用規約およびプライバシーポリシーを読み、これらに同意することを確認します。",
+    dataUsage:
+      "MegaClick が私のメールアドレスを MegaClick のデータベースに収集・保存し、MegaClick に関連するメールを送信し、私の回答やフィードバックを品質管理、サービス改善、製品開発・計画、ニーズ分析、価格設定、事業上の意思決定に利用することに同意します。",
+    required:
+      "送信する前に両方の項目に同意する必要があります。",
+  },
 
-  ko:
-    "개인정보 처리방침 및 이용약관을 읽었음을 확인하며 이에 동의합니다. 또한 설문조사 운영, 의견 분석 및 MegaClick 관련 업데이트 제공을 위해 MegaClick이 제 이메일 주소와 본 설문조사에서 제출하는 답변을 수집하고 보관하는 것에 동의합니다. 자세한 내용은 개인정보 처리방침에서 확인할 수 있습니다.",
+  ko: {
+    termsPrivacy:
+      "MegaClick의 이용약관 및 개인정보 처리방침을 읽었으며 이에 동의합니다.",
+    dataUsage:
+      "MegaClick이 제 이메일 주소를 MegaClick 데이터베이스에 수집 및 저장하고, MegaClick과 관련된 이메일을 보내며, 제 답변과 피드백을 품질 관리, 서비스 개선, 제품 개발 및 계획, 요구사항 분석, 가격 책정 및 비즈니스 의사결정에 사용하는 것에 동의합니다.",
+    required:
+      "제출하기 전에 두 항목 모두에 동의해야 합니다.",
+  },
 
-  pt:
-    "Confirmo que li a Política de Privacidade e os Termos de Uso e concordo que a MegaClick colete e armazene meu endereço de e-mail e as respostas que eu enviar nesta pesquisa para administrar a pesquisa, analisar os comentários e enviar atualizações relacionadas à MegaClick. Mais informações estão disponíveis na Política de Privacidade.",
+  pt: {
+    termsPrivacy:
+      "Confirmo que li e aceito os Termos de Serviço e a Política de Privacidade da MegaClick.",
+    dataUsage:
+      "Concordo que a MegaClick colete e armazene meu endereço de e-mail no banco de dados da MegaClick, envie e-mails relacionados à MegaClick e utilize minhas respostas e comentários para controle de qualidade, melhoria do serviço, desenvolvimento e planejamento de produtos, análise de necessidades, definição de preços e tomada de decisões comerciais.",
+    required:
+      "As duas opções devem ser aceitas antes do envio.",
+  },
 
-  it:
-    "Confermo di aver letto l'Informativa sulla Privacy e i Termini di Utilizzo e acconsento alla raccolta e conservazione da parte di MegaClick del mio indirizzo e-mail e delle risposte che invierò nell'ambito di questo sondaggio, al fine di gestire il sondaggio, analizzare i feedback e fornire aggiornamenti relativi a MegaClick. Ulteriori informazioni sono disponibili nell'Informativa sulla Privacy.",
+  it: {
+    termsPrivacy:
+      "Confermo di aver letto e accettato i Termini di Servizio e l'Informativa sulla Privacy di MegaClick.",
+    dataUsage:
+      "Acconsento alla raccolta e conservazione da parte di MegaClick del mio indirizzo e-mail nel database di MegaClick, all'invio di e-mail relative a MegaClick e all'utilizzo delle mie risposte e dei miei feedback per il controllo qualità, il miglioramento del servizio, lo sviluppo e la pianificazione dei prodotti, l'analisi delle esigenze, la definizione dei prezzi e le decisioni aziendali.",
+    required:
+      "Entrambe le opzioni devono essere accettate prima dell'invio.",
+  },
 
-  ru:
-    "Я подтверждаю, что прочитал(а) Политику конфиденциальности и Условия использования, и соглашаюсь с тем, что MegaClick может собирать и хранить мой адрес электронной почты и ответы, которые я отправляю в рамках этого опроса, для проведения опроса, анализа отзывов и отправки обновлений, связанных с MegaClick. Дополнительная информация доступна в Политике конфиденциальности.",
+  ru: {
+    termsPrivacy:
+      "Я подтверждаю, что прочитал(а) и принимаю Условия использования и Политику конфиденциальности MegaClick.",
+    dataUsage:
+      "Я соглашаюсь с тем, что MegaClick собирает и хранит мой адрес электронной почты в базе данных MegaClick, отправляет мне электронные письма, связанные с MegaClick, и использует мои ответы и отзывы для контроля качества, улучшения сервиса, разработки и планирования продуктов, анализа потребностей, ценообразования и принятия бизнес-решений.",
+    required:
+      "Перед отправкой необходимо принять оба варианта.",
+  },
 
-  hi:
-    "मैं पुष्टि करता/करती हूँ कि मैंने गोपनीयता नीति और उपयोग की शर्तें पढ़ ली हैं और सहमत हूँ कि MegaClick इस सर्वेक्षण को संचालित करने, प्रतिक्रियाओं का विश्लेषण करने और MegaClick से संबंधित अपडेट भेजने के लिए मेरा ईमेल पता तथा इस सर्वेक्षण में मेरे द्वारा भेजे गए उत्तर एकत्र और संग्रहीत कर सकता है। अधिक जानकारी गोपनीयता नीति में उपलब्ध है।",
+  hi: {
+    termsPrivacy:
+      "मैं पुष्टि करता/करती हूँ कि मैंने MegaClick की सेवा की शर्तें और गोपनीयता नीति पढ़ ली हैं और उनसे सहमत हूँ।",
+    dataUsage:
+      "मैं सहमत हूँ कि MegaClick मेरा ईमेल पता अपने डेटाबेस में एकत्र और संग्रहीत कर सकता है, मुझे MegaClick से संबंधित ईमेल भेज सकता है, और मेरे उत्तरों तथा प्रतिक्रिया का उपयोग गुणवत्ता नियंत्रण, सेवा सुधार, उत्पाद विकास और योजना, आवश्यकताओं के विश्लेषण, मूल्य निर्धारण और व्यावसायिक निर्णयों के लिए कर सकता है।",
+    required:
+      "सबमिट करने से पहले दोनों विकल्पों को स्वीकार करना आवश्यक है।",
+  },
 
-  tr:
-    "Gizlilik Politikası'nı ve Kullanım Koşulları'nı okuduğumu onaylıyor ve MegaClick'in anketi yönetmek, geri bildirimleri analiz etmek ve MegaClick ile ilgili güncellemeler göndermek amacıyla e-posta adresimi ve bu ankette gönderdiğim yanıtları toplamasına ve saklamasına izin veriyorum. Daha fazla bilgi Gizlilik Politikası'nda mevcuttur.",
+  tr: {
+    termsPrivacy:
+      "MegaClick Kullanım Koşulları'nı ve Gizlilik Politikası'nı okuduğumu ve kabul ettiğimi onaylıyorum.",
+    dataUsage:
+      "MegaClick'in e-posta adresimi MegaClick veritabanında toplamasına ve saklamasına, MegaClick ile ilgili e-postalar göndermesine ve yanıtlarımı ve geri bildirimlerimi kalite kontrolü, hizmet geliştirme, ürün geliştirme ve planlama, ihtiyaç analizi, fiyatlandırma ve ticari karar alma amacıyla kullanmasına izin veriyorum.",
+    required:
+      "Göndermeden önce her iki seçeneğin de kabul edilmesi gerekir.",
+  },
 
-  nl:
-    "Ik bevestig dat ik het Privacybeleid en de Gebruiksvoorwaarden heb gelezen en ga ermee akkoord dat MegaClick mijn e-mailadres en de antwoorden die ik in deze enquête indien verzamelt en opslaat voor het beheren van de enquête, het analyseren van feedback en het versturen van updates over MegaClick. Meer informatie is beschikbaar in het Privacybeleid.",
+  nl: {
+    termsPrivacy:
+      "Ik bevestig dat ik de Gebruiksvoorwaarden en het Privacybeleid van MegaClick heb gelezen en ermee akkoord ga.",
+    dataUsage:
+      "Ik geef toestemming aan MegaClick om mijn e-mailadres te verzamelen en op te slaan in de MegaClick-database, mij e-mails over MegaClick te sturen en mijn antwoorden en feedback te gebruiken voor kwaliteitscontrole, verbetering van de service, productontwikkeling en -planning, behoeftenanalyses, prijsstelling en zakelijke besluitvorming.",
+    required:
+      "Beide opties moeten worden geaccepteerd voordat je verzendt.",
+  },
 
-  pl:
-    "Potwierdzam, że zapoznałem/am się z Polityką prywatności i Warunkami korzystania oraz wyrażam zgodę na gromadzenie i przechowywanie przez MegaClick mojego adresu e-mail oraz odpowiedzi przesłanych w ramach tej ankiety w celu przeprowadzenia ankiety, analizy opinii i przesyłania aktualizacji dotyczących MegaClick. Więcej informacji znajduje się w Polityce prywatności.",
+  pl: {
+    termsPrivacy:
+      "Potwierdzam, że zapoznałem/am się z Regulaminem i Polityką prywatności MegaClick oraz je akceptuję.",
+    dataUsage:
+      "Wyrażam zgodę na gromadzenie i przechowywanie przez MegaClick mojego adresu e-mail w bazie MegaClick, wysyłanie mi wiadomości e-mail związanych z MegaClick oraz wykorzystywanie moich odpowiedzi i opinii do kontroli jakości, ulepszania usługi, rozwoju i planowania produktów, analizy potrzeb, ustalania cen i podejmowania decyzji biznesowych.",
+    required:
+      "Przed wysłaniem należy zaakceptować obie opcje.",
+  },
 
-  sv:
-    "Jag bekräftar att jag har läst integritetspolicyn och användarvillkoren och samtycker till att MegaClick samlar in och lagrar min e-postadress och de svar jag skickar inom ramen för denna enkät för att administrera enkäten, analysera feedback och skicka uppdateringar om MegaClick. Mer information finns i integritetspolicyn.",
+  sv: {
+    termsPrivacy:
+      "Jag bekräftar att jag har läst och godkänner MegaClicks användarvillkor och integritetspolicy.",
+    dataUsage:
+      "Jag samtycker till att MegaClick samlar in och lagrar min e-postadress i MegaClicks databas, skickar e-postmeddelanden relaterade till MegaClick och använder mina svar och min feedback för kvalitetskontroll, förbättring av tjänsten, produktutveckling och planering, behovsanalys, prissättning och affärsbeslut.",
+    required:
+      "Båda alternativen måste godkännas innan du skickar.",
+  },
 
-  da:
-    "Jeg bekræfter, at jeg har læst privatlivspolitikken og brugsbetingelserne og accepterer, at MegaClick indsamler og opbevarer min e-mailadresse og de svar, jeg indsender som en del af denne undersøgelse, med henblik på at administrere undersøgelsen, analysere feedback og sende opdateringer om MegaClick. Flere oplysninger findes i privatlivspolitikken.",
+  da: {
+    termsPrivacy:
+      "Jeg bekræfter, at jeg har læst og accepterer MegaClicks brugsbetingelser og privatlivspolitik.",
+    dataUsage:
+      "Jeg giver samtykke til, at MegaClick indsamler og gemmer min e-mailadresse i MegaClicks database, sender mig e-mails relateret til MegaClick og bruger mine svar og min feedback til kvalitetskontrol, forbedring af tjenesten, produktudvikling og -planlægning, behovsanalyse, prisfastsættelse og forretningsmæssige beslutninger.",
+    required:
+      "Begge muligheder skal accepteres, før du sender.",
+  },
 
-  no:
-    "Jeg bekrefter at jeg har lest personvernerklæringen og bruksvilkårene, og samtykker til at MegaClick samler inn og lagrer e-postadressen min og svarene jeg sender inn som en del av denne undersøkelsen, for å administrere undersøkelsen, analysere tilbakemeldinger og sende oppdateringer om MegaClick. Mer informasjon finnes i personvernerklæringen.",
+  no: {
+    termsPrivacy:
+      "Jeg bekrefter at jeg har lest og godtar MegaClicks bruksvilkår og personvernerklæring.",
+    dataUsage:
+      "Jeg samtykker til at MegaClick samler inn og lagrer e-postadressen min i MegaClicks database, sender meg e-poster knyttet til MegaClick og bruker svarene og tilbakemeldingene mine til kvalitetskontroll, forbedring av tjenesten, produktutvikling og planlegging, behovsanalyse, prissetting og forretningsbeslutninger.",
+    required:
+      "Begge alternativene må godtas før innsending.",
+  },
 
-  th:
-    "ข้าพเจ้าขอยืนยันว่าได้อ่านนโยบายความเป็นส่วนตัวและข้อกำหนดการใช้งานแล้ว และยินยอมให้ MegaClick เก็บรวบรวมและจัดเก็บที่อยู่อีเมลและคำตอบที่ข้าพเจ้าส่งในแบบสำรวจนี้ เพื่อดำเนินการแบบสำรวจ วิเคราะห์ความคิดเห็น และส่งข้อมูลอัปเดตที่เกี่ยวข้องกับ MegaClick สามารถดูข้อมูลเพิ่มเติมได้ในนโยบายความเป็นส่วนตัว",
+  th: {
+    termsPrivacy:
+      "ข้าพเจ้าขอยืนยันว่าได้อ่านและยอมรับข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัวของ MegaClick แล้ว",
+    dataUsage:
+      "ข้าพเจ้ายินยอมให้ MegaClick เก็บรวบรวมและจัดเก็บที่อยู่อีเมลของข้าพเจ้าไว้ในฐานข้อมูล MegaClick ส่งอีเมลที่เกี่ยวข้องกับ MegaClick และใช้คำตอบและความคิดเห็นของข้าพเจ้าเพื่อการควบคุมคุณภาพ การปรับปรุงบริการ การพัฒนาและวางแผนผลิตภัณฑ์ การวิเคราะห์ความต้องการ การกำหนดราคา และการตัดสินใจทางธุรกิจ",
+    required:
+      "ต้องยอมรับทั้งสองตัวเลือกก่อนส่งข้อมูล",
+  },
 };
 
 export function getSurveyConsentText(
   language: string
-): string {
+): SurveyConsentText {
   const normalized =
-    language
-      ?.split("-")[0]
-      .toLowerCase() as SupportedLanguage;
+    language?.split("-")[0].toLowerCase() as SupportedLanguage;
 
-  return (
-    consentTexts[normalized] ??
-    consentTexts.en
-  );
+  return consentTexts[normalized] ?? consentTexts.en;
 }
 
 export default getSurveyConsentText;

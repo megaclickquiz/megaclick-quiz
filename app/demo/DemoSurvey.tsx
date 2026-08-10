@@ -15,6 +15,8 @@ export type DemoSurveyAnswers = {
   simplicity: string;
   first_feature: string;
   comments: string;
+  terms_privacy_consent: boolean;
+  data_usage_consent: boolean;
 };
 
 type Props = {
@@ -53,8 +55,6 @@ function QuestionSelect({
 
   return (
     <div className="relative">
-      {/* Selected button */}
-
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
@@ -81,7 +81,7 @@ function QuestionSelect({
         <span
           className={
             selected
-              ? "text-white font-medium"
+              ? "font-medium text-white"
               : "text-white/40"
           }
         >
@@ -95,13 +95,11 @@ function QuestionSelect({
           transition={{
             duration: 0.2,
           }}
-          className="text-white/50 text-lg shrink-0"
+          className="shrink-0 text-lg text-white/50"
         >
           ↓
         </motion.span>
       </button>
-
-      {/* Dropdown */}
 
       <AnimatePresence>
         {open && (
@@ -192,10 +190,17 @@ export default function DemoSurvey({
   onSuccess,
 }: Props) {
   const { language } = useLanguage();
-  const consentText = getSurveyConsentText(language);
+
+  const consentText =
+    getSurveyConsentText(language);
 
   const [done, setDone] = useState(false);
-  const [privacyConsent, setPrivacyConsent] = useState(false);
+
+  const [termsPrivacyConsent, setTermsPrivacyConsent] =
+    useState(false);
+
+  const [dataUsageConsent, setDataUsageConsent] =
+    useState(false);
 
   const [answers, setAnswers] = useState({
     wanted_demo: "",
@@ -216,17 +221,25 @@ export default function DemoSurvey({
     }));
   }
 
+  const canSubmit =
+    termsPrivacyConsent &&
+    dataUsageConsent;
+
   function submitSurvey() {
-    if (done || !privacyConsent) return;
+    if (done || !canSubmit) return;
 
     setDone(true);
+
     onSuccess?.({
       wanted_demo: answers.wanted_demo || "",
       demo_length: answers.demo_length || "",
-      convincing_content: answers.convincing_content || "",
+      convincing_content:
+        answers.convincing_content || "",
       simplicity: answers.simplicity || "",
       first_feature: answers.first_feature || "",
       comments: answers.comments.trim(),
+      terms_privacy_consent: true,
+      data_usage_consent: true,
     });
   }
 
@@ -282,24 +295,28 @@ export default function DemoSurvey({
           </span>
         </div>
 
-        <h2 className="
-          text-2xl
-          font-black
-          tracking-tight
-          sm:text-3xl
-        ">
+        <h2
+          className="
+            text-2xl
+            font-black
+            tracking-tight
+            sm:text-3xl
+          "
+        >
           {current.surveyTitle}
         </h2>
 
-        <p className="
-          mx-auto
-          mt-3
-          max-w-xl
-          text-sm
-          leading-6
-          text-white/45
-          sm:text-base
-        ">
+        <p
+          className="
+            mx-auto
+            mt-3
+            max-w-xl
+            text-sm
+            leading-6
+            text-white/45
+            sm:text-base
+          "
+        >
           {current.surveySubtitle}
         </p>
       </div>
@@ -307,14 +324,16 @@ export default function DemoSurvey({
       {/* Question 1 */}
 
       <div className="mb-7">
-        <label className="
-          mb-3
-          block
-          text-sm
-          font-bold
-          text-white/90
-          sm:text-base
-        ">
+        <label
+          className="
+            mb-3
+            block
+            text-sm
+            font-bold
+            text-white/90
+            sm:text-base
+          "
+        >
           {current.wantedDemoQuestion}
         </label>
 
@@ -351,14 +370,16 @@ export default function DemoSurvey({
       {/* Question 2 */}
 
       <div className="mb-7">
-        <label className="
-          mb-3
-          block
-          text-sm
-          font-bold
-          text-white/90
-          sm:text-base
-        ">
+        <label
+          className="
+            mb-3
+            block
+            text-sm
+            font-bold
+            text-white/90
+            sm:text-base
+          "
+        >
           {current.demoLengthQuestion}
         </label>
 
@@ -395,14 +416,16 @@ export default function DemoSurvey({
       {/* Question 3 */}
 
       <div className="mb-7">
-        <label className="
-          mb-3
-          block
-          text-sm
-          font-bold
-          text-white/90
-          sm:text-base
-        ">
+        <label
+          className="
+            mb-3
+            block
+            text-sm
+            font-bold
+            text-white/90
+            sm:text-base
+          "
+        >
           {current.convincingQuestion}
         </label>
 
@@ -441,14 +464,16 @@ export default function DemoSurvey({
       {/* Question 4 */}
 
       <div className="mb-7">
-        <label className="
-          mb-3
-          block
-          text-sm
-          font-bold
-          text-white/90
-          sm:text-base
-        ">
+        <label
+          className="
+            mb-3
+            block
+            text-sm
+            font-bold
+            text-white/90
+            sm:text-base
+          "
+        >
           {current.simplicityQuestion}
         </label>
 
@@ -481,14 +506,16 @@ export default function DemoSurvey({
       {/* Question 5 */}
 
       <div className="mb-7">
-        <label className="
-          mb-3
-          block
-          text-sm
-          font-bold
-          text-white/90
-          sm:text-base
-        ">
+        <label
+          className="
+            mb-3
+            block
+            text-sm
+            font-bold
+            text-white/90
+            sm:text-base
+          "
+        >
           {current.firstFeatureQuestion}
         </label>
 
@@ -529,14 +556,16 @@ export default function DemoSurvey({
       {/* Question 6 */}
 
       <div className="mb-8">
-        <label className="
-          mb-3
-          block
-          text-sm
-          font-bold
-          text-white/90
-          sm:text-base
-        ">
+        <label
+          className="
+            mb-3
+            block
+            text-sm
+            font-bold
+            text-white/90
+            sm:text-base
+          "
+        >
           {current.commentsQuestion}
         </label>
 
@@ -573,19 +602,149 @@ export default function DemoSurvey({
         />
       </div>
 
-      {/* Consent */}
+      {/* Consent 1 */}
 
-      <label className="mb-6 flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+      <label
+        className="
+          mb-3
+          flex
+          cursor-pointer
+          items-start
+          gap-3
+          rounded-2xl
+          border
+          border-white/10
+          bg-white/[0.03]
+          p-4
+        "
+      >
         <input
           type="checkbox"
-          checked={privacyConsent}
-          onChange={(e) => setPrivacyConsent(e.target.checked)}
-          className="mt-1 h-4 w-4 accent-cyan-400"
+          checked={termsPrivacyConsent}
+          onChange={(e) =>
+            setTermsPrivacyConsent(
+              e.target.checked
+            )
+          }
+          className="
+            mt-1
+            h-4
+            w-4
+            shrink-0
+            accent-cyan-400
+          "
         />
-        <span className="text-sm leading-6 text-white/70">
-          {consentText}
+
+        <span
+          className="
+            text-sm
+            leading-6
+            text-white/70
+          "
+        >
+          {language === "he" ? (
+            <>
+              אני מאשר/ת שקראתי ואני מסכים/ה ל
+              <a
+                href="/legal/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mx-1 font-semibold text-cyan-300 hover:underline"
+              >
+                תנאי השימוש
+              </a>
+              ול
+              <a
+                href="/legal/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mx-1 font-semibold text-cyan-300 hover:underline"
+              >
+                מדיניות הפרטיות
+              </a>
+              של MegaClick.
+            </>
+          ) : (
+            <>
+              {consentText.termsPrivacy}{" "}
+              <a
+                href="/legal/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-cyan-300 hover:underline"
+              >
+                Terms
+              </a>{" "}
+              ·{" "}
+              <a
+                href="/legal/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-cyan-300 hover:underline"
+              >
+                Privacy
+              </a>
+            </>
+          )}
         </span>
       </label>
+
+      {/* Consent 2 */}
+
+      <label
+        className="
+          mb-4
+          flex
+          cursor-pointer
+          items-start
+          gap-3
+          rounded-2xl
+          border
+          border-white/10
+          bg-white/[0.03]
+          p-4
+        "
+      >
+        <input
+          type="checkbox"
+          checked={dataUsageConsent}
+          onChange={(e) =>
+            setDataUsageConsent(
+              e.target.checked
+            )
+          }
+          className="
+            mt-1
+            h-4
+            w-4
+            shrink-0
+            accent-cyan-400
+          "
+        />
+
+        <span
+          className="
+            text-sm
+            leading-6
+            text-white/70
+          "
+        >
+          {consentText.dataUsage}
+        </span>
+      </label>
+
+      {!canSubmit && !done && (
+        <p
+          className="
+            mb-5
+            text-center
+            text-xs
+            text-white/40
+          "
+        >
+          {consentText.required}
+        </p>
+      )}
 
       {/* Submit */}
 
@@ -593,7 +752,7 @@ export default function DemoSurvey({
         <button
           type="button"
           onClick={submitSurvey}
-          disabled={!privacyConsent}
+          disabled={!canSubmit}
           className="
             w-full
             rounded-2xl
@@ -615,9 +774,7 @@ export default function DemoSurvey({
             disabled:opacity-60
           "
         >
-          {loading
-            ? current.loading
-            : current.sendSurvey}
+          {current.sendSurvey}
         </button>
       ) : (
         <motion.div
@@ -642,20 +799,24 @@ export default function DemoSurvey({
             🎉
           </div>
 
-          <h3 className="
-            text-xl
-            font-bold
-            text-green-300
-          ">
+          <h3
+            className="
+              text-xl
+              font-bold
+              text-green-300
+            "
+          >
             {current.surveyThanksTitle}
           </h3>
 
-          <p className="
-            mt-2
-            text-sm
-            leading-6
-            text-gray-300
-          ">
+          <p
+            className="
+              mt-2
+              text-sm
+              leading-6
+              text-gray-300
+            "
+          >
             {current.surveyThanksText}
           </p>
         </motion.div>
