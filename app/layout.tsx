@@ -3,6 +3,8 @@ import "./globals.css";
 
 import { LanguageProvider } from "@/components/LanguageProvider";
 import ConsentGate from "@/components/ConsentGate";
+import AnalyticsLoader from "@/components/AnalyticsLoader";
+
 export const metadata: Metadata = {
   title: "MegaClick - משחקים אינטראקטיביים בזמן אמת",
   description:
@@ -19,6 +21,7 @@ export default function RootLayout({
       <body>
         <LanguageProvider>
           <ConsentGate>
+            <AnalyticsLoader />
             {children}
           </ConsentGate>
         </LanguageProvider>
