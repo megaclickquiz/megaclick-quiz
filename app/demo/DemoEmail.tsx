@@ -6,7 +6,6 @@ import confetti from "canvas-confetti";
 import { Mail } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
-import { getSurveyConsentText } from "@/lib/privacyConsent";
 import { useLanguage } from "@/components/LanguageProvider";
 
 import type { DemoTranslation } from "./types";
@@ -25,33 +24,36 @@ export default function DemoEmail({
 }: Props) {
   const { language } = useLanguage();
 
-  const consentText =
-    getSurveyConsentText(language);
-
   const [email, setEmail] = useState("");
-
-  const [loading, setLoading] =
+  const [termsPrivacyConsent, setTermsPrivacyConsent] =
+    useState(false);
+  const [dataUsageConsent, setDataUsageConsent] =
+    useState(false);
+  const [emailUpdatesConsent, setEmailUpdatesConsent] =
     useState(false);
 
-  const [success, setSuccess] =
-    useState(false);
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState("");
 
-  const [error, setError] =
-    useState("");
+  const isHebrew = language === "he";
+
+  const canSubmit =
+    email.trim() !== "" &&
+    termsPrivacyConsent &&
+    dataUsageConsent;
 
   async function submitEmail() {
     setError("");
 
-    const normalizedEmail =
-      email.trim().toLowerCase();
+    const normalizedEmail = email.trim().toLowerCase();
 
     if (!normalizedEmail) {
       setError(current.emptyEmail);
       return;
     }
 
-    const emailRegex =
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailRegex.test(normalizedEmail)) {
       setError(current.invalidEmail);
@@ -63,18 +65,19 @@ export default function DemoEmail({
       return;
     }
 
-    if (
-      !surveyAnswers.terms_privacy_consent ||
-      !surveyAnswers.data_usage_consent
-    ) {
-      setError(consentText.required);
+    if (!termsPrivacyConsent || !dataUsageConsent) {
+      setError(
+        isHebrew
+          ? "יש לאשר את תנאי השימוש, מדיניות הפרטיות ואת השימוש בתשובות הסקר לפני השליחה."
+          : "Please accept the Terms of Use, Privacy Policy, and survey data usage before submitting."
+      );
       return;
     }
 
     setLoading(true);
 
     try {
-      const { error } = await supabase
+      const { error: insertError } = await supabase
         .from("demo_surveys")
         .insert({
           email: normalizedEmail,
@@ -86,8 +89,7 @@ export default function DemoEmail({
             surveyAnswers.demo_length || null,
 
           convincing_content:
-            surveyAnswers.convincing_content ||
-            null,
+            surveyAnswers.convincing_content || null,
 
           simplicity:
             surveyAnswers.simplicity || null,
@@ -99,19 +101,22 @@ export default function DemoEmail({
             surveyAnswers.comments || null,
 
           terms_privacy_consent:
-            surveyAnswers.terms_privacy_consent,
+            termsPrivacyConsent,
 
           data_usage_consent:
-            surveyAnswers.data_usage_consent,
+            dataUsageConsent,
+
+          email_updates_consent:
+            emailUpdatesConsent,
 
           consent_version:
-            "2026-08-10-v3",
+            "2026-08-10-v4",
         });
 
-      if (error) {
+      if (insertError) {
         console.error(
-          "Demo email error:",
-          error
+          "Demo survey submission error:",
+          insertError
         );
 
         setError(current.error);
@@ -133,7 +138,7 @@ export default function DemoEmail({
       });
     } catch (err) {
       console.error(
-        "Unexpected demo email error:",
+        "Unexpected demo survey submission error:",
         err
       );
 
@@ -166,37 +171,40 @@ export default function DemoEmail({
     >
       {!success ? (
         <>
+          {/* Email */}
+
           <div className="relative">
             <Mail
               size={20}
               className="
+                pointer-events-none
                 absolute
                 left-5
                 top-1/2
                 -translate-y-1/2
-                text-white/40
+                text-white/35
               "
             />
 
             <input
               type="email"
               value={email}
-              onChange={(e) =>
-                setEmail(e.target.value)
-              }
+              onChange={(e) => {
+                setEmail(e.target.value);
+                setError("");
+              }}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
+                  e.preventDefault();
                   submitEmail();
                 }
               }}
-              placeholder={
-                current.emailPlaceholder
-              }
+              placeholder={current.emailPlaceholder}
               disabled={loading}
               autoComplete="email"
               className="
                 w-full
-                rounded-full
+                rounded-2xl
                 border
                 border-white/10
                 bg-white/5
@@ -214,50 +222,267 @@ export default function DemoEmail({
             />
           </div>
 
-          {/* Confirmation summary */}
+          {/* Consent 1 — Terms + Privacy */}
 
-          <div
+          <label
             className="
               mt-4
+              flex
+              cursor-pointer
+              items-start
+              gap-3
               rounded-2xl
               border
               border-white/10
               bg-white/[0.03]
               p-4
+              transition
+              hover:bg-white/[0.05]
             "
           >
-            <div className="flex items-start gap-3">
+            <input
+              type="checkbox"
+              checked={termsPrivacyConsent}
+              onChange={(e) =>
+                setTermsPrivacyConsent(
+                  e.target.checked
+                )
+              }
+              disabled={loading}
+              className="
+                mt-1
+                h-4
+                w-4
+                shrink-0
+                accent-cyan-400
+              "
+            />
+
+            <span
+              className="
+                text-sm
+                leading-6
+                text-white/70
+              "
+            >
+              {isHebrew ? (
+                <>
+                  אני מסכים/ה ל
+                  {" "}
+                  <a
+                    href="/legal/terms"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) =>
+                      e.stopPropagation()
+                    }
+                    className="
+                      font-semibold
+                      text-cyan-300
+                      hover:underline
+                    "
+                  >
+                    תנאי השימוש
+                  </a>
+                  {" "}
+                  ול
+                  {" "}
+                  <a
+                    href="/legal/privacy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) =>
+                      e.stopPropagation()
+                    }
+                    className="
+                      font-semibold
+                      text-cyan-300
+                      hover:underline
+                    "
+                  >
+                    מדיניות הפרטיות
+                  </a>
+                  {" "}
+                  של MegaClick.
+                  <span className="mr-2 text-xs font-semibold text-red-300">
+                    חובה
+                  </span>
+                </>
+              ) : (
+                <>
+                  I agree to the{" "}
+                  <a
+                    href="/legal/terms"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) =>
+                      e.stopPropagation()
+                    }
+                    className="
+                      font-semibold
+                      text-cyan-300
+                      hover:underline
+                    "
+                  >
+                    Terms of Use
+                  </a>{" "}
+                  and{" "}
+                  <a
+                    href="/legal/privacy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) =>
+                      e.stopPropagation()
+                    }
+                    className="
+                      font-semibold
+                      text-cyan-300
+                      hover:underline
+                    "
+                  >
+                    Privacy Policy
+                  </a>{" "}
+                  of MegaClick.
+                  <span className="ml-2 text-xs font-semibold text-red-300">
+                    Required
+                  </span>
+                </>
+              )}
+            </span>
+          </label>
+
+          {/* Consent 2 — Survey data usage */}
+
+          <label
+            className="
+              mt-3
+              flex
+              cursor-pointer
+              items-start
+              gap-3
+              rounded-2xl
+              border
+              border-white/10
+              bg-white/[0.03]
+              p-4
+              transition
+              hover:bg-white/[0.05]
+            "
+          >
+            <input
+              type="checkbox"
+              checked={dataUsageConsent}
+              onChange={(e) =>
+                setDataUsageConsent(
+                  e.target.checked
+                )
+              }
+              disabled={loading}
+              className="
+                mt-1
+                h-4
+                w-4
+                shrink-0
+                accent-cyan-400
+              "
+            />
+
+            <span
+              className="
+                text-sm
+                leading-6
+                text-white/70
+              "
+            >
+              {isHebrew
+                ? "אני מסכים/ה ש-MegaClick תשתמש בתשובות שמסרתי בסקר לצורך ניתוח משוב, בקרת איכות, שיפור השירות, פיתוח תכונות, בחינת תמחור וקבלת החלטות הקשורות למוצר."
+                : "I agree that MegaClick may use the answers I provided in the survey for feedback analysis, quality control, service improvement, feature development, pricing evaluation, and product-related decision-making."}
+
               <span
                 className="
-                  mt-0.5
-                  text-green-400
+                  mr-2
+                  text-xs
+                  font-semibold
+                  text-red-300
                 "
               >
-                ✓
+                {isHebrew ? "חובה" : "Required"}
               </span>
+            </span>
+          </label>
 
-              <p
+          {/* Consent 3 — Email updates */}
+
+          <label
+            className="
+              mt-3
+              flex
+              cursor-pointer
+              items-start
+              gap-3
+              rounded-2xl
+              border
+              border-white/10
+              bg-white/[0.03]
+              p-4
+              transition
+              hover:bg-white/[0.05]
+            "
+          >
+            <input
+              type="checkbox"
+              checked={emailUpdatesConsent}
+              onChange={(e) =>
+                setEmailUpdatesConsent(
+                  e.target.checked
+                )
+              }
+              disabled={loading}
+              className="
+                mt-1
+                h-4
+                w-4
+                shrink-0
+                accent-cyan-400
+              "
+            />
+
+            <span
+              className="
+                text-sm
+                leading-6
+                text-white/70
+              "
+            >
+              {isHebrew
+                ? "אני מסכים/ה ש-MegaClick תשמור את כתובת האימייל שלי ותשלח לי עדכונים ומידע הקשורים להתפתחות האתר, השירות וההשקה."
+                : "I agree that MegaClick may store my email address and send me updates and information related to the development, service, and launch of MegaClick."}
+
+              <span
                 className="
-                  text-sm
-                  leading-6
-                  text-white/60
+                  mr-2
+                  text-xs
+                  font-semibold
+                  text-white/40
                 "
               >
-                {language === "he"
-                  ? "שתי ההסכמות אושרו. שליחת האימייל תשלח את כתובת האימייל ואת תשובות הסקר ל-MegaClick בהתאם להסכמות שסימנת."
-                  : "Both consent options have been accepted. Submitting your email will send your email address and survey answers to MegaClick according to the consents you provided."}
-              </p>
-            </div>
-          </div>
+                {isHebrew
+                  ? "לא חובה"
+                  : "Optional"}
+              </span>
+            </span>
+          </label>
+
+          {/* Submit */}
 
           <button
             type="button"
             onClick={submitEmail}
-            disabled={loading}
+            disabled={loading || !canSubmit}
             className="
-              mt-4
+              mt-5
               w-full
-              rounded-full
+              rounded-2xl
               bg-gradient-to-r
               from-purple-500
               via-blue-500
@@ -269,13 +494,17 @@ export default function DemoEmail({
               hover:scale-[1.02]
               active:scale-[0.99]
               disabled:cursor-not-allowed
-              disabled:opacity-60
+              disabled:opacity-50
             "
           >
             {loading
               ? current.loading
-              : current.notifyButton}
+              : isHebrew
+                ? "שליחת הסקר"
+                : "Submit Survey"}
           </button>
+
+          {/* Validation / error */}
 
           {error && (
             <motion.p
@@ -297,6 +526,21 @@ export default function DemoEmail({
               {error}
             </motion.p>
           )}
+
+          {!canSubmit && !error && (
+            <p
+              className="
+                mt-4
+                text-center
+                text-xs
+                text-white/35
+              "
+            >
+              {isHebrew
+                ? "יש למלא כתובת אימייל ולאשר את שתי ההסכמות החובה כדי לשלוח את הסקר."
+                : "Enter your email and accept the two required consents to submit the survey."}
+            </p>
+          )}
         </>
       ) : (
         <motion.div
@@ -317,6 +561,10 @@ export default function DemoEmail({
             text-center
           "
         >
+          <div className="mb-3 text-3xl">
+            🎉
+          </div>
+
           <h3
             className="
               text-xl

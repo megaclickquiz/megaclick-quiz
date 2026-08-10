@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-import { getSurveyConsentText } from "@/lib/privacyConsent";
 import { useLanguage } from "@/components/LanguageProvider";
 
 import type { DemoTranslation } from "./types";
@@ -15,8 +14,10 @@ export type DemoSurveyAnswers = {
   simplicity: string;
   first_feature: string;
   comments: string;
+
   terms_privacy_consent: boolean;
   data_usage_consent: boolean;
+  marketing_email_consent: boolean;
 };
 
 type Props = {
@@ -191,15 +192,16 @@ export default function DemoSurvey({
 }: Props) {
   const { language } = useLanguage();
 
-  const consentText =
-    getSurveyConsentText(language);
-
-  const [done, setDone] = useState(false);
+  const [emailStep, setEmailStep] =
+    useState(false);
 
   const [termsPrivacyConsent, setTermsPrivacyConsent] =
     useState(false);
 
   const [dataUsageConsent, setDataUsageConsent] =
+    useState(false);
+
+  const [marketingEmailConsent, setMarketingEmailConsent] =
     useState(false);
 
   const [answers, setAnswers] = useState({
@@ -221,15 +223,18 @@ export default function DemoSurvey({
     }));
   }
 
-  const canSubmit =
-    termsPrivacyConsent &&
-    dataUsageConsent;
+  const canContinue =
+    Object.values(answers)
+      .filter((value) => typeof value === "string")
+      .some((value) => value.trim().length > 0);
 
-  function submitSurvey() {
-    if (done || !canSubmit) return;
+  function continueToEmail() {
+    if (!canContinue) return;
 
-    setDone(true);
+    setEmailStep(true);
+  }
 
+  function handleSuccess() {
     onSuccess?.({
       wanted_demo: answers.wanted_demo || "",
       demo_length: answers.demo_length || "",
@@ -238,8 +243,15 @@ export default function DemoSurvey({
       simplicity: answers.simplicity || "",
       first_feature: answers.first_feature || "",
       comments: answers.comments.trim(),
-      terms_privacy_consent: true,
-      data_usage_consent: true,
+
+      terms_privacy_consent:
+        termsPrivacyConsent,
+
+      data_usage_consent:
+        dataUsageConsent,
+
+      marketing_email_consent:
+        marketingEmailConsent,
     });
   }
 
@@ -602,225 +614,368 @@ export default function DemoSurvey({
         />
       </div>
 
-      {/* Consent 1 */}
+      {/* STEP 1 */}
 
-      <label
-        className="
-          mb-3
-          flex
-          cursor-pointer
-          items-start
-          gap-3
-          rounded-2xl
-          border
-          border-white/10
-          bg-white/[0.03]
-          p-4
-        "
-      >
-        <input
-          type="checkbox"
-          checked={termsPrivacyConsent}
-          onChange={(e) =>
-            setTermsPrivacyConsent(
-              e.target.checked
-            )
-          }
-          className="
-            mt-1
-            h-4
-            w-4
-            shrink-0
-            accent-cyan-400
-          "
-        />
-
-        <span
-          className="
-            text-sm
-            leading-6
-            text-white/70
-          "
-        >
-          {language === "he" ? (
-            <>
-              אני מאשר/ת שקראתי ואני מסכים/ה ל
-              <a
-                href="/legal/terms"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mx-1 font-semibold text-cyan-300 hover:underline"
-              >
-                תנאי השימוש
-              </a>
-              ול
-              <a
-                href="/legal/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mx-1 font-semibold text-cyan-300 hover:underline"
-              >
-                מדיניות הפרטיות
-              </a>
-              של MegaClick.
-            </>
-          ) : (
-            <>
-              {consentText.termsPrivacy}{" "}
-              <a
-                href="/legal/terms"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-cyan-300 hover:underline"
-              >
-                Terms
-              </a>{" "}
-              ·{" "}
-              <a
-                href="/legal/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-cyan-300 hover:underline"
-              >
-                Privacy
-              </a>
-            </>
-          )}
-        </span>
-      </label>
-
-      {/* Consent 2 */}
-
-      <label
-        className="
-          mb-4
-          flex
-          cursor-pointer
-          items-start
-          gap-3
-          rounded-2xl
-          border
-          border-white/10
-          bg-white/[0.03]
-          p-4
-        "
-      >
-        <input
-          type="checkbox"
-          checked={dataUsageConsent}
-          onChange={(e) =>
-            setDataUsageConsent(
-              e.target.checked
-            )
-          }
-          className="
-            mt-1
-            h-4
-            w-4
-            shrink-0
-            accent-cyan-400
-          "
-        />
-
-        <span
-          className="
-            text-sm
-            leading-6
-            text-white/70
-          "
-        >
-          {consentText.dataUsage}
-        </span>
-      </label>
-
-      {!canSubmit && !done && (
-        <p
-          className="
-            mb-5
-            text-center
-            text-xs
-            text-white/40
-          "
-        >
-          {consentText.required}
-        </p>
-      )}
-
-      {/* Submit */}
-
-      {!done ? (
-        <button
-          type="button"
-          onClick={submitSurvey}
-          disabled={!canSubmit}
-          className="
-            w-full
-            rounded-2xl
-            bg-gradient-to-r
-            from-indigo-600
-            via-purple-600
-            to-cyan-500
-            py-4
-            font-bold
-            text-white
-            shadow-xl
-            shadow-indigo-500/10
-            transition-all
-            duration-200
-            hover:scale-[1.01]
-            hover:shadow-indigo-500/20
-            active:scale-[0.99]
-            disabled:cursor-not-allowed
-            disabled:opacity-60
-          "
-        >
-          {current.sendSurvey}
-        </button>
-      ) : (
+      {!emailStep && (
         <motion.div
           initial={{
-            opacity: 0,
-            scale: 0.96,
+            opacity: 1,
           }}
           animate={{
             opacity: 1,
-            scale: 1,
           }}
-          className="
-            rounded-2xl
-            border
-            border-green-400/20
-            bg-green-400/10
-            p-6
-            text-center
-          "
         >
-          <div className="mb-3 text-3xl">
-            🎉
-          </div>
-
-          <h3
+          <button
+            type="button"
+            onClick={continueToEmail}
+            disabled={!canContinue}
             className="
-              text-xl
+              w-full
+              rounded-2xl
+              bg-gradient-to-r
+              from-indigo-600
+              via-purple-600
+              to-cyan-500
+              py-4
               font-bold
-              text-green-300
+              text-white
+              shadow-xl
+              shadow-indigo-500/10
+              transition-all
+              duration-200
+              hover:scale-[1.01]
+              hover:shadow-indigo-500/20
+              active:scale-[0.99]
+              disabled:cursor-not-allowed
+              disabled:opacity-60
             "
           >
-            {current.surveyThanksTitle}
-          </h3>
-
-          <p
-            className="
-              mt-2
-              text-sm
-              leading-6
-              text-gray-300
-            "
-          >
-            {current.surveyThanksText}
-          </p>
+            המשך
+          </button>
         </motion.div>
       )}
+
+      {/* STEP 2 */}
+
+      <AnimatePresence>
+        {emailStep && (
+          <motion.div
+            initial={{
+              opacity: 0,
+              height: 0,
+              y: 15,
+            }}
+            animate={{
+              opacity: 1,
+              height: "auto",
+              y: 0,
+            }}
+            exit={{
+              opacity: 0,
+              height: 0,
+              y: 15,
+            }}
+            transition={{
+              duration: 0.35,
+            }}
+            className="overflow-hidden"
+          >
+            <div
+              className="
+                mb-6
+                rounded-3xl
+                border
+                border-cyan-400/10
+                bg-white/[0.025]
+                p-5
+                sm:p-6
+              "
+            >
+              <div className="mb-5">
+                <h3 className="text-lg font-bold text-white">
+                  {language === "he"
+                    ? "כמעט סיימנו"
+                    : "Almost done"}
+                </h3>
+
+                <p className="mt-2 text-sm leading-6 text-white/50">
+                  {language === "he"
+                    ? "השארת האימייל וההסכמות מאפשרות לנו לשייך את התשובות אליך ולפעול בהתאם לבחירות שלך."
+                    : "Your email and consent choices allow us to associate your responses with you and act according to your choices."}
+                </p>
+              </div>
+
+              {/* Email */}
+
+              <div className="mb-5">
+                <label
+                  htmlFor="demo-email"
+                  className="mb-2 block text-sm font-bold text-white/90"
+                >
+                  {language === "he"
+                    ? "כתובת אימייל"
+                    : "Email address"}
+                </label>
+
+                <input
+                  id="demo-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder={
+                    language === "he"
+                      ? "הזן כתובת אימייל"
+                      : "Enter your email address"
+                  }
+                  className="
+                    w-full
+                    rounded-2xl
+                    border
+                    border-white/10
+                    bg-white/[0.04]
+                    px-5
+                    py-4
+                    text-white
+                    outline-none
+                    transition
+                    placeholder:text-white/25
+                    focus:border-cyan-400/50
+                    focus:bg-white/[0.06]
+                    focus:ring-4
+                    focus:ring-cyan-400/5
+                  "
+                />
+              </div>
+
+              {/* Consent 1 */}
+
+              <label
+                className="
+                  mb-3
+                  flex
+                  cursor-pointer
+                  items-start
+                  gap-3
+                  rounded-2xl
+                  border
+                  border-white/10
+                  bg-white/[0.03]
+                  p-4
+                "
+              >
+                <input
+                  type="checkbox"
+                  checked={termsPrivacyConsent}
+                  onChange={(e) =>
+                    setTermsPrivacyConsent(
+                      e.target.checked
+                    )
+                  }
+                  className="
+                    mt-1
+                    h-4
+                    w-4
+                    shrink-0
+                    accent-cyan-400
+                  "
+                />
+
+                <span className="text-sm leading-6 text-white/70">
+                  {language === "he" ? (
+                    <>
+                      אני מסכים/ה ל
+                      <a
+                        href="/legal/terms"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mx-1 font-semibold text-cyan-300 hover:underline"
+                      >
+                        תנאי השימוש
+                      </a>
+                      ול
+                      <a
+                        href="/legal/privacy"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mx-1 font-semibold text-cyan-300 hover:underline"
+                      >
+                        מדיניות הפרטיות
+                      </a>
+                      של MegaClick.
+                      <span className="mt-1 block text-xs font-semibold text-amber-300/80">
+                        חובה
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      I agree to the{" "}
+                      <a
+                        href="/legal/terms"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-cyan-300 hover:underline"
+                      >
+                        Terms of Use
+                      </a>{" "}
+                      and{" "}
+                      <a
+                        href="/legal/privacy"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-cyan-300 hover:underline"
+                      >
+                        Privacy Policy
+                      </a>{" "}
+                      of MegaClick.
+                      <span className="mt-1 block text-xs font-semibold text-amber-300/80">
+                        Required
+                      </span>
+                    </>
+                  )}
+                </span>
+              </label>
+
+              {/* Consent 2 */}
+
+              <label
+                className="
+                  mb-3
+                  flex
+                  cursor-pointer
+                  items-start
+                  gap-3
+                  rounded-2xl
+                  border
+                  border-white/10
+                  bg-white/[0.03]
+                  p-4
+                "
+              >
+                <input
+                  type="checkbox"
+                  checked={dataUsageConsent}
+                  onChange={(e) =>
+                    setDataUsageConsent(
+                      e.target.checked
+                    )
+                  }
+                  className="
+                    mt-1
+                    h-4
+                    w-4
+                    shrink-0
+                    accent-cyan-400
+                  "
+                />
+
+                <span className="text-sm leading-6 text-white/70">
+                  {language === "he"
+                    ? "אני מסכים/ה ש-MegaClick תשתמש בתשובות שמסרתי בסקר לצורך ניתוח משוב, בקרת איכות, שיפור השירות, פיתוח תכונות, בחינת תמחור וקבלת החלטות הקשורות למוצר."
+                    : "I agree that MegaClick may use the answers I provided in the survey for feedback analysis, quality control, service improvement, feature development, pricing evaluation, and product-related decision-making."}
+
+                  <span className="mt-1 block text-xs font-semibold text-amber-300/80">
+                    {language === "he"
+                      ? "חובה"
+                      : "Required"}
+                  </span>
+                </span>
+              </label>
+
+              {/* Consent 3 */}
+
+              <label
+                className="
+                  mb-5
+                  flex
+                  cursor-pointer
+                  items-start
+                  gap-3
+                  rounded-2xl
+                  border
+                  border-white/10
+                  bg-white/[0.03]
+                  p-4
+                "
+              >
+                <input
+                  type="checkbox"
+                  checked={marketingEmailConsent}
+                  onChange={(e) =>
+                    setMarketingEmailConsent(
+                      e.target.checked
+                    )
+                  }
+                  className="
+                    mt-1
+                    h-4
+                    w-4
+                    shrink-0
+                    accent-cyan-400
+                  "
+                />
+
+                <span className="text-sm leading-6 text-white/70">
+                  {language === "he"
+                    ? "אני מסכים/ה ש-MegaClick תשמור את כתובת האימייל שלי ותשלח לי עדכונים ומידע הקשורים להתפתחות האתר, השירות וההשקה."
+                    : "I agree that MegaClick may store my email address and send me updates and information related to the development, service, and launch."}
+
+                  <span className="mt-1 block text-xs text-white/40">
+                    {language === "he"
+                      ? "לא חובה"
+                      : "Optional"}
+                  </span>
+                </span>
+              </label>
+
+              {/* Required notice */}
+
+              {(!termsPrivacyConsent ||
+                !dataUsageConsent) && (
+                <p className="mb-4 text-center text-xs text-white/40">
+                  {language === "he"
+                    ? "יש לאשר את שתי ההסכמות החובה כדי לשלוח את הסקר."
+                    : "Both required consents must be accepted before submitting the survey."}
+                </p>
+              )}
+
+              {/* Submit */}
+
+              <button
+                type="button"
+                onClick={handleSuccess}
+                disabled={
+                  !termsPrivacyConsent ||
+                  !dataUsageConsent
+                }
+                className="
+                  w-full
+                  rounded-2xl
+                  bg-gradient-to-r
+                  from-indigo-600
+                  via-purple-600
+                  to-cyan-500
+                  py-4
+                  font-bold
+                  text-white
+                  shadow-xl
+                  shadow-indigo-500/10
+                  transition-all
+                  duration-200
+                  hover:scale-[1.01]
+                  hover:shadow-indigo-500/20
+                  active:scale-[0.99]
+                  disabled:cursor-not-allowed
+                  disabled:opacity-60
+                "
+              >
+                {language === "he"
+                  ? "שליחת הסקר"
+                  : "Submit survey"}
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }
