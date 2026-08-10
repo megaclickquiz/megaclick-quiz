@@ -95,9 +95,17 @@ export default function ConsentGate({
       setAnalytics(existing.analytics);
       setPreferences(existing.preferences);
       setMarketing(existing.marketing);
+    } else {
+      setAnalytics(false);
+      setPreferences(false);
+      setMarketing(false);
     }
 
     setManage(true);
+  }
+
+  function closeSettings() {
+    setManage(false);
   }
 
   if (!ready) {
@@ -108,7 +116,7 @@ export default function ConsentGate({
     <>
       {children}
 
-      {consent ? (
+      {consent && (
         <button
           type="button"
           onClick={openSettings}
@@ -117,7 +125,9 @@ export default function ConsentGate({
         >
           {t.settings}
         </button>
-      ) : (
+      )}
+
+      {!consent && (
         <div
           className="fixed inset-x-0 bottom-0 z-[99999] border-t border-white/10 bg-slate-950/95 text-white shadow-[0_-20px_60px_rgba(0,0,0,0.35)] backdrop-blur-2xl"
           role="dialog"
@@ -194,49 +204,144 @@ export default function ConsentGate({
             </div>
 
             {manage && (
-              <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-                  <ConsentRow
-                    label={t.essential}
-                    description={t.alwaysActive}
-                    checked
-                    disabled
-                  />
-
-                  <ConsentRow
-                    label={t.analytics}
-                    checked={analytics}
-                    onChange={setAnalytics}
-                  />
-
-                  <ConsentRow
-                    label={t.preferences}
-                    checked={preferences}
-                    onChange={setPreferences}
-                  />
-
-                  <ConsentRow
-                    label={t.marketing}
-                    checked={marketing}
-                    onChange={setMarketing}
-                  />
-                </div>
-
-                <div className="mt-4 flex justify-end">
-                  <button
-                    type="button"
-                    onClick={saveChoices}
-                    className="rounded-xl bg-cyan-500 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-400"
-                  >
-                    {t.save}
-                  </button>
-                </div>
-              </div>
+              <ConsentSettings
+                t={t}
+                analytics={analytics}
+                preferences={preferences}
+                marketing={marketing}
+                setAnalytics={setAnalytics}
+                setPreferences={setPreferences}
+                setMarketing={setMarketing}
+                onSave={saveChoices}
+                onClose={closeSettings}
+              />
             )}
           </div>
         </div>
       )}
+
+      {consent && manage && (
+        <div
+          className="fixed inset-0 z-[99998] flex items-end justify-center bg-black/50 p-4 backdrop-blur-sm sm:items-center"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.settings}
+        >
+          <div className="w-full max-w-3xl rounded-3xl border border-white/10 bg-slate-950 p-5 text-white shadow-2xl sm:p-7">
+            <div className="mb-5 flex items-start justify-between gap-4">
+              <div>
+                <p className="text-sm font-black text-cyan-300">
+                  MegaClick
+                </p>
+
+                <h2 className="mt-1 text-xl font-black sm:text-2xl">
+                  {t.settings}
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                onClick={closeSettings}
+                className="rounded-full border border-white/10 px-3 py-2 text-sm text-white/70 transition hover:bg-white/10 hover:text-white"
+                aria-label="Close"
+              >
+                ×
+              </button>
+            </div>
+
+            <ConsentSettings
+              t={t}
+              analytics={analytics}
+              preferences={preferences}
+              marketing={marketing}
+              setAnalytics={setAnalytics}
+              setPreferences={setPreferences}
+              setMarketing={setMarketing}
+              onSave={saveChoices}
+              onClose={closeSettings}
+            />
+          </div>
+        </div>
+      )}
     </>
+  );
+}
+
+function ConsentSettings({
+  t,
+  analytics,
+  preferences,
+  marketing,
+  setAnalytics,
+  setPreferences,
+  setMarketing,
+  onSave,
+  onClose,
+}: {
+  t: {
+    essential: string;
+    alwaysActive: string;
+    analytics: string;
+    preferences: string;
+    marketing: string;
+    save: string;
+  };
+  analytics: boolean;
+  preferences: boolean;
+  marketing: boolean;
+  setAnalytics: (value: boolean) => void;
+  setPreferences: (value: boolean) => void;
+  setMarketing: (value: boolean) => void;
+  onSave: () => void;
+  onClose: () => void;
+}) {
+  return (
+    <div className="mt-4">
+      <div className="grid gap-3 md:grid-cols-2">
+        <ConsentRow
+          label={t.essential}
+          description={t.alwaysActive}
+          checked
+          disabled
+        />
+
+        <ConsentRow
+          label={t.analytics}
+          checked={analytics}
+          onChange={setAnalytics}
+        />
+
+        <ConsentRow
+          label={t.preferences}
+          checked={preferences}
+          onChange={setPreferences}
+        />
+
+        <ConsentRow
+          label={t.marketing}
+          checked={marketing}
+          onChange={setMarketing}
+        />
+      </div>
+
+      <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <button
+          type="button"
+          onClick={onClose}
+          className="rounded-xl border border-white/15 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/[0.08]"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          onClick={onSave}
+          className="rounded-xl bg-cyan-500 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-400"
+        >
+          {t.save}
+        </button>
+      </div>
+    </div>
   );
 }
 
