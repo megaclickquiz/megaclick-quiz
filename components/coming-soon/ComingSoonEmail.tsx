@@ -21,43 +21,46 @@ export default function ComingSoonEmail({
   function continueWithEmail() {
     setError("");
 
-    const normalizedEmail =
-      email.trim().toLowerCase();
+    const normalizedEmail = email.trim().toLowerCase();
 
     if (!normalizedEmail) {
       setError(current.emptyEmail);
       return;
     }
 
-    const regex =
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!regex.test(normalizedEmail)) {
       setError(current.invalidEmail);
       return;
     }
 
+    /*
+     * IMPORTANT:
+     *
+     * This does NOT submit the email.
+     *
+     * It only validates the email and moves
+     * the user to the next step.
+     *
+     * The actual database submission happens
+     * inside ComingSoonSurvey after the user
+     * chooses YES/NO and accepts the required
+     * consents.
+     */
     setLoading(true);
 
-    /*
-     * This does NOT submit anything yet.
-     *
-     * It only passes the validated email
-     * to the next step:
-     *
-     * ComingSoonSurvey
-     *
-     * The final submission happens there,
-     * after the user chooses whether to answer
-     * the survey and completes the required consents.
-     */
     onSuccess?.(normalizedEmail);
 
+    /*
+     * We are not waiting for a database request here.
+     * The parent changes to the survey step immediately.
+     */
     setLoading(false);
   }
 
   return (
-    <div className="mt-8">
+    <div className="w-full">
       <div className="relative">
         <Mail
           size={20}
@@ -67,24 +70,20 @@ export default function ComingSoonEmail({
             left-5
             top-1/2
             -translate-y-1/2
-            text-white/40
+            text-white/35
           "
         />
 
         <input
           type="email"
           value={email}
-          onChange={(e) =>
-            setEmail(e.target.value)
-          }
+          onChange={(e) => setEmail(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter") {
               continueWithEmail();
             }
           }}
-          placeholder={
-            current.emailPlaceholder
-          }
+          placeholder={current.emailPlaceholder}
           disabled={loading}
           autoComplete="email"
           className="
