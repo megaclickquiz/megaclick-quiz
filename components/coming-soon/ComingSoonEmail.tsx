@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import confetti from "canvas-confetti";
 import { Mail } from "lucide-react";
 
 import type { ComingSoonTranslation } from "./types";
@@ -11,40 +10,33 @@ type Props = {
   onSuccess?: (email: string) => void;
 };
 
-export default function ComingSoonEmail({ current, onSuccess }: Props) {
+export default function ComingSoonEmail({
+  current,
+  onSuccess,
+}: Props) {
   const [email, setEmail] = useState("");
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  function joinWaitlist() {
+  function continueToSurvey() {
     setError("");
 
-    const normalizedEmail = email.trim().toLowerCase();
+    const normalizedEmail =
+      email.trim().toLowerCase();
 
     if (!normalizedEmail) {
       setError(current.emptyEmail);
       return;
     }
 
-    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const regex =
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!regex.test(normalizedEmail)) {
       setError(current.invalidEmail);
       return;
     }
 
-    setLoading(true);
-    setEmail("");
     onSuccess?.(normalizedEmail);
-
-    confetti({
-      particleCount: 180,
-      spread: 110,
-      startVelocity: 40,
-      origin: { y: 0.6 },
-    });
-
-    setLoading(false);
   }
 
   return (
@@ -59,26 +51,60 @@ export default function ComingSoonEmail({ current, onSuccess }: Props) {
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              continueToSurvey();
+            }
+          }}
           placeholder={current.emailPlaceholder}
-          disabled={loading}
           autoComplete="email"
-          className="w-full rounded-full border border-white/10 bg-white/5 py-4 pl-14 pr-5 text-base outline-none transition focus:border-cyan-400 disabled:opacity-60"
+          className="
+            w-full
+            rounded-full
+            border
+            border-white/10
+            bg-white/5
+            py-4
+            pl-14
+            pr-5
+            text-base
+            text-white
+            outline-none
+            transition
+            placeholder:text-white/30
+            focus:border-cyan-400
+            focus:bg-white/10
+          "
         />
       </div>
 
       <button
         type="button"
-        onClick={joinWaitlist}
-        disabled={loading}
-        className="mt-4 w-full rounded-full bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-400 py-4 font-bold transition-all hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-60"
+        onClick={continueToSurvey}
+        className="
+          mt-4
+          w-full
+          rounded-full
+          bg-gradient-to-r
+          from-purple-500
+          via-blue-500
+          to-cyan-400
+          py-4
+          font-bold
+          text-white
+          transition-all
+          hover:scale-[1.02]
+          active:scale-[0.99]
+        "
       >
-        {loading ? current.loading : current.notifyButton}
+        {current.notifyButton}
       </button>
 
       {error && (
-        <p className="mt-4 text-sm text-red-400">{error}</p>
+        <p className="mt-4 text-center text-sm text-red-400">
+          {error}
+        </p>
       )}
     </div>
   );
 }
-  
