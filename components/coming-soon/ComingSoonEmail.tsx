@@ -15,9 +15,10 @@ export default function ComingSoonEmail({
   onSuccess,
 }: Props) {
   const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  function continueToSurvey() {
+  function continueWithEmail() {
     setError("");
 
     const normalizedEmail =
@@ -36,27 +37,55 @@ export default function ComingSoonEmail({
       return;
     }
 
+    setLoading(true);
+
+    /*
+     * This does NOT submit anything yet.
+     *
+     * It only passes the validated email
+     * to the next step:
+     *
+     * ComingSoonSurvey
+     *
+     * The final submission happens there,
+     * after the user chooses whether to answer
+     * the survey and completes the required consents.
+     */
     onSuccess?.(normalizedEmail);
+
+    setLoading(false);
   }
 
   return (
-    <div className="mt-8 rounded-3xl border border-white/10 bg-black/25 p-5 backdrop-blur-2xl">
+    <div className="mt-8">
       <div className="relative">
         <Mail
           size={20}
-          className="absolute left-5 top-1/2 -translate-y-1/2 text-white/40"
+          className="
+            pointer-events-none
+            absolute
+            left-5
+            top-1/2
+            -translate-y-1/2
+            text-white/40
+          "
         />
 
         <input
           type="email"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) =>
+            setEmail(e.target.value)
+          }
           onKeyDown={(e) => {
             if (e.key === "Enter") {
-              continueToSurvey();
+              continueWithEmail();
             }
           }}
-          placeholder={current.emailPlaceholder}
+          placeholder={
+            current.emailPlaceholder
+          }
+          disabled={loading}
           autoComplete="email"
           className="
             w-full
@@ -74,13 +103,15 @@ export default function ComingSoonEmail({
             placeholder:text-white/30
             focus:border-cyan-400
             focus:bg-white/10
+            disabled:opacity-60
           "
         />
       </div>
 
       <button
         type="button"
-        onClick={continueToSurvey}
+        onClick={continueWithEmail}
+        disabled={loading}
         className="
           mt-4
           w-full
@@ -95,9 +126,13 @@ export default function ComingSoonEmail({
           transition-all
           hover:scale-[1.02]
           active:scale-[0.99]
+          disabled:cursor-not-allowed
+          disabled:opacity-60
         "
       >
-        {current.notifyButton}
+        {loading
+          ? current.loading
+          : current.notifyButton}
       </button>
 
       {error && (

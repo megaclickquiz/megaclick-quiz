@@ -2,58 +2,45 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { ChevronDown, Check, Sparkles } from "lucide-react";
 
-import { getSurveyConsentText } from "@/lib/privacyConsent";
-import { useLanguage } from "@/components/LanguageProvider";
+import { supabase } from "@/lib/supabase";
+import {
+  CONSENT_VERSION,
+  getSurveyConsentText,
+} from "@/lib/privacyConsent";
 
 import type { ComingSoonTranslation } from "./types";
-
-export type ComingSoonSurveyAnswers = {
-  wanted_demo: string;
-  demo_length: string;
-  convincing_content: string;
-  simplicity: string;
-  first_feature: string;
-  comments: string;
-  terms_privacy_consent: boolean;
-  data_usage_consent: boolean;
-  email_updates_consent: boolean;
-};
 
 type Props = {
   current: ComingSoonTranslation;
   email: string;
-  onSuccess?: (answers: ComingSoonSurveyAnswers) => void;
+  language: string;
 };
 
-type SelectOption = {
+type Option = {
   value: string;
   label: string;
 };
 
-type QuestionSelectProps = {
+type CustomSelectProps = {
   value: string;
   placeholder: string;
-  options: SelectOption[];
+  options: Option[];
   onChange: (value: string) => void;
 };
 
-function QuestionSelect({
+function CustomSelect({
   value,
   placeholder,
   options,
   onChange,
-}: QuestionSelectProps) {
+}: CustomSelectProps) {
   const [open, setOpen] = useState(false);
 
-  const selected = options.find(
+  const selectedOption = options.find(
     (option) => option.value === value
   );
-
-  function handleSelect(optionValue: string) {
-    onChange(optionValue);
-    setOpen(false);
-  }
 
   return (
     <div className="relative">
@@ -65,87 +52,98 @@ function QuestionSelect({
           w-full
           items-center
           justify-between
-          gap-4
           rounded-2xl
           border
-          px-5
+          px-4
           py-4
           text-left
           transition-all
           duration-200
+          outline-none
           ${
             open
-              ? "border-cyan-400/60 bg-white/[0.08] shadow-lg shadow-cyan-500/5"
+              ? "border-cyan-400/50 bg-white/[0.08] shadow-[0_0_30px_rgba(34,211,238,0.08)]"
               : "border-white/10 bg-white/[0.04] hover:border-white/20 hover:bg-white/[0.06]"
           }
         `}
       >
         <span
           className={
-            selected
-              ? "font-medium text-white"
+            selectedOption
+              ? "text-white"
               : "text-white/40"
           }
         >
-          {selected?.label ?? placeholder}
+          {selectedOption?.label ?? placeholder}
         </span>
 
-        <motion.span
-          animate={{ rotate: open ? 180 : 0 }}
-          transition={{ duration: 0.2 }}
-          className="shrink-0 text-lg text-white/50"
-        >
-          ↓
-        </motion.span>
+        <ChevronDown
+          size={19}
+          className={`
+            shrink-0
+            text-white/50
+            transition-transform
+            duration-200
+            ${open ? "rotate-180 text-cyan-300" : ""}
+          `}
+        />
       </button>
 
       <AnimatePresence>
         {open && (
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: -8,
-              scale: 0.98,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-              scale: 1,
-            }}
-            exit={{
-              opacity: 0,
-              y: -8,
-              scale: 0.98,
-            }}
-            transition={{ duration: 0.18 }}
-            className="
-              absolute
-              left-0
-              right-0
-              top-[calc(100%+8px)]
-              z-50
-              overflow-hidden
-              rounded-2xl
-              border
-              border-white/10
-              bg-slate-900/95
-              shadow-2xl
-              shadow-black/40
-              backdrop-blur-2xl
-            "
-          >
-            <div className="p-2">
+          <>
+            <div
+              className="fixed inset-0 z-40"
+              onClick={() => setOpen(false)}
+            />
+
+            <motion.div
+              initial={{
+                opacity: 0,
+                y: -8,
+                scale: 0.98,
+              }}
+              animate={{
+                opacity: 1,
+                y: 4,
+                scale: 1,
+              }}
+              exit={{
+                opacity: 0,
+                y: -8,
+                scale: 0.98,
+              }}
+              transition={{
+                duration: 0.15,
+              }}
+              className="
+                absolute
+                left-0
+                right-0
+                z-50
+                overflow-hidden
+                rounded-2xl
+                border
+                border-white/10
+                bg-slate-900/95
+                p-1.5
+                shadow-2xl
+                shadow-black/40
+                backdrop-blur-2xl
+              "
+            >
               {options.map((option) => {
-                const isSelected =
+                const selected =
                   option.value === value;
 
                 return (
                   <button
                     key={option.value}
                     type="button"
-                    onClick={() =>
-                      handleSelect(option.value)
-                    }
+                    onClick={() => {
+                      onChange(option.value);
+                      setOpen(false);
+                    }}
                     className={`
                       flex
                       w-full
@@ -155,26 +153,28 @@ function QuestionSelect({
                       px-4
                       py-3
                       text-left
-                      transition
+                      text-sm
+                      transition-colors
                       ${
-                        isSelected
-                          ? "bg-gradient-to-r from-indigo-500/20 to-cyan-500/20 text-white"
-                          : "text-white/70 hover:bg-white/[0.07] hover:text-white"
+                        selected
+                          ? "bg-cyan-400/10 text-cyan-300"
+                          : "text-white/80 hover:bg-white/[0.07] hover:text-white"
                       }
                     `}
                   >
                     <span>{option.label}</span>
 
-                    {isSelected && (
-                      <span className="text-cyan-400">
-                        ✓
-                      </span>
+                    {selected && (
+                      <Check
+                        size={17}
+                        className="text-cyan-300"
+                      />
                     )}
                   </button>
                 );
               })}
-            </div>
-          </motion.div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </div>
@@ -184,12 +184,22 @@ function QuestionSelect({
 export default function ComingSoonSurvey({
   current,
   email,
-  onSuccess,
+  language,
 }: Props) {
-  const { language } = useLanguage();
+  /*
+   * All consent text comes from privacyConsent.ts.
+   * This keeps the component fully multilingual.
+   */
+  const consent = getSurveyConsentText(language);
 
-  const consentText =
-    getSurveyConsentText(language);
+  const [surveyChoice, setSurveyChoice] =
+    useState<"yes" | "no" | null>(null);
+
+  const [loading, setLoading] =
+    useState(false);
+
+  const [done, setDone] =
+    useState(false);
 
   const [termsPrivacyConsent, setTermsPrivacyConsent] =
     useState(false);
@@ -200,14 +210,15 @@ export default function ComingSoonSurvey({
   const [emailUpdatesConsent, setEmailUpdatesConsent] =
     useState(false);
 
-  const [answers, setAnswers] = useState({
-    wanted_demo: "",
-    demo_length: "",
-    convincing_content: "",
-    simplicity: "",
-    first_feature: "",
-    comments: "",
-  });
+  const [answers, setAnswers] =
+    useState({
+      user_type: "",
+      visit_reason: "",
+      usage_frequency: "",
+      favorite_feature: "",
+      expected_price: "",
+      biggest_need: "",
+    });
 
   function updateAnswer(
     key: keyof typeof answers,
@@ -219,28 +230,304 @@ export default function ComingSoonSurvey({
     }));
   }
 
+  const userTypeOptions: Option[] = [
+    {
+      value: "teacher",
+      label: current.userTeacher,
+    },
+    {
+      value: "student",
+      label: current.userStudent,
+    },
+    {
+      value: "business",
+      label: current.userBusiness,
+    },
+    {
+      value: "parent",
+      label: current.userParent,
+    },
+    {
+      value: "other",
+      label: current.userOther,
+    },
+  ];
+
+  const visitReasonOptions: Option[] = [
+    {
+      value: "education",
+      label: current.reasonEducation,
+    },
+    {
+      value: "business",
+      label: current.reasonBusiness,
+    },
+    {
+      value: "events",
+      label: current.reasonEvents,
+    },
+    {
+      value: "marketing",
+      label: current.reasonMarketing,
+    },
+    {
+      value: "curious",
+      label: current.reasonCurious,
+    },
+    {
+      value: "other",
+      label: current.reasonOther,
+    },
+  ];
+
+  const usageOptions: Option[] = [
+    {
+      value: "daily",
+      label: current.daily,
+    },
+    {
+      value: "weekly",
+      label: current.weekly,
+    },
+    {
+      value: "monthly",
+      label: current.monthly,
+    },
+    {
+      value: "rarely",
+      label: current.rarely,
+    },
+  ];
+
+  const featureOptions: Option[] = [
+    {
+      value: "ai",
+      label: current.featureAI,
+    },
+    {
+      value: "qr",
+      label: current.featureQR,
+    },
+    {
+      value: "ivr",
+      label: current.featureIVR,
+    },
+    {
+      value: "documents",
+      label: current.featureDocuments,
+    },
+    {
+      value: "manual",
+      label: current.featureManual,
+    },
+  ];
+
+  const priceOptions: Option[] = [
+    {
+      value: "free",
+      label: current.priceFree,
+    },
+    {
+      value: "5",
+      label: current.price5,
+    },
+    {
+      value: "10",
+      label: current.price10,
+    },
+    {
+      value: "20",
+      label: current.price20,
+    },
+    {
+      value: "50",
+      label: current.price50,
+    },
+    {
+      value: "100+",
+      label: current.price100,
+    },
+  ];
+
+  const isSurveyComplete =
+    Boolean(
+      answers.user_type &&
+        answers.visit_reason &&
+        answers.usage_frequency &&
+        answers.favorite_feature &&
+        answers.expected_price &&
+        answers.biggest_need.trim()
+    );
+
+  /*
+   * Required:
+   *
+   * - Terms + Privacy: always required.
+   * - Data usage: required only when survey = yes.
+   * - Email updates: always optional.
+   */
   const canSubmit =
+    surveyChoice !== null &&
     termsPrivacyConsent &&
-    dataUsageConsent;
+    (
+      surveyChoice === "no" ||
+      (
+        surveyChoice === "yes" &&
+        isSurveyComplete &&
+        dataUsageConsent
+      )
+    );
 
-  function submitSurvey() {
-    if (!canSubmit) return;
+  async function submitSurvey() {
+    if (
+      loading ||
+      done ||
+      !canSubmit ||
+      !email.trim()
+    ) {
+      return;
+    }
 
-    onSuccess?.({
-      wanted_demo: answers.wanted_demo,
-      demo_length: answers.demo_length,
-      convincing_content:
-        answers.convincing_content,
-      simplicity: answers.simplicity,
-      first_feature: answers.first_feature,
-      comments: answers.comments.trim(),
-      terms_privacy_consent:
-        termsPrivacyConsent,
-      data_usage_consent:
-        dataUsageConsent,
-      email_updates_consent:
-        emailUpdatesConsent,
-    });
+    setLoading(true);
+
+    const wantsSurvey =
+      surveyChoice === "yes";
+
+    try {
+      const { error } =
+        await supabase.rpc(
+          "submit_coming_soon",
+          {
+            p_email:
+              email.trim().toLowerCase(),
+
+            p_language:
+              language,
+
+            /*
+             * Survey answers only exist
+             * when the user chose YES.
+             */
+            p_user_type:
+              wantsSurvey
+                ? answers.user_type
+                : null,
+
+            p_visit_reason:
+              wantsSurvey
+                ? answers.visit_reason
+                : null,
+
+            p_usage_frequency:
+              wantsSurvey
+                ? answers.usage_frequency
+                : null,
+
+            p_favorite_feature:
+              wantsSurvey
+                ? answers.favorite_feature
+                : null,
+
+            p_expected_price:
+              wantsSurvey
+                ? answers.expected_price
+                : null,
+
+            p_biggest_need:
+              wantsSurvey
+                ? answers.biggest_need.trim()
+                : null,
+
+            /*
+             * Consent #1
+             * Always required.
+             */
+            p_privacy_consent:
+              termsPrivacyConsent,
+
+            /*
+             * Consent #2
+             * Relevant ONLY when survey = YES.
+             */
+            p_data_usage_consent:
+              wantsSurvey
+                ? dataUsageConsent
+                : false,
+
+            /*
+             * Consent #3
+             * Always available but optional.
+             */
+            p_email_updates_consent:
+              emailUpdatesConsent,
+
+            /*
+             * Always use the central
+             * consent version.
+             */
+            p_consent_version:
+              CONSENT_VERSION,
+          }
+        );
+
+      if (error) {
+        console.error(
+          "Coming Soon submission error:",
+          error
+        );
+        return;
+      }
+
+      setDone(true);
+    } catch (error) {
+      console.error(
+        "Coming Soon submission unexpected error:",
+        error
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  if (done) {
+    return (
+      <motion.div
+        initial={{
+          opacity: 0,
+          y: 24,
+        }}
+        animate={{
+          opacity: 1,
+          y: 0,
+        }}
+        transition={{
+          duration: 0.45,
+        }}
+        className="
+          mt-10
+          rounded-[2rem]
+          border
+          border-green-400/20
+          bg-green-400/10
+          p-8
+          text-center
+          shadow-2xl
+          backdrop-blur-2xl
+        "
+      >
+        <div className="mb-3 text-4xl">
+          🎉
+        </div>
+
+        <h3 className="text-2xl font-bold text-green-300">
+          {current.surveyThanksTitle}
+        </h3>
+
+        <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-white/70">
+          {current.surveyThanksText}
+        </p>
+      </motion.div>
+    );
   }
 
   return (
@@ -261,34 +548,37 @@ export default function ComingSoonSurvey({
         rounded-[2rem]
         border
         border-white/10
-        bg-white/[0.035]
+        bg-white/[0.04]
         p-6
         shadow-2xl
         backdrop-blur-2xl
         sm:p-8
       "
     >
-      <div className="mb-10 text-center">
+      {/* INTRO */}
+
+      <div className="mb-8 text-center">
         <div
           className="
             mx-auto
             mb-5
             flex
-            h-14
-            w-14
+            h-12
+            w-12
             items-center
             justify-center
             rounded-2xl
             border
-            border-cyan-400/20
+            border-white/10
             bg-gradient-to-br
-            from-cyan-400/15
-            to-purple-500/15
-            shadow-lg
-            shadow-cyan-500/5
+            from-cyan-400/20
+            to-purple-500/20
           "
         >
-          <span className="text-2xl">💡</span>
+          <Sparkles
+            size={21}
+            className="text-cyan-300"
+          />
         </div>
 
         <h2
@@ -296,552 +586,386 @@ export default function ComingSoonSurvey({
             text-2xl
             font-black
             tracking-tight
+            text-white
             sm:text-3xl
           "
         >
           {current.surveyTitle}
         </h2>
 
-        <p
-          className="
-            mx-auto
-            mt-3
-            max-w-xl
-            text-sm
-            leading-6
-            text-white/45
-            sm:text-base
-          "
-        >
+        <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-white/45 sm:text-base">
           {current.surveySubtitle}
         </p>
       </div>
 
-      {/* Email remains visible */}
-      <div className="mb-8">
-        <label
-          htmlFor="coming-soon-email"
-          className="
-            mb-3
-            block
-            text-sm
-            font-bold
-            text-white/90
-            sm:text-base
-          "
-        >
-          {current.emailLabel}
-        </label>
+      {/* YES / NO */}
 
-        <input
-          id="coming-soon-email"
-          type="email"
-          value={email}
-          readOnly
-          className="
-            w-full
-            rounded-2xl
-            border
-            border-white/10
-            bg-white/[0.04]
-            px-5
-            py-4
-            text-white/70
-            outline-none
-          "
-        />
-      </div>
+      {surveyChoice === null && (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <button
+            type="button"
+            onClick={() =>
+              setSurveyChoice("yes")
+            }
+            className="
+              rounded-2xl
+              border
+              border-cyan-400/30
+              bg-cyan-400/10
+              px-5
+              py-4
+              font-bold
+              text-cyan-200
+              transition-all
+              hover:border-cyan-400/50
+              hover:bg-cyan-400/15
+              hover:scale-[1.01]
+            "
+          >
+            Yes
+          </button>
 
-      {/* Question 1 */}
-      <div className="mb-7">
-        <label
-          className="
-            mb-3
-            block
-            text-sm
-            font-bold
-            text-white/90
-            sm:text-base
-          "
-        >
-          {current.wantedDemoQuestion}
-        </label>
-
-        <QuestionSelect
-          value={answers.wanted_demo}
-          placeholder={current.selectOption}
-          onChange={(value) =>
-            updateAnswer("wanted_demo", value)
-          }
-          options={[
-            {
-              value: "ai",
-              label: current.demoAI,
-            },
-            {
-              value: "live",
-              label: current.demoLiveGame,
-            },
-            {
-              value: "ivr",
-              label: current.demoIVR,
-            },
-            {
-              value: "full",
-              label: current.demoFullPlatform,
-            },
-          ]}
-        />
-      </div>
-
-      {/* Question 2 */}
-      <div className="mb-7">
-        <label
-          className="
-            mb-3
-            block
-            text-sm
-            font-bold
-            text-white/90
-            sm:text-base
-          "
-        >
-          {current.demoLengthQuestion}
-        </label>
-
-        <QuestionSelect
-          value={answers.demo_length}
-          placeholder={current.selectOption}
-          onChange={(value) =>
-            updateAnswer("demo_length", value)
-          }
-          options={[
-            {
-              value: "less_than_2",
-              label: current.lessThan2,
-            },
-            {
-              value: "2_to_5",
-              label: current.between2and5,
-            },
-            {
-              value: "5_to_10",
-              label: current.between5and10,
-            },
-            {
-              value: "more_than_10",
-              label: current.moreThan10,
-            },
-          ]}
-        />
-      </div>
-
-      {/* Question 3 */}
-      <div className="mb-7">
-        <label
-          className="
-            mb-3
-            block
-            text-sm
-            font-bold
-            text-white/90
-            sm:text-base
-          "
-        >
-          {current.convincingQuestion}
-        </label>
-
-        <QuestionSelect
-          value={answers.convincing_content}
-          placeholder={current.selectOption}
-          onChange={(value) =>
-            updateAnswer(
-              "convincing_content",
-              value
-            )
-          }
-          options={[
-            {
-              value: "creation",
-              label: current.seeGameCreation,
-            },
-            {
-              value: "players",
-              label: current.seeRealPlayers,
-            },
-            {
-              value: "scoreboard",
-              label: current.seeScoreboard,
-            },
-            {
-              value: "everything",
-              label: current.seeEverything,
-            },
-          ]}
-        />
-      </div>
-
-      {/* Question 4 */}
-      <div className="mb-7">
-        <label
-          className="
-            mb-3
-            block
-            text-sm
-            font-bold
-            text-white/90
-            sm:text-base
-          "
-        >
-          {current.simplicityQuestion}
-        </label>
-
-        <QuestionSelect
-          value={answers.simplicity}
-          placeholder={current.selectOption}
-          onChange={(value) =>
-            updateAnswer("simplicity", value)
-          }
-          options={[
-            {
-              value: "very",
-              label: current.veryImportant,
-            },
-            {
-              value: "important",
-              label: current.important,
-            },
-            {
-              value: "not",
-              label: current.notImportant,
-            },
-          ]}
-        />
-      </div>
-
-      {/* Question 5 */}
-      <div className="mb-7">
-        <label
-          className="
-            mb-3
-            block
-            text-sm
-            font-bold
-            text-white/90
-            sm:text-base
-          "
-        >
-          {current.firstFeatureQuestion}
-        </label>
-
-        <QuestionSelect
-          value={answers.first_feature}
-          placeholder={current.selectOption}
-          onChange={(value) =>
-            updateAnswer(
-              "first_feature",
-              value
-            )
-          }
-          options={[
-            {
-              value: "ai",
-              label: current.featureAI,
-            },
-            {
-              value: "qr",
-              label: current.featureQR,
-            },
-            {
-              value: "ivr",
-              label: current.featureIVR,
-            },
-            {
-              value: "documents",
-              label: current.featureDocuments,
-            },
-            {
-              value: "manual",
-              label: current.featureManual,
-            },
-          ]}
-        />
-      </div>
-
-      {/* Question 6 */}
-      <div className="mb-8">
-        <label
-          className="
-            mb-3
-            block
-            text-sm
-            font-bold
-            text-white/90
-            sm:text-base
-          "
-        >
-          {current.commentsQuestion}
-        </label>
-
-        <textarea
-          rows={5}
-          value={answers.comments}
-          onChange={(e) =>
-            updateAnswer(
-              "comments",
-              e.target.value
-            )
-          }
-          placeholder={
-            current.commentsPlaceholder
-          }
-          className="
-            w-full
-            resize-none
-            rounded-2xl
-            border
-            border-white/10
-            bg-white/[0.04]
-            px-5
-            py-4
-            text-white
-            outline-none
-            transition
-            placeholder:text-white/25
-            focus:border-cyan-400/50
-            focus:bg-white/[0.06]
-            focus:ring-4
-            focus:ring-cyan-400/5
-          "
-        />
-      </div>
-
-      {/* Consent 1 */}
-      <label
-        className="
-          mb-3
-          flex
-          cursor-pointer
-          items-start
-          gap-3
-          rounded-2xl
-          border
-          border-white/10
-          bg-white/[0.03]
-          p-4
-        "
-      >
-        <input
-          type="checkbox"
-          checked={termsPrivacyConsent}
-          onChange={(e) =>
-            setTermsPrivacyConsent(
-              e.target.checked
-            )
-          }
-          className="
-            mt-1
-            h-4
-            w-4
-            shrink-0
-            accent-cyan-400
-          "
-        />
-
-        <span
-          className="
-            text-sm
-            leading-6
-            text-white/70
-          "
-        >
-          {language === "he" ? (
-            <>
-              אני מסכים/ה ל
-              <a
-                href="/legal/terms"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mx-1 font-semibold text-cyan-300 hover:underline"
-              >
-                תנאי השימוש
-              </a>
-              ול
-              <a
-                href="/legal/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mx-1 font-semibold text-cyan-300 hover:underline"
-              >
-                מדיניות הפרטיות
-              </a>
-              של MegaClick.{" "}
-              <span className="font-semibold text-red-300">
-                *
-              </span>
-            </>
-          ) : (
-            <>
-              {consentText.termsPrivacy}{" "}
-              <a
-                href="/legal/terms"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mx-1 font-semibold text-cyan-300 hover:underline"
-              >
-                Terms
-              </a>{" "}
-              ·{" "}
-              <a
-                href="/legal/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-cyan-300 hover:underline"
-              >
-                Privacy
-              </a>{" "}
-              <span className="font-semibold text-red-300">
-                *
-              </span>
-            </>
-          )}
-        </span>
-      </label>
-
-      {/* Consent 2 */}
-      <label
-        className="
-          mb-3
-          flex
-          cursor-pointer
-          items-start
-          gap-3
-          rounded-2xl
-          border
-          border-white/10
-          bg-white/[0.03]
-          p-4
-        "
-      >
-        <input
-          type="checkbox"
-          checked={dataUsageConsent}
-          onChange={(e) =>
-            setDataUsageConsent(
-              e.target.checked
-            )
-          }
-          className="
-            mt-1
-            h-4
-            w-4
-            shrink-0
-            accent-cyan-400
-          "
-        />
-
-        <span
-          className="
-            text-sm
-            leading-6
-            text-white/70
-          "
-        >
-          {language === "he"
-            ? "אני מסכים/ה ש-MegaClick תשתמש בתשובות שמסרתי בסקר לצורך ניתוח משוב, בקרת איכות, שיפור השירות, פיתוח תכונות, בחינת תמחור וקבלת החלטות הקשורות למוצר."
-            : consentText.dataUsage}{" "}
-          <span className="font-semibold text-red-300">
-            *
-          </span>
-        </span>
-      </label>
-
-      {/* Consent 3 - optional */}
-      <label
-        className="
-          mb-5
-          flex
-          cursor-pointer
-          items-start
-          gap-3
-          rounded-2xl
-          border
-          border-white/10
-          bg-white/[0.03]
-          p-4
-        "
-      >
-        <input
-          type="checkbox"
-          checked={emailUpdatesConsent}
-          onChange={(e) =>
-            setEmailUpdatesConsent(
-              e.target.checked
-            )
-          }
-          className="
-            mt-1
-            h-4
-            w-4
-            shrink-0
-            accent-cyan-400
-          "
-        />
-
-        <span
-          className="
-            text-sm
-            leading-6
-            text-white/70
-          "
-        >
-          {language === "he"
-            ? "אני מסכים/ה ש-MegaClick תשמור את כתובת האימייל שלי ותשלח לי עדכונים ומידע הקשורים להתפתחות האתר, השירות וההשקה."
-            : "I agree that MegaClick may retain my email address and send me updates and information related to the development of the website, service and launch."}
-        </span>
-      </label>
-
-      {!canSubmit && (
-        <p
-          className="
-            mb-5
-            text-center
-            text-xs
-            text-white/40
-          "
-        >
-          {consentText.required}
-        </p>
+          <button
+            type="button"
+            onClick={() =>
+              setSurveyChoice("no")
+            }
+            className="
+              rounded-2xl
+              border
+              border-white/10
+              bg-white/[0.04]
+              px-5
+              py-4
+              font-semibold
+              text-white/70
+              transition-all
+              hover:border-white/20
+              hover:bg-white/[0.07]
+              hover:text-white
+            "
+          >
+            No
+          </button>
+        </div>
       )}
 
-      {/* Submit */}
-      <button
-        type="button"
-        onClick={submitSurvey}
-        disabled={!canSubmit}
-        className="
-          w-full
-          rounded-2xl
-          bg-gradient-to-r
-          from-indigo-600
-          via-purple-600
-          to-cyan-500
-          py-4
-          font-bold
-          text-white
-          shadow-xl
-          shadow-indigo-500/10
-          transition-all
-          duration-200
-          hover:scale-[1.01]
-          hover:shadow-indigo-500/20
-          active:scale-[0.99]
-          disabled:cursor-not-allowed
-          disabled:opacity-60
-        "
-      >
-        {current.sendSurvey}
-      </button>
+      {/* SURVEY */}
+
+      <AnimatePresence>
+        {surveyChoice === "yes" && (
+          <motion.div
+            initial={{
+              opacity: 0,
+              height: 0,
+              y: -10,
+            }}
+            animate={{
+              opacity: 1,
+              height: "auto",
+              y: 0,
+            }}
+            exit={{
+              opacity: 0,
+              height: 0,
+              y: -10,
+            }}
+            transition={{
+              duration: 0.3,
+            }}
+            className="overflow-hidden"
+          >
+            <div className="mb-8 border-t border-white/10 pt-8">
+
+              {/* Question 1 */}
+
+              <div className="mb-7">
+                <label className="mb-3 block text-sm font-semibold text-white/90">
+                  {current.userTypeQuestion}
+                </label>
+
+                <CustomSelect
+                  value={answers.user_type}
+                  placeholder={current.selectOption}
+                  options={userTypeOptions}
+                  onChange={(value) =>
+                    updateAnswer(
+                      "user_type",
+                      value
+                    )
+                  }
+                />
+              </div>
+
+              {/* Question 2 */}
+
+              <div className="mb-7">
+                <label className="mb-3 block text-sm font-semibold text-white/90">
+                  {current.visitReasonQuestion}
+                </label>
+
+                <CustomSelect
+                  value={answers.visit_reason}
+                  placeholder={current.selectOption}
+                  options={visitReasonOptions}
+                  onChange={(value) =>
+                    updateAnswer(
+                      "visit_reason",
+                      value
+                    )
+                  }
+                />
+              </div>
+
+              {/* Question 3 */}
+
+              <div className="mb-7">
+                <label className="mb-3 block text-sm font-semibold text-white/90">
+                  {current.usageQuestion}
+                </label>
+
+                <CustomSelect
+                  value={answers.usage_frequency}
+                  placeholder={current.selectOption}
+                  options={usageOptions}
+                  onChange={(value) =>
+                    updateAnswer(
+                      "usage_frequency",
+                      value
+                    )
+                  }
+                />
+              </div>
+
+              {/* Question 4 */}
+
+              <div className="mb-7">
+                <label className="mb-3 block text-sm font-semibold text-white/90">
+                  {current.featureQuestion}
+                </label>
+
+                <CustomSelect
+                  value={answers.favorite_feature}
+                  placeholder={current.selectOption}
+                  options={featureOptions}
+                  onChange={(value) =>
+                    updateAnswer(
+                      "favorite_feature",
+                      value
+                    )
+                  }
+                />
+              </div>
+
+              {/* Question 5 */}
+
+              <div className="mb-7">
+                <label className="mb-3 block text-sm font-semibold text-white/90">
+                  {current.priceQuestion}
+                </label>
+
+                <CustomSelect
+                  value={answers.expected_price}
+                  placeholder={current.selectOption}
+                  options={priceOptions}
+                  onChange={(value) =>
+                    updateAnswer(
+                      "expected_price",
+                      value
+                    )
+                  }
+                />
+
+                <p className="mt-2 text-xs text-white/30">
+                  {current.priceHint}
+                </p>
+              </div>
+
+              {/* Question 6 */}
+
+              <div className="mb-8">
+                <label className="mb-3 block text-sm font-semibold text-white/90">
+                  {current.needQuestion}
+                </label>
+
+                <textarea
+                  rows={5}
+                  value={answers.biggest_need}
+                  onChange={(e) =>
+                    updateAnswer(
+                      "biggest_need",
+                      e.target.value
+                    )
+                  }
+                  placeholder={current.needPlaceholder}
+                  className="
+                    w-full
+                    resize-none
+                    rounded-2xl
+                    border
+                    border-white/10
+                    bg-white/[0.04]
+                    px-4
+                    py-4
+                    text-sm
+                    text-white
+                    outline-none
+                    transition-all
+                    placeholder:text-white/25
+                    focus:border-cyan-400/50
+                    focus:bg-white/[0.06]
+                    focus:shadow-[0_0_30px_rgba(34,211,238,0.06)]
+                  "
+                />
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* CONSENTS */}
+
+      {surveyChoice !== null && (
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: 10,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            duration: 0.25,
+          }}
+        >
+          {/* 1. TERMS + PRIVACY — ALWAYS REQUIRED */}
+
+          <label className="mb-3 flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/[0.05]">
+            <input
+              type="checkbox"
+              checked={termsPrivacyConsent}
+              onChange={(e) =>
+                setTermsPrivacyConsent(
+                  e.target.checked
+                )
+              }
+              className="
+                mt-1
+                h-4
+                w-4
+                shrink-0
+                accent-cyan-400
+              "
+            />
+
+            <span className="text-sm leading-6 text-white/70">
+              {consent.termsPrivacy}{" "}
+              <span className="text-red-400">
+                {consent.required}
+              </span>
+            </span>
+          </label>
+
+          {/* 2. DATA USAGE — ONLY WHEN YES */}
+
+          {surveyChoice === "yes" && (
+            <label className="mb-3 flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/[0.05]">
+              <input
+                type="checkbox"
+                checked={dataUsageConsent}
+                onChange={(e) =>
+                  setDataUsageConsent(
+                    e.target.checked
+                  )
+                }
+                className="
+                  mt-1
+                  h-4
+                  w-4
+                  shrink-0
+                  accent-cyan-400
+                "
+              />
+
+              <span className="text-sm leading-6 text-white/70">
+                {consent.dataUsage}{" "}
+                <span className="text-red-400">
+                  {consent.required}
+                </span>
+              </span>
+            </label>
+          )}
+
+          {/* 3. EMAIL UPDATES — ALWAYS OPTIONAL */}
+
+          <label className="mb-6 flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/[0.05]">
+            <input
+              type="checkbox"
+              checked={emailUpdatesConsent}
+              onChange={(e) =>
+                setEmailUpdatesConsent(
+                  e.target.checked
+                )
+              }
+              className="
+                mt-1
+                h-4
+                w-4
+                shrink-0
+                accent-cyan-400
+              "
+            />
+
+            <span className="text-sm leading-6 text-white/70">
+              {consent.emailUpdates}{" "}
+              <span className="text-white/40">
+                ({consent.required})
+              </span>
+            </span>
+          </label>
+
+          {/* SUBMIT */}
+
+          <button
+            type="button"
+            onClick={submitSurvey}
+            disabled={
+              loading || !canSubmit
+            }
+            className="
+              w-full
+              rounded-2xl
+              bg-gradient-to-r
+              from-purple-500
+              via-blue-500
+              to-cyan-400
+              py-4
+              font-bold
+              text-white
+              shadow-lg
+              shadow-purple-500/10
+              transition-all
+              duration-200
+              hover:scale-[1.01]
+              hover:shadow-purple-500/20
+              disabled:cursor-not-allowed
+              disabled:opacity-40
+              disabled:hover:scale-100
+            "
+          >
+            {loading
+              ? current.loading
+              : current.sendSurvey}
+          </button>
+
+          {!canSubmit && (
+            <p className="mt-4 text-center text-xs text-white/35">
+              {consent.required}
+            </p>
+          )}
+        </motion.div>
+      )}
     </motion.div>
   );
 }
