@@ -35,27 +35,21 @@ export default function ComingSoonEmail({
       return;
     }
 
+    setLoading(true);
+
     /*
      * IMPORTANT:
      *
-     * This does NOT submit the email.
+     * The email is NOT submitted or stored here.
      *
-     * It only validates the email and moves
-     * the user to the next step.
+     * This component only validates the email and passes it
+     * to the next step.
      *
-     * The actual database submission happens
-     * inside ComingSoonSurvey after the user
-     * chooses YES/NO and accepts the required
-     * consents.
+     * The actual Supabase submission happens only after
+     * the user chooses YES/NO and presses the final Submit button.
      */
-    setLoading(true);
-
     onSuccess?.(normalizedEmail);
 
-    /*
-     * We are not waiting for a database request here.
-     * The parent changes to the survey step immediately.
-     */
     setLoading(false);
   }
 
@@ -77,9 +71,15 @@ export default function ComingSoonEmail({
         <input
           type="email"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (error) {
+              setError("");
+            }
+          }}
           onKeyDown={(e) => {
             if (e.key === "Enter") {
+              e.preventDefault();
               continueWithEmail();
             }
           }}
@@ -102,6 +102,7 @@ export default function ComingSoonEmail({
             placeholder:text-white/30
             focus:border-cyan-400
             focus:bg-white/10
+            disabled:cursor-not-allowed
             disabled:opacity-60
           "
         />

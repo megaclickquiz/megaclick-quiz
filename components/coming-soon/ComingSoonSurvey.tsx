@@ -6,7 +6,6 @@ import {
   ChevronDown,
   Check,
   Sparkles,
-  Mail,
 } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
@@ -51,7 +50,9 @@ function CustomSelect({
     <div className="relative">
       <button
         type="button"
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={() =>
+          setOpen((prev) => !prev)
+        }
         className={`
           flex
           w-full
@@ -89,7 +90,11 @@ function CustomSelect({
             text-white/50
             transition-transform
             duration-200
-            ${open ? "rotate-180 text-cyan-300" : ""}
+            ${
+              open
+                ? "rotate-180 text-cyan-300"
+                : ""
+            }
           `}
         />
       </button>
@@ -167,7 +172,9 @@ function CustomSelect({
                       }
                     `}
                   >
-                    <span>{option.label}</span>
+                    <span>
+                      {option.label}
+                    </span>
 
                     {selected && (
                       <Check
@@ -192,26 +199,13 @@ export default function ComingSoonSurvey({
   language,
 }: Props) {
   /*
-   * IMPORTANT:
-   *
    * All consent text comes from privacyConsent.ts.
-   * The component does not contain translated consent
-   * strings of its own.
+   *
+   * This means the component automatically uses the
+   * correct consent language for all supported languages.
    */
-  const consent = getSurveyConsentText(language);
-
-  /*
-   * Normalize the language for small UI labels.
-   */
-  const normalizedLanguage =
-    language?.split("-")[0].toLowerCase();
-
-  /*
-   * The email is shown during the entire process.
-   * It is never removed until the final submission succeeds.
-   */
-  const normalizedEmail =
-    email.trim().toLowerCase();
+  const consent =
+    getSurveyConsentText(language);
 
   const [surveyChoice, setSurveyChoice] =
     useState<"yes" | "no" | null>(null);
@@ -222,35 +216,43 @@ export default function ComingSoonSurvey({
   const [done, setDone] =
     useState(false);
 
-  const [error, setError] =
-    useState("");
-
   /*
    * Consent #1:
    * Terms + Privacy.
    *
-   * Always required.
+   * ALWAYS REQUIRED.
    */
-  const [termsPrivacyConsent, setTermsPrivacyConsent] =
-    useState(false);
+  const [
+    termsPrivacyConsent,
+    setTermsPrivacyConsent,
+  ] = useState(false);
 
   /*
    * Consent #2:
-   * Survey data usage.
+   * Data usage.
    *
-   * Required only when survey = YES.
+   * REQUIRED ONLY when the user chooses YES
+   * and actually answers the survey.
    */
-  const [dataUsageConsent, setDataUsageConsent] =
-    useState(false);
+  const [
+    dataUsageConsent,
+    setDataUsageConsent,
+  ] = useState(false);
 
   /*
    * Consent #3:
    * Email updates.
    *
-   * Optional.
+   * REQUIRED.
+   *
+   * The whole purpose of collecting the email is
+   * to be able to send the user updates about the
+   * development and launch of MegaClick.
    */
-  const [emailUpdatesConsent, setEmailUpdatesConsent] =
-    useState(false);
+  const [
+    emailUpdatesConsent,
+    setEmailUpdatesConsent,
+  ] = useState(false);
 
   const [answers, setAnswers] =
     useState({
@@ -271,6 +273,13 @@ export default function ComingSoonSurvey({
       [key]: value,
     }));
   }
+
+  /*
+   * Question options.
+   *
+   * Values are stable database values.
+   * Labels are fully multilingual through `current`.
+   */
 
   const userTypeOptions: Option[] = [
     {
@@ -402,22 +411,25 @@ export default function ComingSoonSurvey({
     );
 
   /*
-   * FINAL SUBMISSION RULES
+   * SUBMISSION RULES
+   *
+   * Always:
+   *   - user must choose YES or NO
+   *   - Terms + Privacy must be accepted
+   *   - Email updates must be accepted
    *
    * YES:
-   *   Terms + Privacy      -> required
-   *   Data Usage           -> required
-   *   Email Updates        -> optional
+   *   - all survey questions must be completed
+   *   - data usage consent must be accepted
    *
    * NO:
-   *   Terms + Privacy      -> required
-   *   Email Updates        -> optional
-   *   Data Usage           -> not shown / false
+   *   - survey is not required
+   *   - data usage consent is not required
    */
   const canSubmit =
     surveyChoice !== null &&
-    Boolean(normalizedEmail) &&
     termsPrivacyConsent &&
+    emailUpdatesConsent &&
     (
       surveyChoice === "no" ||
       (
@@ -427,262 +439,16 @@ export default function ComingSoonSurvey({
       )
     );
 
-  /*
-   * Small UI labels.
-   *
-   * These are NOT consent texts.
-   * The actual consent wording always comes from
-   * privacyConsent.ts.
-   */
-  const uiText: Record<
-    string,
-    {
-      yes: string;
-      no: string;
-      optional: string;
-      emailLabel: string;
-      changeChoice: string;
-      submitEmail: string;
-      submitSurvey: string;
-      submitError: string;
-    }
-  > = {
-    he: {
-      yes: "כן, אשמח לענות",
-      no: "לא תודה",
-      optional: "לא חובה",
-      emailLabel: "האימייל שלך",
-      changeChoice: "שנה בחירה",
-      submitEmail: "המשך עם האימייל",
-      submitSurvey: "שלח סקר",
-      submitError: "אירעה שגיאה בשליחה. נסה שוב.",
-    },
-
-    en: {
-      yes: "Yes, I'd love to help",
-      no: "No, thanks",
-      optional: "Optional",
-      emailLabel: "Your email",
-      changeChoice: "Change choice",
-      submitEmail: "Continue with email",
-      submitSurvey: "Submit survey",
-      submitError: "Something went wrong. Please try again.",
-    },
-
-    es: {
-      yes: "Sí, me gustaría ayudar",
-      no: "No, gracias",
-      optional: "Opcional",
-      emailLabel: "Tu correo electrónico",
-      changeChoice: "Cambiar elección",
-      submitEmail: "Continuar con el correo",
-      submitSurvey: "Enviar encuesta",
-      submitError: "Ha ocurrido un error. Inténtalo de nuevo.",
-    },
-
-    fr: {
-      yes: "Oui, je souhaite aider",
-      no: "Non, merci",
-      optional: "Facultatif",
-      emailLabel: "Votre e-mail",
-      changeChoice: "Modifier le choix",
-      submitEmail: "Continuer avec l'e-mail",
-      submitSurvey: "Envoyer le sondage",
-      submitError: "Une erreur est survenue. Veuillez réessayer.",
-    },
-
-    de: {
-      yes: "Ja, gerne",
-      no: "Nein, danke",
-      optional: "Optional",
-      emailLabel: "Deine E-Mail-Adresse",
-      changeChoice: "Auswahl ändern",
-      submitEmail: "Mit E-Mail fortfahren",
-      submitSurvey: "Umfrage senden",
-      submitError: "Ein Fehler ist aufgetreten. Bitte versuche es erneut.",
-    },
-
-    ar: {
-      yes: "نعم، يسعدني المساعدة",
-      no: "لا، شكرًا",
-      optional: "اختياري",
-      emailLabel: "بريدك الإلكتروني",
-      changeChoice: "تغيير الاختيار",
-      submitEmail: "المتابعة باستخدام البريد الإلكتروني",
-      submitSurvey: "إرسال الاستبيان",
-      submitError: "حدث خطأ. يرجى المحاولة مرة أخرى.",
-    },
-
-    zh: {
-      yes: "是的，我愿意帮忙",
-      no: "不用了，谢谢",
-      optional: "可选",
-      emailLabel: "您的电子邮箱",
-      changeChoice: "更改选择",
-      submitEmail: "使用邮箱继续",
-      submitSurvey: "提交问卷",
-      submitError: "发生错误，请重试。",
-    },
-
-    ja: {
-      yes: "はい、協力したいです",
-      no: "いいえ、結構です",
-      optional: "任意",
-      emailLabel: "メールアドレス",
-      changeChoice: "選択を変更",
-      submitEmail: "メールアドレスで続ける",
-      submitSurvey: "アンケートを送信",
-      submitError: "エラーが発生しました。もう一度お試しください。",
-    },
-
-    ko: {
-      yes: "네, 참여하고 싶어요",
-      no: "아니요, 괜찮습니다",
-      optional: "선택 사항",
-      emailLabel: "이메일 주소",
-      changeChoice: "선택 변경",
-      submitEmail: "이메일로 계속하기",
-      submitSurvey: "설문 제출",
-      submitError: "오류가 발생했습니다. 다시 시도해 주세요.",
-    },
-
-    pt: {
-      yes: "Sim, quero ajudar",
-      no: "Não, obrigado(a)",
-      optional: "Opcional",
-      emailLabel: "Seu e-mail",
-      changeChoice: "Alterar escolha",
-      submitEmail: "Continuar com o e-mail",
-      submitSurvey: "Enviar pesquisa",
-      submitError: "Ocorreu um erro. Tente novamente.",
-    },
-
-    it: {
-      yes: "Sì, voglio aiutare",
-      no: "No, grazie",
-      optional: "Facoltativo",
-      emailLabel: "La tua e-mail",
-      changeChoice: "Modifica scelta",
-      submitEmail: "Continua con l'e-mail",
-      submitSurvey: "Invia sondaggio",
-      submitError: "Si è verificato un errore. Riprova.",
-    },
-
-    ru: {
-      yes: "Да, я хочу помочь",
-      no: "Нет, спасибо",
-      optional: "Необязательно",
-      emailLabel: "Ваш адрес электронной почты",
-      changeChoice: "Изменить выбор",
-      submitEmail: "Продолжить с электронной почтой",
-      submitSurvey: "Отправить опрос",
-      submitError: "Произошла ошибка. Попробуйте снова.",
-    },
-
-    hi: {
-      yes: "हाँ, मैं मदद करना चाहता/चाहती हूँ",
-      no: "नहीं, धन्यवाद",
-      optional: "वैकल्पिक",
-      emailLabel: "आपका ईमेल",
-      changeChoice: "चयन बदलें",
-      submitEmail: "ईमेल के साथ जारी रखें",
-      submitSurvey: "सर्वे भेजें",
-      submitError: "एक त्रुटि हुई। कृपया फिर प्रयास करें।",
-    },
-
-    tr: {
-      yes: "Evet, yardımcı olmak isterim",
-      no: "Hayır, teşekkürler",
-      optional: "İsteğe bağlı",
-      emailLabel: "E-posta adresiniz",
-      changeChoice: "Seçimi değiştir",
-      submitEmail: "E-posta ile devam et",
-      submitSurvey: "Anketi gönder",
-      submitError: "Bir hata oluştu. Lütfen tekrar deneyin.",
-    },
-
-    nl: {
-      yes: "Ja, ik help graag",
-      no: "Nee, bedankt",
-      optional: "Optioneel",
-      emailLabel: "Je e-mailadres",
-      changeChoice: "Keuze wijzigen",
-      submitEmail: "Doorgaan met e-mail",
-      submitSurvey: "Enquête verzenden",
-      submitError: "Er is iets misgegaan. Probeer het opnieuw.",
-    },
-
-    pl: {
-      yes: "Tak, chętnie pomogę",
-      no: "Nie, dziękuję",
-      optional: "Opcjonalne",
-      emailLabel: "Twój adres e-mail",
-      changeChoice: "Zmień wybór",
-      submitEmail: "Kontynuuj z e-mailem",
-      submitSurvey: "Wyślij ankietę",
-      submitError: "Wystąpił błąd. Spróbuj ponownie.",
-    },
-
-    sv: {
-      yes: "Ja, jag hjälper gärna till",
-      no: "Nej, tack",
-      optional: "Valfritt",
-      emailLabel: "Din e-postadress",
-      changeChoice: "Ändra val",
-      submitEmail: "Fortsätt med e-post",
-      submitSurvey: "Skicka undersökning",
-      submitError: "Något gick fel. Försök igen.",
-    },
-
-    da: {
-      yes: "Ja, jeg vil gerne hjælpe",
-      no: "Nej tak",
-      optional: "Valgfrit",
-      emailLabel: "Din e-mail",
-      changeChoice: "Skift valg",
-      submitEmail: "Fortsæt med e-mail",
-      submitSurvey: "Send undersøgelse",
-      submitError: "Der opstod en fejl. Prøv igen.",
-    },
-
-    no: {
-      yes: "Ja, jeg vil gjerne hjelpe",
-      no: "Nei, takk",
-      optional: "Valgfritt",
-      emailLabel: "Din e-post",
-      changeChoice: "Endre valg",
-      submitEmail: "Fortsett med e-post",
-      submitSurvey: "Send undersøkelse",
-      submitError: "Noe gikk galt. Prøv igjen.",
-    },
-
-    th: {
-      yes: "ใช่ ฉันยินดีช่วย",
-      no: "ไม่ ขอบคุณ",
-      optional: "ไม่บังคับ",
-      emailLabel: "อีเมลของคุณ",
-      changeChoice: "เปลี่ยนตัวเลือก",
-      submitEmail: "ดำเนินการต่อด้วยอีเมล",
-      submitSurvey: "ส่งแบบสำรวจ",
-      submitError: "เกิดข้อผิดพลาด โปรดลองอีกครั้ง",
-    },
-  };
-
-  const text =
-    uiText[normalizedLanguage] ??
-    uiText.en;
-
-  async function submitComingSoon() {
+  async function submitSurvey() {
     if (
       loading ||
       done ||
       !canSubmit ||
-      !normalizedEmail
+      !email.trim()
     ) {
       return;
     }
 
-    setError("");
     setLoading(true);
 
     const wantsSurvey =
@@ -694,48 +460,55 @@ export default function ComingSoonSurvey({
           "submit_coming_soon",
           {
             /*
-             * EMAIL
+             * The email is submitted ONLY here.
              *
-             * Always submitted.
+             * Before this function runs, the email has
+             * not been persisted by this flow.
              */
-            p_email: normalizedEmail,
+            p_email:
+              email.trim().toLowerCase(),
+
+            p_language:
+              language,
 
             /*
-             * LANGUAGE
-             */
-            p_language: language,
-
-            /*
-             * SURVEY
+             * Survey answers.
              *
-             * If NO -> every survey field is NULL.
+             * When the user selected NO, every survey
+             * field is explicitly sent as null.
              */
-            p_user_type: wantsSurvey
-              ? answers.user_type
-              : null,
+            p_user_type:
+              wantsSurvey
+                ? answers.user_type
+                : null,
 
-            p_visit_reason: wantsSurvey
-              ? answers.visit_reason
-              : null,
+            p_visit_reason:
+              wantsSurvey
+                ? answers.visit_reason
+                : null,
 
-            p_usage_frequency: wantsSurvey
-              ? answers.usage_frequency
-              : null,
+            p_usage_frequency:
+              wantsSurvey
+                ? answers.usage_frequency
+                : null,
 
-            p_favorite_feature: wantsSurvey
-              ? answers.favorite_feature
-              : null,
+            p_favorite_feature:
+              wantsSurvey
+                ? answers.favorite_feature
+                : null,
 
-            p_expected_price: wantsSurvey
-              ? answers.expected_price
-              : null,
+            p_expected_price:
+              wantsSurvey
+                ? answers.expected_price
+                : null,
 
-            p_biggest_need: wantsSurvey
-              ? answers.biggest_need.trim()
-              : null,
+            p_biggest_need:
+              wantsSurvey
+                ? answers.biggest_need.trim()
+                : null,
 
             /*
-             * CONSENT #1
+             * Consent #1
              *
              * Always required.
              */
@@ -743,11 +516,12 @@ export default function ComingSoonSurvey({
               termsPrivacyConsent,
 
             /*
-             * CONSENT #2
+             * Consent #2
              *
-             * Only meaningful when survey = YES.
+             * Only relevant when the user actually
+             * participated in the survey.
              *
-             * When NO we explicitly save false.
+             * For NO, explicitly store false.
              */
             p_data_usage_consent:
               wantsSurvey
@@ -755,15 +529,19 @@ export default function ComingSoonSurvey({
                 : false,
 
             /*
-             * CONSENT #3
+             * Consent #3
              *
-             * Optional in both flows.
+             * Required in both flows.
+             *
+             * The email is collected specifically so
+             * MegaClick can send launch/development
+             * updates.
              */
             p_email_updates_consent:
               emailUpdatesConsent,
 
             /*
-             * Central consent version.
+             * Always use the centralized consent version.
              */
             p_consent_version:
               CONSENT_VERSION,
@@ -776,30 +554,22 @@ export default function ComingSoonSurvey({
           error
         );
 
-        setError(text.submitError);
         return;
       }
 
-      /*
-       * ONLY NOW do we consider the process complete.
-       *
-       * Until this point the email remains visible.
-       */
       setDone(true);
     } catch (error) {
       console.error(
         "Coming Soon submission unexpected error:",
         error
       );
-
-      setError(text.submitError);
     } finally {
       setLoading(false);
     }
   }
 
   /*
-   * SUCCESS
+   * SUCCESS STATE
    */
   if (done) {
     return (
@@ -867,43 +637,9 @@ export default function ComingSoonSurvey({
         sm:p-8
       "
     >
-      {/* ========================================================= */}
-      {/* EMAIL — ALWAYS VISIBLE UNTIL FINAL SUBMISSION             */}
-      {/* ========================================================= */}
-
-      <div className="mb-8">
-        <div className="mb-3 flex items-center gap-2">
-          <Mail
-            size={17}
-            className="text-cyan-300"
-          />
-
-          <span className="text-sm font-semibold text-white/70">
-            {text.emailLabel}
-          </span>
-        </div>
-
-        <div
-          dir="ltr"
-          className="
-            rounded-2xl
-            border
-            border-cyan-400/20
-            bg-cyan-400/[0.06]
-            px-4
-            py-4
-            text-sm
-            font-medium
-            text-white
-          "
-        >
-          {normalizedEmail}
-        </div>
-      </div>
-
-      {/* ========================================================= */}
-      {/* INTRO                                                     */}
-      {/* ========================================================= */}
+      {/* =========================================================
+          INTRO
+          ========================================================= */}
 
       <div className="mb-8 text-center">
         <div
@@ -946,9 +682,36 @@ export default function ComingSoonSurvey({
         </p>
       </div>
 
-      {/* ========================================================= */}
-      {/* YES / NO                                                  */}
-      {/* ========================================================= */}
+      {/* =========================================================
+          EMAIL PREVIEW
+          
+          The email remains visible throughout the process.
+          It is NOT submitted until the final button is pressed.
+          ========================================================= */}
+
+      <div
+        className="
+          mb-8
+          rounded-2xl
+          border
+          border-cyan-400/10
+          bg-cyan-400/[0.04]
+          px-4
+          py-3
+        "
+      >
+        <p className="text-xs text-white/35">
+          {current.emailPlaceholder}
+        </p>
+
+        <p className="mt-1 break-all text-sm font-semibold text-cyan-200">
+          {email}
+        </p>
+      </div>
+
+      {/* =========================================================
+          YES / NO
+          ========================================================= */}
 
       {surveyChoice === null && (
         <div className="grid gap-3 sm:grid-cols-2">
@@ -972,7 +735,7 @@ export default function ComingSoonSurvey({
               hover:bg-cyan-400/15
             "
           >
-            {text.yes}
+            Yes
           </button>
 
           <button
@@ -995,14 +758,16 @@ export default function ComingSoonSurvey({
               hover:text-white
             "
           >
-            {text.no}
+            No
           </button>
         </div>
       )}
 
-      {/* ========================================================= */}
-      {/* SURVEY — ONLY YES                                         */}
-      {/* ========================================================= */}
+      {/* =========================================================
+          SURVEY
+          
+          Only displayed when YES.
+          ========================================================= */}
 
       <AnimatePresence>
         {surveyChoice === "yes" && (
@@ -1036,11 +801,15 @@ export default function ComingSoonSurvey({
                 </label>
 
                 <CustomSelect
-                  value={answers.user_type}
+                  value={
+                    answers.user_type
+                  }
                   placeholder={
                     current.selectOption
                   }
-                  options={userTypeOptions}
+                  options={
+                    userTypeOptions
+                  }
                   onChange={(value) =>
                     updateAnswer(
                       "user_type",
@@ -1058,11 +827,15 @@ export default function ComingSoonSurvey({
                 </label>
 
                 <CustomSelect
-                  value={answers.visit_reason}
+                  value={
+                    answers.visit_reason
+                  }
                   placeholder={
                     current.selectOption
                   }
-                  options={visitReasonOptions}
+                  options={
+                    visitReasonOptions
+                  }
                   onChange={(value) =>
                     updateAnswer(
                       "visit_reason",
@@ -1080,11 +853,15 @@ export default function ComingSoonSurvey({
                 </label>
 
                 <CustomSelect
-                  value={answers.usage_frequency}
+                  value={
+                    answers.usage_frequency
+                  }
                   placeholder={
                     current.selectOption
                   }
-                  options={usageOptions}
+                  options={
+                    usageOptions
+                  }
                   onChange={(value) =>
                     updateAnswer(
                       "usage_frequency",
@@ -1108,7 +885,9 @@ export default function ComingSoonSurvey({
                   placeholder={
                     current.selectOption
                   }
-                  options={featureOptions}
+                  options={
+                    featureOptions
+                  }
                   onChange={(value) =>
                     updateAnswer(
                       "favorite_feature",
@@ -1132,7 +911,9 @@ export default function ComingSoonSurvey({
                   placeholder={
                     current.selectOption
                   }
-                  options={priceOptions}
+                  options={
+                    priceOptions
+                  }
                   onChange={(value) =>
                     updateAnswer(
                       "expected_price",
@@ -1155,7 +936,9 @@ export default function ComingSoonSurvey({
 
                 <textarea
                   rows={5}
-                  value={answers.biggest_need}
+                  value={
+                    answers.biggest_need
+                  }
                   onChange={(e) =>
                     updateAnswer(
                       "biggest_need",
@@ -1190,9 +973,19 @@ export default function ComingSoonSurvey({
         )}
       </AnimatePresence>
 
-      {/* ========================================================= */}
-      {/* CONSENTS                                                  */}
-      {/* ========================================================= */}
+      {/* =========================================================
+          CONSENTS
+          
+          YES:
+            1. Terms + Privacy      REQUIRED
+            2. Data Usage           REQUIRED
+            3. Email Updates        REQUIRED
+
+          NO:
+            1. Terms + Privacy      REQUIRED
+            2. Email Updates        REQUIRED
+            3. Data Usage           NOT SHOWN
+          ========================================================= */}
 
       {surveyChoice !== null && (
         <motion.div
@@ -1208,15 +1001,17 @@ export default function ComingSoonSurvey({
             duration: 0.25,
           }}
         >
-          {/* ===================================================== */}
-          {/* 1. TERMS + PRIVACY                                    */}
-          {/* ALWAYS SHOWN / REQUIRED                               */}
-          {/* ===================================================== */}
+          {/* =====================================================
+              CONSENT #1 — TERMS + PRIVACY
+              ALWAYS REQUIRED
+              ===================================================== */}
 
           <label className="mb-3 flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/[0.05]">
             <input
               type="checkbox"
-              checked={termsPrivacyConsent}
+              checked={
+                termsPrivacyConsent
+              }
               onChange={(e) =>
                 setTermsPrivacyConsent(
                   e.target.checked
@@ -1239,16 +1034,18 @@ export default function ComingSoonSurvey({
             </span>
           </label>
 
-          {/* ===================================================== */}
-          {/* 2. DATA USAGE                                         */}
-          {/* ONLY WHEN YES                                         */}
-          {/* ===================================================== */}
+          {/* =====================================================
+              CONSENT #2 — DATA USAGE
+              ONLY FOR YES
+              ===================================================== */}
 
           {surveyChoice === "yes" && (
             <label className="mb-3 flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/[0.05]">
               <input
                 type="checkbox"
-                checked={dataUsageConsent}
+                checked={
+                  dataUsageConsent
+                }
                 onChange={(e) =>
                   setDataUsageConsent(
                     e.target.checked
@@ -1272,15 +1069,17 @@ export default function ComingSoonSurvey({
             </label>
           )}
 
-          {/* ===================================================== */}
-          {/* 3. EMAIL UPDATES                                      */}
-          {/* ALWAYS AVAILABLE / OPTIONAL                           */}
-          {/* ===================================================== */}
+          {/* =====================================================
+              CONSENT #3 — EMAIL UPDATES
+              ALWAYS REQUIRED
+              ===================================================== */}
 
           <label className="mb-6 flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/[0.05]">
             <input
               type="checkbox"
-              checked={emailUpdatesConsent}
+              checked={
+                emailUpdatesConsent
+              }
               onChange={(e) =>
                 setEmailUpdatesConsent(
                   e.target.checked
@@ -1297,29 +1096,19 @@ export default function ComingSoonSurvey({
 
             <span className="text-sm leading-6 text-white/70">
               {consent.emailUpdates}{" "}
-              <span className="text-white/40">
-                ({text.optional})
+              <span className="text-red-400">
+                {consent.required}
               </span>
             </span>
           </label>
 
-          {/* ===================================================== */}
-          {/* ERROR                                                  */}
-          {/* ===================================================== */}
-
-          {error && (
-            <p className="mb-4 rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-center text-sm text-red-300">
-              {error}
-            </p>
-          )}
-
-          {/* ===================================================== */}
-          {/* FINAL SUBMIT                                           */}
-          {/* ===================================================== */}
+          {/* =====================================================
+              SUBMIT
+              ===================================================== */}
 
           <button
             type="button"
-            onClick={submitComingSoon}
+            onClick={submitSurvey}
             disabled={
               loading || !canSubmit
             }
@@ -1346,53 +1135,19 @@ export default function ComingSoonSurvey({
           >
             {loading
               ? current.loading
-              : surveyChoice === "yes"
-                ? text.submitSurvey
-                : text.submitEmail}
+              : current.sendSurvey}
           </button>
 
-          {/* ===================================================== */}
-          {/* VALIDATION MESSAGE                                    */}
-          {/* ===================================================== */}
+          {/* =====================================================
+              VALIDATION MESSAGE
+              ===================================================== */}
 
           {!canSubmit && (
             <p className="mt-4 text-center text-xs text-white/35">
               {surveyChoice === "yes"
-                ? !isSurveyComplete
-                  ? current.surveySubtitle
-                  : consent.required
-                : consent.required}
+                ? "Please complete the survey and accept all required consents before submitting."
+                : "Please accept the required consents before submitting."}
             </p>
-          )}
-
-          {/* ===================================================== */}
-          {/* CHANGE YES / NO                                       */}
-          {/* ===================================================== */}
-
-          {!loading && (
-            <button
-              type="button"
-              onClick={() => {
-                setSurveyChoice(null);
-
-                /*
-                 * Reset survey-specific consent when
-                 * going back to the YES/NO choice.
-                 */
-                setDataUsageConsent(false);
-              }}
-              className="
-                mt-4
-                w-full
-                text-center
-                text-xs
-                text-white/35
-                transition
-                hover:text-white/70
-              "
-            >
-              {text.changeChoice}
-            </button>
           )}
         </motion.div>
       )}
