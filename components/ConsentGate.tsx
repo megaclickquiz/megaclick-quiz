@@ -254,12 +254,16 @@ function ConsentRow({
   disabled?: boolean;
 }) {
   return (
-    <label className="flex items-center justify-between gap-4 rounded-xl bg-white/[0.03] p-3">
-      <span>
-        <span className="block font-semibold">{label}</span>
+    <label className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.025] p-4">
+      <span className="flex min-w-0 flex-col gap-1">
+        <span className="text-sm font-semibold text-white">
+          {label}
+        </span>
 
         {description && (
-          <span className="text-xs text-white/45">{description}</span>
+          <span className="text-xs text-white/45">
+            {description}
+          </span>
         )}
       </span>
 
