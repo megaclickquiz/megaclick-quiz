@@ -1,5 +1,9 @@
 import type { MetadataRoute } from "next";
 
+import {
+  SUPPORTED_LANGUAGES,
+} from "@/lib/i18n";
+
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   "https://megaclick-quiz.vercel.app";
@@ -7,47 +11,60 @@ const SITE_URL =
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
-  return [
+  const pages = [
     {
-      url: SITE_URL,
-      lastModified: now,
-      changeFrequency: "weekly",
+      path: "",
+      changeFrequency:
+        "weekly" as const,
       priority: 1,
     },
 
     {
-      url: `${SITE_URL}/demo`,
-      lastModified: now,
-      changeFrequency: "weekly",
+      path: "/demo",
+      changeFrequency:
+        "weekly" as const,
       priority: 0.8,
     },
 
     {
-      url: `${SITE_URL}/coming-soon`,
-      lastModified: now,
-      changeFrequency: "weekly",
+      path: "/coming-soon",
+      changeFrequency:
+        "weekly" as const,
       priority: 0.8,
     },
 
     {
-      url: `${SITE_URL}/legal/terms`,
-      lastModified: now,
-      changeFrequency: "yearly",
+      path: "/legal/terms",
+      changeFrequency:
+        "yearly" as const,
       priority: 0.3,
     },
 
     {
-      url: `${SITE_URL}/legal/privacy`,
-      lastModified: now,
-      changeFrequency: "yearly",
+      path: "/legal/privacy",
+      changeFrequency:
+        "yearly" as const,
       priority: 0.3,
     },
 
     {
-      url: `${SITE_URL}/legal/cookies`,
-      lastModified: now,
-      changeFrequency: "yearly",
+      path: "/legal/cookies",
+      changeFrequency:
+        "yearly" as const,
       priority: 0.2,
     },
   ];
+
+  return SUPPORTED_LANGUAGES.flatMap(
+    (language) =>
+      pages.map((page) => ({
+        url:
+          `${SITE_URL}/${language}${page.path}`,
+        lastModified: now,
+        changeFrequency:
+          page.changeFrequency,
+        priority:
+          page.priority,
+      }))
+  );
 }
