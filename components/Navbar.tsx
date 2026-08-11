@@ -1,5 +1,7 @@
 "use client";
-
+import {
+  localizedPath,
+} from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -441,7 +443,14 @@ transition
 
 <button
 
-onClick={() => router.push("/coming-soon")}
+onClick={() => router.push(
+  localizedComingSoon
+)
+const localizedComingSoon =
+  localizedPath(
+    language,
+    "/coming-soon"
+  );
 
 className="
 hidden
@@ -478,7 +487,9 @@ transition-all
 
 <button
 
-onClick={() => router.push("/coming-soon")}
+onClick={() => router.push(
+  localizedComingSoon
+)
 
 className="
 
