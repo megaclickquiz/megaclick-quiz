@@ -1,5 +1,7 @@
 "use client";
-
+import {
+  localizedPath,
+} from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Logo from "./Logo";
@@ -91,7 +93,12 @@ function scrollToSection(id: string) {
             </button>
 
             <div className="pt-4 flex flex-col gap-2 text-sm">
-              <Link href="/legal/terms" className="hover:text-white hover:underline">
+              <Link <Link
+  href={localizedPath(
+    language,
+    "/legal/terms"
+  )}
+> className="hover:text-white hover:underline">
                 {t.consent.terms}
               </Link>
               <Link href="/legal/privacy" className="hover:text-white hover:underline">
