@@ -3,13 +3,16 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
+
 import {
   getConsent,
   saveConsent,
   type ConsentPreferences,
 } from "@/lib/consent";
+
 import { useLanguage } from "@/components/LanguageProvider";
 import translations from "@/lib/translations";
+import { localizedPath } from "@/lib/i18n";
 
 export default function ConsentGate({
   children,
@@ -18,16 +21,31 @@ export default function ConsentGate({
 }) {
   const { language } = useLanguage();
 
-  const currentLanguage = translations[language] ? language : "en";
-  const t = translations[currentLanguage].consent;
+  const currentLanguage =
+    translations[language]
+      ? language
+      : "en";
 
-  const [consent, setConsent] = useState<ConsentPreferences | null>(null);
-  const [ready, setReady] = useState(false);
+  const t =
+    translations[currentLanguage].consent;
 
-  const [manage, setManage] = useState(false);
-  const [analytics, setAnalytics] = useState(false);
-  const [preferences, setPreferences] = useState(false);
-  const [marketing, setMarketing] = useState(false);
+  const [consent, setConsent] =
+    useState<ConsentPreferences | null>(null);
+
+  const [ready, setReady] =
+    useState(false);
+
+  const [manage, setManage] =
+    useState(false);
+
+  const [analytics, setAnalytics] =
+    useState(false);
+
+  const [preferences, setPreferences] =
+    useState(false);
+
+  const [marketing, setMarketing] =
+    useState(false);
 
   useEffect(() => {
     const sync = () => {
@@ -49,18 +67,29 @@ export default function ConsentGate({
     sync();
     setReady(true);
 
-    window.addEventListener("megaclick-consent-updated", sync);
+    window.addEventListener(
+      "megaclick-consent-updated",
+      sync
+    );
 
     return () => {
-      window.removeEventListener("megaclick-consent-updated", sync);
+      window.removeEventListener(
+        "megaclick-consent-updated",
+        sync
+      );
     };
   }, []);
 
   function applyConsent(
-    values: Omit<ConsentPreferences, "essential">
+    values: Omit<
+      ConsentPreferences,
+      "essential"
+    >
   ) {
     saveConsent(values);
+
     setConsent(getConsent());
+
     setManage(false);
   }
 
@@ -120,7 +149,25 @@ export default function ConsentGate({
         <button
           type="button"
           onClick={openSettings}
-          className="fixed bottom-4 left-4 z-[9998] rounded-full border border-white/15 bg-slate-900/95 px-4 py-2 text-xs font-semibold text-white shadow-xl backdrop-blur-xl transition hover:bg-slate-800"
+          className="
+            fixed
+            bottom-4
+            left-4
+            z-[9998]
+            rounded-full
+            border
+            border-white/15
+            bg-slate-900/95
+            px-4
+            py-2
+            text-xs
+            font-semibold
+            text-white
+            shadow-xl
+            backdrop-blur-xl
+            transition
+            hover:bg-slate-800
+          "
           aria-label={t.settings}
         >
           {t.settings}
@@ -129,7 +176,18 @@ export default function ConsentGate({
 
       {!consent && (
         <div
-          className="fixed inset-x-0 bottom-0 z-[99999] border-t border-white/10 bg-slate-950/95 text-white shadow-[0_-20px_60px_rgba(0,0,0,0.35)] backdrop-blur-2xl"
+          className="
+            fixed
+            inset-x-0
+            bottom-0
+            z-[99999]
+            border-t
+            border-white/10
+            bg-slate-950/95
+            text-white
+            shadow-[0_-20px_60px_rgba(0,0,0,0.35)]
+            backdrop-blur-2xl
+          "
           role="dialog"
           aria-modal="false"
           aria-labelledby="megaclick-consent-title"
@@ -154,21 +212,30 @@ export default function ConsentGate({
 
                 <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">
                   <Link
-                    href="/legal/terms"
+                    href={localizedPath(
+                      currentLanguage,
+                      "/legal/terms"
+                    )}
                     className="text-cyan-300 hover:underline"
                   >
                     {t.terms}
                   </Link>
 
                   <Link
-                    href="/legal/privacy"
+                    href={localizedPath(
+                      currentLanguage,
+                      "/legal/privacy"
+                    )}
                     className="text-cyan-300 hover:underline"
                   >
                     {t.privacy}
                   </Link>
 
                   <Link
-                    href="/legal/cookies"
+                    href={localizedPath(
+                      currentLanguage,
+                      "/legal/cookies"
+                    )}
                     className="text-cyan-300 hover:underline"
                   >
                     {t.cookies}
@@ -176,11 +243,31 @@ export default function ConsentGate({
                 </div>
               </div>
 
-              <div className="flex w-full flex-col gap-2 sm:flex-row lg:w-auto lg:min-w-[460px]">
+              <div
+                className="
+                  flex
+                  w-full
+                  flex-col
+                  gap-2
+                  sm:flex-row
+                  lg:w-auto
+                  lg:min-w-[460px]
+                "
+              >
                 <button
                   type="button"
                   onClick={acceptAll}
-                  className="rounded-xl bg-cyan-500 px-4 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-400"
+                  className="
+                    rounded-xl
+                    bg-cyan-500
+                    px-4
+                    py-3
+                    text-sm
+                    font-bold
+                    text-slate-950
+                    transition
+                    hover:bg-cyan-400
+                  "
                 >
                   {t.acceptAll}
                 </button>
@@ -188,7 +275,18 @@ export default function ConsentGate({
                 <button
                   type="button"
                   onClick={rejectOptional}
-                  className="rounded-xl border border-white/15 bg-white/[0.05] px-4 py-3 text-sm font-semibold transition hover:bg-white/[0.09]"
+                  className="
+                    rounded-xl
+                    border
+                    border-white/15
+                    bg-white/[0.05]
+                    px-4
+                    py-3
+                    text-sm
+                    font-semibold
+                    transition
+                    hover:bg-white/[0.09]
+                  "
                 >
                   {t.rejectOptional}
                 </button>
@@ -196,7 +294,17 @@ export default function ConsentGate({
                 <button
                   type="button"
                   onClick={openSettings}
-                  className="rounded-xl border border-white/15 px-4 py-3 text-sm font-semibold transition hover:bg-white/[0.09]"
+                  className="
+                    rounded-xl
+                    border
+                    border-white/15
+                    px-4
+                    py-3
+                    text-sm
+                    font-semibold
+                    transition
+                    hover:bg-white/[0.09]
+                  "
                 >
                   {t.manage}
                 </button>
@@ -222,12 +330,36 @@ export default function ConsentGate({
 
       {consent && manage && (
         <div
-          className="fixed inset-0 z-[99998] flex items-end justify-center bg-black/50 p-4 backdrop-blur-sm sm:items-center"
+          className="
+            fixed
+            inset-0
+            z-[99998]
+            flex
+            items-end
+            justify-center
+            bg-black/50
+            p-4
+            backdrop-blur-sm
+            sm:items-center
+          "
           role="dialog"
           aria-modal="true"
           aria-label={t.settings}
         >
-          <div className="w-full max-w-3xl rounded-3xl border border-white/10 bg-slate-950 p-5 text-white shadow-2xl sm:p-7">
+          <div
+            className="
+              w-full
+              max-w-3xl
+              rounded-3xl
+              border
+              border-white/10
+              bg-slate-950
+              p-5
+              text-white
+              shadow-2xl
+              sm:p-7
+            "
+          >
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
                 <p className="text-sm font-black text-cyan-300">
@@ -242,7 +374,18 @@ export default function ConsentGate({
               <button
                 type="button"
                 onClick={closeSettings}
-                className="rounded-full border border-white/10 px-3 py-2 text-sm text-white/70 transition hover:bg-white/10 hover:text-white"
+                className="
+                  rounded-full
+                  border
+                  border-white/10
+                  px-3
+                  py-2
+                  text-sm
+                  text-white/70
+                  transition
+                  hover:bg-white/10
+                  hover:text-white
+                "
                 aria-label={t.close}
               >
                 ×
@@ -330,7 +473,18 @@ function ConsentSettings({
         <button
           type="button"
           onClick={onClose}
-          className="rounded-xl border border-white/15 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/[0.08]"
+          className="
+            rounded-xl
+            border
+            border-white/15
+            px-5
+            py-2.5
+            text-sm
+            font-semibold
+            text-white
+            transition
+            hover:bg-white/[0.08]
+          "
         >
           {t.cancel}
         </button>
@@ -338,7 +492,17 @@ function ConsentSettings({
         <button
           type="button"
           onClick={onSave}
-          className="rounded-xl bg-cyan-500 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-400"
+          className="
+            rounded-xl
+            bg-cyan-500
+            px-5
+            py-2.5
+            text-sm
+            font-bold
+            text-slate-950
+            transition
+            hover:bg-cyan-400
+          "
         >
           {t.save}
         </button>
@@ -378,7 +542,9 @@ function ConsentRow({
         type="checkbox"
         checked={checked}
         disabled={disabled}
-        onChange={(event) => onChange?.(event.target.checked)}
+        onChange={(event) =>
+          onChange?.(event.target.checked)
+        }
         className="h-5 w-5 accent-cyan-400"
       />
     </label>
