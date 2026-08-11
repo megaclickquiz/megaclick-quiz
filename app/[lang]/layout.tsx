@@ -24,8 +24,6 @@ import type {
   SupportedLanguage,
 } from "@/lib/privacyConsent";
 
-import "./../globals.css";
-
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   "https://megaclick-quiz.vercel.app";
