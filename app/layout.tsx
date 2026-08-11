@@ -1,10 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-import { LanguageProvider } from "@/components/LanguageProvider";
-import ConsentGate from "@/components/ConsentGate";
-import AnalyticsLoader from "@/components/AnalyticsLoader";
-
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   "https://megaclick-quiz.vercel.app";
@@ -46,10 +42,6 @@ export const metadata: Metadata = {
   creator: "MegaClick",
   publisher: "MegaClick",
 
-  alternates: {
-    canonical: SITE_URL,
-  },
-
   robots: {
     index: true,
     follow: true,
@@ -69,7 +61,6 @@ export const metadata: Metadata = {
 
   openGraph: {
     type: "website",
-    url: SITE_URL,
     siteName: "MegaClick",
     title: "MegaClick — Interactive Games & Experiences",
     description:
@@ -108,14 +99,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" dir="ltr">
-      <body>
-        <LanguageProvider>
-          <ConsentGate>
-            <AnalyticsLoader />
-            {children}
-          </ConsentGate>
-        </LanguageProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
