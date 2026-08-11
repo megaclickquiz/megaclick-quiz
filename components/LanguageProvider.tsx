@@ -4,115 +4,152 @@ import {
   createContext,
   useContext,
   useEffect,
+  useMemo,
   useState,
   type ReactNode,
 } from "react";
 
+import {
+  usePathname,
+  useRouter,
+} from "next/navigation";
+
 import type { SupportedLanguage } from "@/lib/privacyConsent";
+
+import {
+  getDirection,
+  localizedPath,
+  isSupportedLanguage,
+} from "@/lib/i18n";
 
 type LanguageContextValue = {
   language: SupportedLanguage;
-  changeLanguage: (lang: SupportedLanguage) => void;
+  changeLanguage: (
+    language: SupportedLanguage
+  ) => void;
+};
+
+type Props = {
+  children: ReactNode;
+  initialLanguage: SupportedLanguage;
 };
 
 const LanguageContext =
-  createContext<LanguageContextValue | null>(null);
-
-const supportedLanguages: SupportedLanguage[] = [
-  "he",
-  "en",
-  "es",
-  "fr",
-  "de",
-  "ar",
-  "zh",
-  "ja",
-  "ko",
-  "pt",
-  "it",
-  "ru",
-  "hi",
-  "tr",
-  "nl",
-  "pl",
-  "sv",
-  "da",
-  "no",
-  "th"
-];
+  createContext<LanguageContextValue | null>(
+    null
+  );
 
 export function LanguageProvider({
-  children
-}: {
-  children: ReactNode;
-}) {
+  children,
+  initialLanguage,
+}: Props) {
+  const router = useRouter();
+  const pathname = usePathname();
 
   const [language, setLanguage] =
-    useState<SupportedLanguage>("en");
+    useState<SupportedLanguage>(
+      initialLanguage
+    );
 
+  /*
+   * The URL is the source of truth.
+   */
   useEffect(() => {
-    const saved = localStorage.getItem("megaclick-language");
+    const firstSegment =
+      pathname
+        .split("/")
+        .filter(Boolean)[0];
 
-    if (saved && supportedLanguages.includes(saved as SupportedLanguage)) {
-      setLanguage(saved as SupportedLanguage);
+    if (
+      firstSegment &&
+      isSupportedLanguage(firstSegment)
+    ) {
+      const nextLanguage =
+        firstSegment as SupportedLanguage;
+
+      setLanguage(nextLanguage);
+
+      /*
+       * Keep the user's preference as a
+       * convenience for future visits.
+       */
+      localStorage.setItem(
+        "megaclick-language",
+        nextLanguage
+      );
+
+      document.cookie =
+        `megaclick-language=${nextLanguage}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+
+      document.documentElement.lang =
+        nextLanguage;
+
+      document.documentElement.dir =
+        getDirection(nextLanguage);
+    }
+  }, [pathname]);
+
+  function changeLanguage(
+    nextLanguage: SupportedLanguage
+  ) {
+    if (
+      nextLanguage === language
+    ) {
       return;
     }
 
-    const browserLanguage = navigator.language.split("-")[0].toLowerCase();
-    const nextLanguage = supportedLanguages.includes(browserLanguage as SupportedLanguage)
-      ? browserLanguage
-      : "en";
+    const nextPath =
+      localizedPath(
+        nextLanguage,
+        pathname || "/"
+      );
 
-    setLanguage(nextLanguage as SupportedLanguage);
-    localStorage.setItem("megaclick-language", nextLanguage);
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = language;
-    document.documentElement.dir =
-      language === "he" || language === "ar" ? "rtl" : "ltr";
-  }, [language]);
-
-  function changeLanguage(
-    lang: SupportedLanguage
-  ) {
-
-    setLanguage(lang);
+    setLanguage(nextLanguage);
 
     localStorage.setItem(
       "megaclick-language",
-      lang
+      nextLanguage
     );
 
+    document.cookie =
+      `megaclick-language=${nextLanguage}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+
+    document.documentElement.lang =
+      nextLanguage;
+
+    document.documentElement.dir =
+      getDirection(nextLanguage);
+
+    router.push(nextPath);
   }
 
-  return (
-
-    <LanguageContext.Provider
-
-      value={{
+  const value =
+    useMemo<LanguageContextValue>(
+      () => ({
         language,
-        changeLanguage
-      }}
+        changeLanguage,
+      }),
+      [language]
+    );
 
+  return (
+    <LanguageContext.Provider
+      value={value}
     >
-
       {children}
-
     </LanguageContext.Provider>
-
   );
-
 }
 
 export function useLanguage() {
-
-  const context = useContext(LanguageContext);
+  const context =
+    useContext(LanguageContext);
 
   if (!context) {
-    throw new Error("useLanguage must be used inside LanguageProvider");
+    throw new Error(
+      "useLanguage must be used inside LanguageProvider"
+    );
   }
 
   return context;
-
 }
