@@ -1,18 +1,9 @@
-import type {
-  Metadata,
-} from "next";
-
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import {
-  AnalyticsLoader,
-} from "@/components/AnalyticsLoader";
-
+import { AnalyticsLoader } from "@/components/AnalyticsLoader";
 import ConsentGate from "@/components/ConsentGate";
-
-import {
-  LanguageProvider,
-} from "@/components/LanguageProvider";
+import { LanguageProvider } from "@/components/LanguageProvider";
 
 import {
   getDirection,
@@ -20,9 +11,7 @@ import {
   SUPPORTED_LANGUAGES,
 } from "@/lib/i18n";
 
-import type {
-  SupportedLanguage,
-} from "@/lib/privacyConsent";
+import type { SupportedLanguage } from "@/lib/privacyConsent";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -36,11 +25,9 @@ type Props = {
 };
 
 export function generateStaticParams() {
-  return SUPPORTED_LANGUAGES.map(
-    (lang) => ({
-      lang,
-    })
-  );
+  return SUPPORTED_LANGUAGES.map((lang) => ({
+    lang,
+  }));
 }
 
 export async function generateMetadata({
@@ -50,9 +37,7 @@ export async function generateMetadata({
     lang: string;
   };
 }): Promise<Metadata> {
-  if (
-    !isSupportedLanguage(params.lang)
-  ) {
+  if (!isSupportedLanguage(params.lang)) {
     return {};
   }
 
@@ -63,22 +48,17 @@ export async function generateMetadata({
     `${SITE_URL}/${language}`;
 
   return {
-    metadataBase: new URL(
-      SITE_URL
-    ),
+    metadataBase: new URL(SITE_URL),
 
     alternates: {
       canonical: url,
 
-      languages:
-        Object.fromEntries(
-          SUPPORTED_LANGUAGES.map(
-            (lang) => [
-              lang,
-              `${SITE_URL}/${lang}`,
-            ]
-          )
-        ),
+      languages: Object.fromEntries(
+        SUPPORTED_LANGUAGES.map((lang) => [
+          lang,
+          `${SITE_URL}/${lang}`,
+        ])
+      ),
     },
 
     openGraph: {
@@ -119,9 +99,7 @@ export default function LocaleLayout({
   children,
   params,
 }: Props) {
-  if (
-    !isSupportedLanguage(params.lang)
-  ) {
+  if (!isSupportedLanguage(params.lang)) {
     notFound();
   }
 
