@@ -1,4 +1,7 @@
-import { NextRequest, NextResponse } from "next/server";
+import {
+  NextRequest,
+  NextResponse,
+} from "next/server";
 
 import {
   DEFAULT_LANGUAGE,
@@ -17,7 +20,9 @@ function getBrowserLanguage(
   request: NextRequest
 ) {
   const header =
-    request.headers.get("accept-language") || "";
+    request.headers.get(
+      "accept-language"
+    ) || "";
 
   const candidates = header
     .split(",")
@@ -30,7 +35,11 @@ function getBrowserLanguage(
     );
 
   for (const candidate of candidates) {
-    if (isSupportedLanguage(candidate)) {
+    if (
+      isSupportedLanguage(
+        candidate
+      )
+    ) {
       return candidate;
     }
   }
@@ -53,19 +62,25 @@ function getPreferredLanguage(
     return cookie;
   }
 
-  return getBrowserLanguage(request);
+  return getBrowserLanguage(
+    request
+  );
 }
 
 export function middleware(
   request: NextRequest
 ) {
-  const { pathname } = request.nextUrl;
+  const { pathname } =
+    request.nextUrl;
 
   /*
-   * Ignore Next.js internals and static files.
+   * Ignore Next.js internals,
+   * API routes and static assets.
    */
   if (
-    pathname.startsWith("/_next") ||
+    pathname.startsWith(
+      "/_next"
+    ) ||
     pathname.startsWith("/api") ||
     pathname === "/favicon.ico" ||
     pathname.includes(".")
@@ -73,47 +88,56 @@ export function middleware(
     return NextResponse.next();
   }
 
+  const firstSegment =
+    pathname
+      .split("/")
+      .filter(Boolean)[0];
+
   /*
    * Already localized.
    */
-  const firstSegment =
-    pathname.split("/").filter(Boolean)[0];
-
   if (
     firstSegment &&
-    isSupportedLanguage(firstSegment)
+    isSupportedLanguage(
+      firstSegment
+    )
   ) {
     return NextResponse.next();
   }
 
   /*
-   * Redirect the homepage.
+   * Homepage.
    *
-   * Example:
    * /
-   * →
+   * ->
    * /he
    * /en
    * etc.
    */
   if (pathname === "/") {
     const language =
-      getPreferredLanguage(request);
+      getPreferredLanguage(
+        request
+      );
 
     const url =
       request.nextUrl.clone();
 
-    url.pathname = `/${language}`;
+    url.pathname =
+      `/${language}`;
 
     const response =
-      NextResponse.redirect(url);
+      NextResponse.redirect(
+        url
+      );
 
     response.cookies.set(
       "megaclick-language",
       language,
       {
         path: "/",
-        maxAge: 60 * 60 * 24 * 365,
+        maxAge:
+          60 * 60 * 24 * 365,
         sameSite: "lax",
       }
     );
@@ -122,25 +146,30 @@ export function middleware(
   }
 
   /*
-   * Redirect old non-localized URLs.
+   * Legacy non-localized routes.
    *
    * /demo
-   * →
+   * ->
    * /en/demo
    *
    * /legal/privacy
-   * →
+   * ->
    * /en/legal/privacy
    */
-  if (
-    LEGACY_ROUTES.some(
+  const legacyRoute =
+    LEGACY_ROUTES.find(
       (route) =>
         pathname === route ||
-        pathname.startsWith(`${route}/`)
-    )
-  ) {
+        pathname.startsWith(
+          `${route}/`
+        )
+    );
+
+  if (legacyRoute) {
     const language =
-      getPreferredLanguage(request);
+      getPreferredLanguage(
+        request
+      );
 
     const url =
       request.nextUrl.clone();
@@ -148,13 +177,11 @@ export function middleware(
     url.pathname =
       `/${language}${pathname}`;
 
-    return NextResponse.redirect(url);
+    return NextResponse.redirect(
+      url
+    );
   }
 
-  /*
-   * Any other unknown non-localized path:
-   * keep it available for Next.js to handle.
-   */
   return NextResponse.next();
 }
 
