@@ -1,12 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Keep production deployments honest: type and lint errors should fail the
+  // build instead of being silently ignored.
   eslint: {
-    // מתעלם משגיאות Linter בזמן הבנייה כדי למנוע תקיעה
-    ignoreDuringBuilds: true,
+    ignoreDuringBuilds: false,
   },
   typescript: {
-    // מתעלם משגיאות TypeScript בזמן הבנייה כדי למנוע תקיעה
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
 };
 

@@ -1,10 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import "./globals.css";
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://megaclick-quiz.vercel.app";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -14,15 +11,10 @@ export const metadata: Metadata = {
   },
   description:
     "Create interactive games and experiences with AI, QR codes and IVR. Build engaging experiences, share them instantly and let participants join from any device.",
-  applicationName: "MegaClick",
-  keywords: [
-    "MegaClick", "interactive games", "interactive experiences", "quiz platform",
-    "online quiz", "AI quiz", "AI games", "QR games", "IVR games",
-    "educational games", "interactive learning", "multiplayer quiz",
-  ],
-  authors: [{ name: "MegaClick" }],
-  creator: "MegaClick",
-  publisher: "MegaClick",
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   robots: {
     index: true,
     follow: true,
@@ -37,17 +29,26 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.ico" },
   openGraph: {
     type: "website",
-    siteName: "MegaClick",
+    siteName: SITE_NAME,
     title: "MegaClick — Interactive Games & Experiences",
     description:
-      "Create interactive games and experiences with AI, QR codes and IVR. Build engaging experiences and let participants join from any device.",
-    images: [{ url: "/images/megaclick-logo.png", width: 512, height: 512, alt: "MegaClick" }],
+      "Create interactive games and experiences with AI, QR codes and IVR. Build engaging experiences, share them instantly and let participants join from any device.",
+    url: SITE_URL,
+    images: [
+      {
+        url: `${SITE_URL}/images/megaclick-logo.png`,
+        width: 512,
+        height: 512,
+        alt: SITE_NAME,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "MegaClick — Interactive Games & Experiences",
-    description: "Create interactive games and experiences with AI, QR codes and IVR.",
-    images: ["/images/megaclick-logo.png"],
+    description:
+      "Create interactive games and experiences with AI, QR codes and IVR.",
+    images: [`${SITE_URL}/images/megaclick-logo.png`],
   },
   category: "technology",
 };

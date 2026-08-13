@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# MegaClick
 
-## Getting Started
+MegaClick is a Next.js application for creating interactive games, quizzes and experiences.
 
-First, run the development server:
+## SEO / multilingual setup
+
+The public site uses language-specific URLs such as `/he`, `/en`, `/ar`, and `/es`.
+
+The production SEO setup includes:
+
+- Self-referencing canonical URLs for every localized page.
+- Bidirectional `hreflang` alternatives for all supported languages.
+- `x-default` pointing to the English version.
+- Localized page titles and meta descriptions.
+- `WebSite`, `Organization`, `WebPage`, and visible-FAQ structured data on the localized home pages.
+- A generated `robots.txt` that allows crawling and points to the sitemap.
+- A generated sitemap focused on the public product pages that should be discovered through Search.
+- No synthetic `lastmod`, `priority`, or `changefreq` values in the sitemap.
+- Strict production TypeScript and ESLint checks so deployment errors are not silently ignored.
+
+The sitemap is served at:
+
+`/sitemap.xml`
+
+Robots instructions are served at:
+
+`/robots.txt`
+
+## Deployment
+
+Set `NEXT_PUBLIC_SITE_URL` in production to the canonical public origin, for example:
+
+`https://megaclick-quiz.vercel.app`
+
+Then run:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun run dev
+npm install
+npm run build
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+For Vercel, deploy the project normally and keep the production environment variable aligned with the deployed canonical origin.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Important SEO note
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+SEO metadata, canonical URLs, `hreflang`, structured data and sitemaps help Google crawl and understand the site, but they cannot guarantee indexing or a particular ranking position. Google decides which pages to index and which results to show based on many signals.

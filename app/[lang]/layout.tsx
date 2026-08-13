@@ -8,10 +8,11 @@ import AnalyticsLoader from "@/components/AnalyticsLoader";
 import type { SupportedLanguage } from "@/lib/privacyConsent";
 import { localizedHomeMetadata } from "@/lib/metadata";
 
-
 export function generateStaticParams() {
   return supportedLanguages.map((lang) => ({ lang }));
 }
+
+export const dynamicParams = false;
 
 export async function generateMetadata({
   params,

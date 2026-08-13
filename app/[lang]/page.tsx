@@ -12,10 +12,7 @@ import { seo } from "@/lib/seo";
 import { translations } from "@/lib/translations";
 import { supportedLanguages } from "@/lib/languages";
 import type { SupportedLanguage } from "@/lib/privacyConsent";
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://megaclick-quiz.vercel.app";
+import { localizedUrl, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return supportedLanguages.map((lang) => ({ lang }));
@@ -25,7 +22,7 @@ export default function Home({ params }: { params: { lang: string } }) {
   const language = params.lang as SupportedLanguage;
   const localizedSeo = seo[language];
   const current = translations[language];
-  const pageUrl = `${SITE_URL}/${language}`;
+  const pageUrl = localizedUrl(language);
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -33,7 +30,7 @@ export default function Home({ params }: { params: { lang: string } }) {
       {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
-        name: "MegaClick",
+        name: SITE_NAME,
         url: SITE_URL,
         logo: `${SITE_URL}/images/megaclick-logo.png`,
         email: "megaclick.quiz@gmail.com",
@@ -41,7 +38,7 @@ export default function Home({ params }: { params: { lang: string } }) {
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
-        name: "MegaClick",
+        name: SITE_NAME,
         url: SITE_URL,
         publisher: {
           "@id": `${SITE_URL}/#organization`,
@@ -51,7 +48,7 @@ export default function Home({ params }: { params: { lang: string } }) {
       },
       {
         "@type": "WebPage",
-        "@id": `${pageUrl}/#webpage`,
+        "@id": `${pageUrl}#webpage`,
         url: pageUrl,
         name: localizedSeo.title,
         description: localizedSeo.description,
@@ -65,7 +62,7 @@ export default function Home({ params }: { params: { lang: string } }) {
       },
       {
         "@type": "FAQPage",
-        "@id": `${pageUrl}/#faq`,
+        "@id": `${pageUrl}#faq`,
         url: `${pageUrl}#faq`,
         inLanguage: language,
         mainEntity: current.faq.items.map((faq) => ({
@@ -91,39 +88,30 @@ export default function Home({ params }: { params: { lang: string } }) {
 
       <main>
         <Navbar />
-
         <Hero />
 
         <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-
         <Features />
 
         <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-
         <AISection />
 
         <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-
         <IVRSection />
 
         <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-
         <DemoSection />
 
         <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-
         <FAQSection />
 
         <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-
         <AboutSection />
 
         <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-
         <FinalCTA />
 
         <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-
         <Footer />
       </main>
     </>
