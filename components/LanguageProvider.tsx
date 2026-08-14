@@ -10,8 +10,9 @@ import {
 import { usePathname, useRouter } from "next/navigation";
 
 import type { SupportedLanguage } from "@/lib/privacyConsent";
-export type { SupportedLanguage } from "@/lib/privacyConsent";
 import { supportedLanguages, rtlLanguages } from "@/lib/languages";
+
+export type { SupportedLanguage } from "@/lib/privacyConsent";
 
 export { supportedLanguages };
 
