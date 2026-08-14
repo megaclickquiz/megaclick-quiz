@@ -18,8 +18,6 @@ import {
 import {
   useLanguage
 } from "./LanguageProvider";
-import { useLanguage, SupportedLanguage } from "@/components/LanguageProvider";
-
 export default function Navbar() {
 
   const {
