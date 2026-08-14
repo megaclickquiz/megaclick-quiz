@@ -11,6 +11,7 @@ export const en = {
     subtitle:
       'Create interactive experiences, share a link or QR code, and let participants join in real time from any device.',
     ctaPrimary: 'Create a Game',
+    ctaSecondary: 'Demo',
     bullets: [
       'Create in minutes',
       'AI-powered tools',
