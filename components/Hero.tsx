@@ -207,8 +207,7 @@ export default function Hero() {
 
             <Play size={18} />
 
-            {hero.ctaSecondary}
-
+          <span aria-hidden="true" />
           </button>
 
         </motion.div>
