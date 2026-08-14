@@ -18,6 +18,7 @@ import {
 import {
   useLanguage
 } from "./LanguageProvider";
+import { useLanguage, SupportedLanguage } from "@/components/LanguageProvider";
 
 export default function Navbar() {
 
@@ -390,8 +391,7 @@ key={lang.code}
 
 onClick={()=>{
 
-changeLanguage(lang.code);
-
+changeLanguage(lang.code as SupportedLanguage);
 setOpen(false);
 
 }}
