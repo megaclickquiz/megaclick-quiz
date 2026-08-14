@@ -15,7 +15,7 @@ import {
   translations
 } from "@/lib/translations";
 
-import { useLanguage, SupportedLanguage } from "@/components/LanguageProvider";
+import { useLanguage, SupportedLanguage } from "./LanguageProvider";
 export default function Navbar() {
 
   const {
