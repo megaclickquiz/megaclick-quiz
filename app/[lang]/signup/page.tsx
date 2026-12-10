@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AuthPanel from "@/components/AuthPanel";
 import { supportedLanguages } from "@/lib/languages";
+import { redirectAuthenticatedUser } from "@/lib/supabase/guards";
 
 export const metadata: Metadata = {
   title: "Create account | MegaClick",
@@ -13,6 +14,8 @@ export default function SignupPage({ params }: { params: { lang: string } }) {
   if (!supportedLanguages.includes(params.lang as (typeof supportedLanguages)[number])) {
     notFound();
   }
+
+  await redirectAuthenticatedUser(params.lang);
 
   return <AuthPanel language={params.lang} mode="signup" />;
 }
