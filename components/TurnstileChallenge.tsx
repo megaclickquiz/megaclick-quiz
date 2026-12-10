@@ -33,7 +33,16 @@ export default function TurnstileChallenge({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const widgetIdRef = useRef<string | null>(null);
   const previousResetRef = useRef(resetSignal);
+  const onTokenRef = useRef(onToken);
+
+  useEffect(() => {
+    onTokenRef.current = onToken;
+  }, [onToken]);
   const [scriptLoaded, setScriptLoaded] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.turnstile) setScriptLoaded(true);
+  }, []);
 
   useEffect(() => {
     if (!siteKey || !scriptLoaded || !containerRef.current || !window.turnstile) {
@@ -45,9 +54,9 @@ export default function TurnstileChallenge({
     widgetIdRef.current = window.turnstile.render(containerRef.current, {
       sitekey: siteKey,
       theme: "dark",
-      callback: (token) => onToken(token),
-      "expired-callback": () => onToken(null),
-      "error-callback": () => onToken(null),
+      callback: (token) => onTokenRef.current(token),
+      "expired-callback": () => onTokenRef.current(null),
+      "error-callback": () => onTokenRef.current(null),
     });
 
     return () => {
@@ -56,16 +65,16 @@ export default function TurnstileChallenge({
         widgetIdRef.current = null;
       }
     };
-  }, [onToken, scriptLoaded, siteKey]);
+  }, [scriptLoaded, siteKey]);
 
   useEffect(() => {
     if (previousResetRef.current === resetSignal) return;
     previousResetRef.current = resetSignal;
-    onToken(null);
+    onTokenRef.current(null);
     if (widgetIdRef.current && window.turnstile) {
       window.turnstile.reset(widgetIdRef.current);
     }
-  }, [onToken, resetSignal]);
+  }, [resetSignal]);
 
   if (!siteKey) return null;
 
