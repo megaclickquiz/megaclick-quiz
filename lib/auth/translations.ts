@@ -45,6 +45,8 @@ export type AuthTranslation = {
   loading: string;
   captchaRequired: string;
   backToSite: string;
+  signOut: string;
+  signOutError: string;
 };
 
 export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
@@ -93,7 +95,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
 
     loading: "רק רגע...",
-    backToSite: "חזרה לאתר",
+    backToSite: "חזרה לאתר"
+    signOut: "התנתקות",
+    signOutError: "לא הצלחנו להתנתק. נסה שוב.",,
   },
   en: {
     loginTitle: "Welcome back",
@@ -140,7 +144,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "Please complete the security check to continue.",
 
     loading: "Please wait...",
-    backToSite: "Back to website",
+    backToSite: "Back to website"
+    signOut: "Sign out",
+    signOutError: "We couldn't sign you out. Please try again.",,
   },
   es: {
     loginTitle: "Qué bueno verte de nuevo",
@@ -187,7 +193,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "Completa la verificación de seguridad para continuar.",
 
     loading: "Un momento...",
-    backToSite: "Volver al sitio web",
+    backToSite: "Volver al sitio web"
+    signOut: "Cerrar sesión",
+    signOutError: "No se pudo cerrar la sesión. Inténtalo de nuevo.",,
   },
   fr: {
     loginTitle: "Ravi de vous revoir",
@@ -234,7 +242,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "Veuillez terminer la vérification de sécurité pour continuer.",
 
     loading: "Veuillez patienter...",
-    backToSite: "Retour au site",
+    backToSite: "Retour au site"
+    signOut: "Se déconnecter",
+    signOutError: "Impossible de vous déconnecter. Veuillez réessayer.",,
   },
   de: {
     loginTitle: "Schön, dich wiederzusehen",
@@ -281,7 +291,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "Bitte schließe die Sicherheitsprüfung ab, um fortzufahren.",
 
     loading: "Einen Moment...",
-    backToSite: "Zurück zur Website",
+    backToSite: "Zurück zur Website"
+    signOut: "Abmelden",
+    signOutError: "Du konntest nicht abgemeldet werden. Bitte versuche es erneut.",,
   },
   ar: {
     loginTitle: "سعداء بعودتك",
@@ -328,7 +340,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "يرجى إكمال التحقق الأمني للمتابعة.",
 
     loading: "يرجى الانتظار...",
-    backToSite: "العودة إلى الموقع",
+    backToSite: "العودة إلى الموقع"
+    signOut: "تسجيل الخروج",
+    signOutError: "تعذر تسجيل خروجك. يرجى المحاولة مرة أخرى.",,
   },
   zh: {
     loginTitle: "欢迎回来",
@@ -375,7 +389,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "请完成安全验证后继续。",
 
     loading: "请稍候...",
-    backToSite: "返回网站",
+    backToSite: "返回网站"
+    signOut: "退出登录",
+    signOutError: "无法退出登录，请重试。",,
   },
   ja: {
     loginTitle: "おかえりなさい",
@@ -422,7 +438,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "続行するにはセキュリティ確認を完了してください。",
 
     loading: "お待ちください...",
-    backToSite: "サイトに戻る",
+    backToSite: "サイトに戻る"
+    signOut: "ログアウト",
+    signOutError: "ログアウトできませんでした。もう一度お試しください。",,
   },
   ko: {
     loginTitle: "다시 만나 반가워요",
@@ -469,7 +487,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "계속하려면 보안 확인을 완료해 주세요.",
 
     loading: "잠시만 기다려 주세요...",
-    backToSite: "웹사이트로 돌아가기",
+    backToSite: "웹사이트로 돌아가기"
+    signOut: "로그아웃",
+    signOutError: "로그아웃하지 못했습니다. 다시 시도해 주세요.",,
   },
   pt: {
     loginTitle: "Que bom ter você de volta",
@@ -516,7 +536,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "Conclua a verificação de segurança para continuar.",
 
     loading: "Aguarde...",
-    backToSite: "Voltar ao site",
+    backToSite: "Voltar ao site"
+    signOut: "Sair",
+    signOutError: "Não foi possível sair da conta. Tente novamente.",,
   },
   it: {
     loginTitle: "Bentornato",
@@ -563,7 +585,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "Completa il controllo di sicurezza per continuare.",
 
     loading: "Attendi...",
-    backToSite: "Torna al sito",
+    backToSite: "Torna al sito"
+    signOut: "Esci",
+    signOutError: "Non è stato possibile disconnetterti. Riprova.",,
   },
   ru: {
     loginTitle: "Рады снова вас видеть",
@@ -610,7 +634,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "Для продолжения пройдите проверку безопасности.",
 
     loading: "Пожалуйста, подождите...",
-    backToSite: "Вернуться на сайт",
+    backToSite: "Вернуться на сайт"
+    signOut: "Выйти",
+    signOutError: "Не удалось выйти из аккаунта. Попробуйте ещё раз.",,
   },
   hi: {
     loginTitle: "वापस आने पर स्वागत है",
@@ -657,7 +683,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "जारी रखने के लिए कृपया सुरक्षा जांच पूरी करें।",
 
     loading: "कृपया प्रतीक्षा करें...",
-    backToSite: "वेबसाइट पर वापस जाएं",
+    backToSite: "वेबसाइट पर वापस जाएं"
+    signOut: "साइन आउट करें",
+    signOutError: "आप साइन आउट नहीं कर पाए। कृपया फिर से प्रयास करें।",,
   },
   tr: {
     loginTitle: "Tekrar hoş geldiniz",
@@ -704,7 +732,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "Devam etmek için lütfen güvenlik kontrolünü tamamlayın.",
 
     loading: "Lütfen bekleyin...",
-    backToSite: "Siteye geri dön",
+    backToSite: "Siteye geri dön"
+    signOut: "Çıkış yap",
+    signOutError: "Oturum kapatılamadı. Lütfen tekrar deneyin.",,
   },
   nl: {
     loginTitle: "Fijn dat je er weer bent",
@@ -751,7 +781,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "Voltooi de beveiligingscontrole om door te gaan.",
 
     loading: "Even geduld...",
-    backToSite: "Terug naar de website",
+    backToSite: "Terug naar de website"
+    signOut: "Uitloggen",
+    signOutError: "Uitloggen is niet gelukt. Probeer het opnieuw.",,
   },
   pl: {
     loginTitle: "Miło znów Cię widzieć",
@@ -798,7 +830,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "Aby kontynuować, ukończ weryfikację bezpieczeństwa.",
 
     loading: "Proszę czekać...",
-    backToSite: "Wróć do strony",
+    backToSite: "Wróć do strony"
+    signOut: "Wyloguj się",
+    signOutError: "Nie udało się wylogować. Spróbuj ponownie.",,
   },
   sv: {
     loginTitle: "Välkommen tillbaka",
@@ -845,7 +879,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "Slutför säkerhetskontrollen för att fortsätta.",
 
     loading: "Vänta lite...",
-    backToSite: "Tillbaka till webbplatsen",
+    backToSite: "Tillbaka till webbplatsen"
+    signOut: "Logga ut",
+    signOutError: "Det gick inte att logga ut. Försök igen.",,
   },
   da: {
     loginTitle: "Velkommen tilbage",
@@ -892,7 +928,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "Gennemfør sikkerhedskontrollen for at fortsætte.",
 
     loading: "Vent venligst...",
-    backToSite: "Tilbage til hjemmesiden",
+    backToSite: "Tilbage til hjemmesiden"
+    signOut: "Log ud",
+    signOutError: "Det lykkedes ikke at logge ud. Prøv igen.",,
   },
   no: {
     loginTitle: "Hyggelig å se deg igjen",
@@ -939,7 +977,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "Fullfør sikkerhetssjekken for å fortsette.",
 
     loading: "Vennligst vent...",
-    backToSite: "Tilbake til nettstedet",
+    backToSite: "Tilbake til nettstedet"
+    signOut: "Logg ut",
+    signOutError: "Kunne ikke logge ut. Prøv igjen.",,
   },
   th: {
     loginTitle: "ยินดีต้อนรับกลับมา",
@@ -986,7 +1026,9 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     captchaRequired: "โปรดทำการตรวจสอบความปลอดภัยให้เสร็จสิ้นเพื่อดำเนินการต่อ",
 
     loading: "โปรดรอสักครู่...",
-    backToSite: "กลับไปยังเว็บไซต์",
+    backToSite: "กลับไปยังเว็บไซต์"
+    signOut: "ออกจากระบบ",
+    signOutError: "ไม่สามารถออกจากระบบได้ โปรดลองอีกครั้ง.",,
   },
 };
 
