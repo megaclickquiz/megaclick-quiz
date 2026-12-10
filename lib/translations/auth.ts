@@ -131,7 +131,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     invalidCredentials: "The email address or password is incorrect.",
     alreadyRegistered: "An account with this email already exists.",
     emailUnconfirmed: "Please verify your email address before signing in.",
-    captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    captchaRequired: "Please complete the security check to continue.",
 
     loading: "Please wait...",
     backToSite: "Back to website",
@@ -176,7 +176,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     invalidCredentials: "El correo electrónico o la contraseña no son correctos.",
     alreadyRegistered: "Ya existe una cuenta con este correo electrónico.",
     emailUnconfirmed: "Verifica tu correo electrónico antes de iniciar sesión.",
-    captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    captchaRequired: "Completa la verificación de seguridad para continuar.",
 
     loading: "Un momento...",
     backToSite: "Volver al sitio web",
@@ -221,7 +221,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     invalidCredentials: "L'adresse e-mail ou le mot de passe est incorrect.",
     alreadyRegistered: "Un compte existe déjà avec cette adresse e-mail.",
     emailUnconfirmed: "Veuillez vérifier votre adresse e-mail avant de vous connecter.",
-    captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    captchaRequired: "Veuillez terminer la vérification de sécurité pour continuer.",
 
     loading: "Veuillez patienter...",
     backToSite: "Retour au site",
@@ -266,7 +266,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     invalidCredentials: "E-Mail-Adresse oder Passwort sind falsch.",
     alreadyRegistered: "Für diese E-Mail-Adresse gibt es bereits ein Konto.",
     emailUnconfirmed: "Bitte bestätige deine E-Mail-Adresse vor der Anmeldung.",
-    captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    captchaRequired: "Bitte schließe die Sicherheitsprüfung ab, um fortzufahren.",
 
     loading: "Einen Moment...",
     backToSite: "Zurück zur Website",
@@ -311,7 +311,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     invalidCredentials: "عنوان البريد الإلكتروني أو كلمة المرور غير صحيحة.",
     alreadyRegistered: "يوجد حساب بالفعل باستخدام هذا البريد الإلكتروني.",
     emailUnconfirmed: "يرجى تأكيد عنوان بريدك الإلكتروني قبل تسجيل الدخول.",
-    captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    captchaRequired: "يرجى إكمال التحقق الأمني للمتابعة.",
 
     loading: "يرجى الانتظار...",
     backToSite: "العودة إلى الموقع",
@@ -356,7 +356,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     invalidCredentials: "电子邮箱或密码不正确。",
     alreadyRegistered: "此电子邮箱已注册账户。",
     emailUnconfirmed: "请先验证电子邮箱，然后再登录。",
-    captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    captchaRequired: "请完成安全验证后继续。",
 
     loading: "请稍候...",
     backToSite: "返回网站",
@@ -401,7 +401,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     invalidCredentials: "メールアドレスまたはパスワードが正しくありません。",
     alreadyRegistered: "このメールアドレスはすでに登録されています。",
     emailUnconfirmed: "ログインする前にメールアドレスを認証してください。",
-    captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    captchaRequired: "続行するにはセキュリティ確認を完了してください。",
 
     loading: "お待ちください...",
     backToSite: "サイトに戻る",
@@ -446,7 +446,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     invalidCredentials: "이메일 주소 또는 비밀번호가 올바르지 않습니다.",
     alreadyRegistered: "이 이메일 주소로 이미 계정이 있습니다.",
     emailUnconfirmed: "로그인하기 전에 이메일 주소를 인증해 주세요.",
-    captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    captchaRequired: "계속하려면 보안 확인을 완료해 주세요.",
 
     loading: "잠시만 기다려 주세요...",
     backToSite: "웹사이트로 돌아가기",
@@ -491,7 +491,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     invalidCredentials: "O e-mail ou a senha estão incorretos.",
     alreadyRegistered: "Já existe uma conta com este e-mail.",
     emailUnconfirmed: "Confirme seu endereço de e-mail antes de entrar.",
-    captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    captchaRequired: "Conclua a verificação de segurança para continuar.",
 
     loading: "Aguarde...",
     backToSite: "Voltar ao site",
@@ -536,7 +536,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     invalidCredentials: "L'indirizzo e-mail o la password non sono corretti.",
     alreadyRegistered: "Esiste già un account con questo indirizzo e-mail.",
     emailUnconfirmed: "Verifica il tuo indirizzo e-mail prima di accedere.",
-    captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    captchaRequired: "Completa il controllo di sicurezza per continuare.",
 
     loading: "Attendi...",
     backToSite: "Torna al sito",
@@ -581,7 +581,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     invalidCredentials: "Неверный адрес электронной почты или пароль.",
     alreadyRegistered: "Аккаунт с таким адресом электронной почты уже существует.",
     emailUnconfirmed: "Подтвердите адрес электронной почты перед входом.",
-    captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    captchaRequired: "Для продолжения пройдите проверку безопасности.",
 
     loading: "Пожалуйста, подождите...",
     backToSite: "Вернуться на сайт",
@@ -626,7 +626,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     invalidCredentials: "ईमेल पता या पासवर्ड गलत है।",
     alreadyRegistered: "इस ईमेल पते से पहले ही खाता मौजूद है।",
     emailUnconfirmed: "साइन इन करने से पहले अपने ईमेल पते की पुष्टि करें।",
-    captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    captchaRequired: "जारी रखने के लिए कृपया सुरक्षा जांच पूरी करें।",
 
     loading: "कृपया प्रतीक्षा करें...",
     backToSite: "वेबसाइट पर वापस जाएं",
@@ -671,7 +671,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     invalidCredentials: "E-posta adresi veya şifre hatalı.",
     alreadyRegistered: "Bu e-posta adresiyle zaten bir hesap var.",
     emailUnconfirmed: "Giriş yapmadan önce e-posta adresinizi doğrulayın.",
-    captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    captchaRequired: "Devam etmek için lütfen güvenlik kontrolünü tamamlayın.",
 
     loading: "Lütfen bekleyin...",
     backToSite: "Siteye geri dön",
@@ -716,7 +716,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     invalidCredentials: "Het e-mailadres of wachtwoord is onjuist.",
     alreadyRegistered: "Er bestaat al een account met dit e-mailadres.",
     emailUnconfirmed: "Verifieer je e-mailadres voordat je inlogt.",
-    captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    captchaRequired: "Voltooi de beveiligingscontrole om door te gaan.",
 
     loading: "Even geduld...",
     backToSite: "Terug naar de website",
@@ -761,7 +761,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     invalidCredentials: "Adres e-mail lub hasło są nieprawidłowe.",
     alreadyRegistered: "Konto z tym adresem e-mail już istnieje.",
     emailUnconfirmed: "Potwierdź adres e-mail przed zalogowaniem.",
-    captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    captchaRequired: "Aby kontynuować, ukończ weryfikację bezpieczeństwa.",
 
     loading: "Proszę czekać...",
     backToSite: "Wróć do strony",
@@ -806,7 +806,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     invalidCredentials: "E-postadressen eller lösenordet är felaktigt.",
     alreadyRegistered: "Det finns redan ett konto med den här e-postadressen.",
     emailUnconfirmed: "Verifiera din e-postadress innan du loggar in.",
-    captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    captchaRequired: "Slutför säkerhetskontrollen för att fortsätta.",
 
     loading: "Vänta lite...",
     backToSite: "Tillbaka till webbplatsen",
@@ -851,7 +851,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     invalidCredentials: "E-mailadressen eller adgangskoden er forkert.",
     alreadyRegistered: "Der findes allerede en konto med denne e-mailadresse.",
     emailUnconfirmed: "Bekræft din e-mailadresse, før du logger ind.",
-    captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    captchaRequired: "Gennemfør sikkerhedskontrollen for at fortsætte.",
 
     loading: "Vent venligst...",
     backToSite: "Tilbage til hjemmesiden",
@@ -896,7 +896,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     invalidCredentials: "E-postadressen eller passordet er feil.",
     alreadyRegistered: "Det finnes allerede en konto med denne e-postadressen.",
     emailUnconfirmed: "Bekreft e-postadressen før du logger inn.",
-    captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    captchaRequired: "Fullfør sikkerhetssjekken for å fortsette.",
 
     loading: "Vennligst vent...",
     backToSite: "Tilbake til nettstedet",
@@ -941,7 +941,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     invalidCredentials: "อีเมลหรือรหัสผ่านไม่ถูกต้อง",
     alreadyRegistered: "มีบัญชีที่ใช้อีเมลนี้อยู่แล้ว",
     emailUnconfirmed: "โปรดยืนยันอีเมลก่อนเข้าสู่ระบบ",
-    captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    captchaRequired: "โปรดทำการตรวจสอบความปลอดภัยให้เสร็จสิ้นเพื่อดำเนินการต่อ",
 
     loading: "โปรดรอสักครู่...",
     backToSite: "กลับไปยังเว็บไซต์",
