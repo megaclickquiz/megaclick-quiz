@@ -87,7 +87,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL(`/${preferred}`, request.url));
   }
 
-  const legacy = pathname.replace(/^\\//, "").replace(/\\/$/, "");
+  const legacy = pathname.replace(/^\//, "").replace(/\/$/, "");
   if (LEGACY_ROUTES.includes(legacy)) {
     return NextResponse.redirect(new URL(`/${preferred}/${legacy}`, request.url));
   }
