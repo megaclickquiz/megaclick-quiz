@@ -165,7 +165,7 @@ export default function AuthPanel({
       return;
     }
 
-    if ((mode === "signup" || mode === "login") && !acceptedTerms) {
+    if (mode === "signup" && !acceptedTerms) {
       setNotice(t.mustAcceptTerms);
       setIsError(true);
       return;
@@ -251,7 +251,7 @@ export default function AuthPanel({
     setNotice("");
     setIsError(false);
 
-    if (mode === "signup" && !acceptedTerms) {
+    if ((mode === "signup" || mode === "login") && !acceptedTerms) {
       setNotice(t.mustAcceptTerms);
       setIsError(true);
       return;
