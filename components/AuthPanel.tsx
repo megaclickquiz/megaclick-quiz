@@ -8,7 +8,7 @@ import { ArrowLeft, ShieldCheck } from "lucide-react";
 import Logo from "@/components/Logo";
 import TurnstileChallenge from "@/components/TurnstileChallenge";
 import { getAuthClient } from "@/lib/supabase/auth-client";
-import { getAuthTranslation } from "@/lib/translations/auth";
+import { getAuthTranslation } from "@/lib/auth/translations";
 
 type AuthMode = "login" | "signup" | "forgot" | "reset" | "callback";
 
