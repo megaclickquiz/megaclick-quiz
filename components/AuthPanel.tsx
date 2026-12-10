@@ -307,9 +307,30 @@ export default function AuthPanel({
       return;
     }
 
+    if (captchaConfigured && !captchaToken) {
+      setNotice(t.captchaRequired);
+      setIsError(true);
+      return;
+    }
+
     setBusy(true);
+    let captchaFailed = false;
 
     try {
+      if (captchaConfigured) {
+        const verification = await fetch("/api/auth/verify-google-captcha", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: captchaToken }),
+          cache: "no-store",
+        });
+
+        if (!verification.ok) {
+          captchaFailed = true;
+          throw new Error("Security verification failed.");
+        }
+      }
+
       const client = getAuthClient();
       const redirectTo = `${window.location.origin}/${language}/auth/callback?next=${encodeURIComponent(`/${language}/library`)}`;
       const { error } = await client.auth.signInWithOAuth({
@@ -318,9 +339,10 @@ export default function AuthPanel({
       });
       if (error) throw error;
     } catch (error) {
-      setNotice(readableError(error, t.googleError, t));
+      setNotice(captchaFailed ? t.captchaRequired : readableError(error, t.googleError, t));
       setIsError(true);
       setBusy(false);
+      resetCaptcha();
     }
   }
 
