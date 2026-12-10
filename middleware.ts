@@ -32,8 +32,14 @@ function getPreferredLanguage(request: NextRequest): Language {
 
 function isProtectedSystemPath(segments: string[]) {
   // The library is the only protected application area being introduced here.
-  // Public website routes are deliberately left outside the Supabase session flow.
   return segments.length >= 2 && segments[1] === "library";
+}
+
+function isAccountPath(segments: string[]) {
+  return (
+    segments.length >= 2 &&
+    ["login", "signup", "forgot-password", "reset-password", "auth"].includes(segments[1])
+  );
 }
 
 export async function middleware(request: NextRequest) {
@@ -45,12 +51,12 @@ export async function middleware(request: NextRequest) {
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set("x-megaclick-language", first);
 
-    if (isProtectedSystemPath(segments)) {
+    if (isProtectedSystemPath(segments) || isAccountPath(segments)) {
       const { response, claims } = await refreshSupabaseSession(request, requestHeaders);
       response.cookies.set("megaclick-language", first, LANGUAGE_COOKIE);
       response.headers.set("Cache-Control", "private, no-store, max-age=0");
 
-      if (!claims?.sub) {
+      if (isProtectedSystemPath(segments) && !claims?.sub) {
         const loginUrl = request.nextUrl.clone();
         loginUrl.pathname = `/${first}/login`;
         loginUrl.search = "";
