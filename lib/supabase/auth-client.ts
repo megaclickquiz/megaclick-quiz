@@ -1,11 +1,11 @@
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { createBrowserClient } from "@supabase/ssr";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 let browserClient: SupabaseClient | null = null;
 
 /**
- * Browser-only Supabase client for the new account screens.
- * Kept separate from the existing public-site client so the current
- * marketing and intake flows are not changed.
+ * Cookie-backed browser client for the standalone account area.
+ * Kept separate from the legacy public-site client.
  */
 export function getAuthClient(): SupabaseClient {
   if (typeof window === "undefined") {
@@ -16,16 +16,16 @@ export function getAuthClient(): SupabaseClient {
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key =
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!url || !key) {
     throw new Error(
-      "Supabase is not configured. Add NEXT_PUBLIC_SUPABASE_URL and a publishable key."
+      "Supabase is not configured. Add the project URL and a publishable key."
     );
   }
 
-  browserClient = createClient(url, key, {
+  browserClient = createBrowserClient(url, key, {
     auth: {
       flowType: "pkce",
       autoRefreshToken: true,
