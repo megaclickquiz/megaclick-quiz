@@ -74,6 +74,7 @@ export default function AuthPanel({
   const [isError, setIsError] = useState(false);
   const [resetSessionReady, setResetSessionReady] = useState(mode !== "reset");
   const [checkingRedirect, setCheckingRedirect] = useState(mode === "callback" || mode === "reset");
+  const [resendAvailable, setResendAvailable] = useState(false);
 
   const handleCaptchaToken = useCallback((token: string | null) => {
     setCaptchaToken(token);
@@ -216,6 +217,7 @@ export default function AuthPanel({
         }
 
         setNotice(t.checkEmail);
+        setResendAvailable(true);
         return;
       }
 
@@ -236,6 +238,54 @@ export default function AuthPanel({
         setNotice(t.passwordUpdated);
         window.setTimeout(() => router.replace(`/${language}/login`), 1400);
       }
+    } catch (error) {
+      if (mode === "login" && error instanceof Error && error.message.toLowerCase().includes("email not confirmed")) {
+        setResendAvailable(true);
+      }
+      setNotice(readableError(error, t.genericError, t));
+      setIsError(true);
+    } finally {
+      setBusy(false);
+      resetCaptcha();
+    }
+  }
+
+  async function resendConfirmation() {
+    if (busy) return;
+
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!normalizedEmail) {
+      setNotice(t.required);
+      setIsError(true);
+      return;
+    }
+
+    if (captchaConfigured && !captchaToken) {
+      setNotice(t.captchaRequired);
+      setIsError(true);
+      return;
+    }
+
+    setBusy(true);
+    setNotice("");
+    setIsError(false);
+
+    try {
+      const client = getAuthClient();
+      const redirectTo = `${window.location.origin}/${language}/auth/callback?next=${encodeURIComponent(`/${language}/library`)}`;
+      const { error } = await client.auth.resend({
+        type: "signup",
+        email: normalizedEmail,
+        options: {
+          emailRedirectTo: redirectTo,
+          captchaToken: captchaToken ?? undefined,
+        },
+      });
+
+      if (error) throw error;
+
+      setNotice(t.confirmationResent);
+      setResendAvailable(true);
     } catch (error) {
       setNotice(readableError(error, t.genericError, t));
       setIsError(true);
@@ -389,7 +439,10 @@ export default function AuthPanel({
                         dir="ltr"
                         required
                         value={email}
-                        onChange={(event) => setEmail(event.target.value)}
+                        onChange={(event) => {
+                          setEmail(event.target.value);
+                          setResendAvailable(false);
+                        }}
                         className="h-12 w-full rounded-xl border border-white/12 bg-black/35 px-4 text-left text-sm text-white outline-none transition placeholder:text-white/25 focus:border-cyan-300/60 focus:ring-2 focus:ring-cyan-300/10"
                       />
                     </label>
@@ -471,6 +524,19 @@ export default function AuthPanel({
                   >
                     {notice}
                   </p>
+                )}
+
+                {resendAvailable && (mode === "signup" || mode === "login") && (
+                  <div className="mt-3 text-center">
+                    <button
+                      type="button"
+                      onClick={resendConfirmation}
+                      disabled={busy || !email.trim()}
+                      className="text-xs font-semibold text-cyan-200 underline decoration-cyan-200/35 underline-offset-4 transition hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      {busy ? t.loading : t.resendConfirmation}
+                    </button>
+                  </div>
                 )}
 
                 <div className="mt-6 border-t border-white/10 pt-5 text-center text-xs text-white/50">
