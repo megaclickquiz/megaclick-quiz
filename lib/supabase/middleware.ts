@@ -27,6 +27,7 @@ export async function refreshSupabaseSession(
         cookiesToSet.forEach(({ name, value }) => {
           request.cookies.set(name, value);
         });
+        requestHeaders.set("cookie", request.cookies.toString());
 
         response = NextResponse.next({
           request: { headers: requestHeaders },
