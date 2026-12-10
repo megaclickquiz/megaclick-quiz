@@ -75,9 +75,11 @@ The additive SQL setup is in:
 
 After reviewing it, run it once in Supabase Dashboard → SQL Editor. It creates one dedicated schema and one Auth Hook function. It does not alter or delete existing public tables or functions.
 
-Then open Supabase Dashboard → Authentication → Hooks, enable **Before User Created**, and select:
+Then open Supabase Dashboard → Authentication → Hooks, enable **Before User Created**, and configure this Postgres function:
 
-`megaclick_auth.block_disposable_email_domains`
+`pg-functions://postgres/megaclick_auth/block_disposable_email_domains`
+
+The function must be executable by `supabase_auth_admin`; the SQL script grants only the required schema usage and function execution to that role.
 
 The included list covers common temporary-email providers. No static blocklist can catch every disposable domain, so it should be maintained as abuse patterns change. The hook runs before a new account is created, including new accounts created through social sign-in.
 
