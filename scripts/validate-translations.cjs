@@ -7,7 +7,7 @@ const files = fs.readdirSync(translationsDir)
   .sort();
 
 function extractObjectKeys(source, objectName) {
-  const marker = new RegExp(`(?:^|\\n)\\s*["']?${objectName}["']?\\s*:\\s*\\{`, "m");
+  const marker = new RegExp(`(?:^|\\n)\\s*["']?${objectName}["']?\s*:\\s*\\{`, "m");
   const match = marker.exec(source);
   if (!match) throw new Error(`Missing ${objectName}`);
 
