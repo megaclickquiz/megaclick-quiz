@@ -301,7 +301,7 @@ export default function AuthPanel({
     setNotice("");
     setIsError(false);
 
-    if ((mode === "signup" || mode === "login") && !acceptedTerms) {
+    if (mode === "signup" && !acceptedTerms) {
       setNotice(t.mustAcceptTerms);
       setIsError(true);
       return;
@@ -413,7 +413,7 @@ export default function AuthPanel({
               </div>
             ) : (
               <>
-                {(mode === "signup" || mode === "login") && (
+                {mode === "signup" && (
                   <label className="mb-6 flex cursor-pointer items-start gap-3 text-xs leading-5 text-white/65">
                     <input
                       type="checkbox"
