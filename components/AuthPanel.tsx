@@ -1,132 +1,54 @@
 "use client";
 
 import Link from "next/link";
+import Script from "next/script";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
+import { ArrowLeft, ShieldCheck } from "lucide-react";
+
+import Logo from "@/components/Logo";
+import TurnstileChallenge from "@/components/TurnstileChallenge";
 import { getAuthClient } from "@/lib/supabase/auth-client";
+import { getAuthTranslation } from "@/lib/translations/auth";
 
 type AuthMode = "login" | "signup" | "forgot" | "reset" | "callback";
-
-const messages = {
-  he: {
-    brand: "MegaClick",
-    loginTitle: "שמחים לראות אותך שוב",
-    loginSubtitle: "התחבר לחשבון שלך כדי להמשיך לספריית החידונים.",
-    signupTitle: "יוצרים חשבון חדש",
-    signupSubtitle: "הצטרף ל-MegaClick והתחל ליצור חידונים.",
-    forgotTitle: "איפוס סיסמה",
-    forgotSubtitle: "נשלח אליך קישור לאיפוס הסיסמה.",
-    resetTitle: "בחירת סיסמה חדשה",
-    resetSubtitle: "בחר סיסמה חדשה לחשבון שלך.",
-    email: "כתובת אימייל",
-    password: "סיסמה",
-    confirmPassword: "אימות סיסמה",
-    login: "התחברות",
-    signup: "יצירת חשבון",
-    google: "המשך עם Google",
-    forgot: "שכחתי סיסמה",
-    sendReset: "שליחת קישור לאיפוס",
-    savePassword: "שמירת סיסמה חדשה",
-    noAccount: "אין לך חשבון?",
-    haveAccount: "כבר יש לך חשבון?",
-    createAccount: "יצירת חשבון",
-    backToLogin: "חזרה להתחברות",
-    terms: "אני מאשר/ת את תנאי השימוש ומדיניות הפרטיות.",
-    termsLink: "תנאי שימוש",
-    privacyLink: "מדיניות פרטיות",
-    checkEmail: "שלחנו לך הודעת אימות. יש לבדוק את תיבת הדואר ולאמת את כתובת האימייל לפני ההתחברות.",
-    resetSent: "אם קיימת כתובת כזו במערכת, נשלח אליה קישור לאיפוס הסיסמה.",
-    passwordUpdated: "הסיסמה עודכנה בהצלחה. מעבירים אותך להתחברות...",
-    callback: "מאמתים את ההתחברות שלך...",
-    callbackError: "לא הצלחנו להשלים את ההתחברות. נסה שוב.",
-    resetInvalid: "קישור האיפוס אינו תקף או שפג תוקפו. בקש קישור חדש.",
-    passwordMismatch: "הסיסמאות אינן תואמות.",
-    passwordShort: "הסיסמה צריכה להכיל לפחות 8 תווים.",
-    configError: "ההתחברות עדיין לא הוגדרה. יש להשלים את הגדרות Supabase.",
-    genericError: "משהו השתבש. נסה שוב בעוד רגע.",
-    googleError: "לא ניתן להתחבר דרך Google כרגע. ייתכן שהספק עדיין לא הוגדר.",
-    continueEmail: "או באמצעות אימייל",
-    required: "יש למלא את השדות הנדרשים.",
-    mustAcceptTerms: "יש לאשר את תנאי השימוש ומדיניות הפרטיות כדי להמשיך.",
-    invalidCredentials: "כתובת האימייל או הסיסמה אינן נכונות.",
-    alreadyRegistered: "כבר קיים חשבון עם כתובת האימייל הזו.",
-    emailUnconfirmed: "יש לאמת את כתובת האימייל לפני ההתחברות.",
-    loading: "רק רגע...",
-  },
-  en: {
-    brand: "MegaClick",
-    loginTitle: "Welcome back",
-    loginSubtitle: "Sign in to continue to your quiz library.",
-    signupTitle: "Create your account",
-    signupSubtitle: "Join MegaClick and start creating quizzes.",
-    forgotTitle: "Reset your password",
-    forgotSubtitle: "We'll send you a password reset link.",
-    resetTitle: "Choose a new password",
-    resetSubtitle: "Set a new password for your account.",
-    email: "Email address",
-    password: "Password",
-    confirmPassword: "Confirm password",
-    login: "Sign in",
-    signup: "Create account",
-    google: "Continue with Google",
-    forgot: "Forgot password?",
-    sendReset: "Send reset link",
-    savePassword: "Save new password",
-    noAccount: "Don't have an account?",
-    haveAccount: "Already have an account?",
-    createAccount: "Create account",
-    backToLogin: "Back to sign in",
-    terms: "I agree to the Terms of Service and Privacy Policy.",
-    termsLink: "Terms of Service",
-    privacyLink: "Privacy Policy",
-    checkEmail: "We sent you a confirmation email. Check your inbox and verify your email address before signing in.",
-    resetSent: "If an account exists for that address, a password reset link has been sent.",
-    passwordUpdated: "Your password has been updated. Redirecting to sign in...",
-    callback: "Finishing your sign-in...",
-    callbackError: "We couldn't complete sign-in. Please try again.",
-    resetInvalid: "This reset link is invalid or has expired. Request a new link.",
-    passwordMismatch: "The passwords do not match.",
-    passwordShort: "Use a password with at least 8 characters.",
-    configError: "Authentication is not configured yet. Complete the Supabase setup first.",
-    genericError: "Something went wrong. Please try again.",
-    googleError: "Google sign-in isn't available yet. The provider may not be configured.",
-    continueEmail: "Or continue with email",
-    required: "Please complete the required fields.",
-    mustAcceptTerms: "Please accept the Terms of Service and Privacy Policy to continue.",
-    invalidCredentials: "The email address or password is incorrect.",
-    alreadyRegistered: "An account with this email already exists.",
-    emailUnconfirmed: "Please verify your email address before signing in.",
-    loading: "Please wait...",
-  },
-} as const;
 
 function safeNextPath(language: string): string {
   const fallback = `/${language}/library`;
   const requested = new URLSearchParams(window.location.search).get("next");
 
-  if (
-    requested &&
-    requested.startsWith(`/${language}/`) &&
-    !requested.startsWith("//")
-  ) {
-    return requested;
-  }
+  if (!requested || requested.startsWith("//")) return fallback;
 
-  return fallback;
+  try {
+    const url = new URL(requested, window.location.origin);
+    const allowedPrefix = `/${language}/`;
+    if (url.origin !== window.location.origin || !url.pathname.startsWith(allowedPrefix)) {
+      return fallback;
+    }
+    return `${url.pathname}${url.search}${url.hash}`;
+  } catch {
+    return fallback;
+  }
 }
 
-type AuthMessages = { [Key in keyof typeof messages.en]: string };
-
-function readableError(error: unknown, fallback: string, t: AuthMessages): string {
+function readableError(error: unknown, fallback: string, messages: ReturnType<typeof getAuthTranslation>) {
   if (!(error instanceof Error)) return fallback;
+
   const message = error.message.toLowerCase();
+  if (message.includes("invalid login credentials")) return messages.invalidCredentials;
+  if (message.includes("user already registered")) return messages.alreadyRegistered;
+  if (message.includes("email not confirmed")) return messages.emailUnconfirmed;
+  if (
+    message.includes("provider") &&
+    (message.includes("enabled") || message.includes("not found"))
+  ) {
+    return messages.googleError;
+  }
+  if (message.includes("not configured") || message.includes("publishable key")) {
+    return messages.configError;
+  }
 
-  if (message.includes("invalid login credentials")) return t.invalidCredentials;
-  if (message.includes("user already registered")) return t.alreadyRegistered;
-  if (message.includes("email not confirmed")) return t.emailUnconfirmed;
-  if (message.includes("provider") && message.includes("enabled")) return t.googleError;
-  if (message.includes("not configured") || message.includes("publishable key")) return t.configError;
-
+  // Do not expose raw provider/database errors to users.
   return fallback;
 }
 
@@ -138,16 +60,25 @@ export default function AuthPanel({
   mode: AuthMode;
 }) {
   const router = useRouter();
-  const t = language === "he" ? messages.he : messages.en;
+  const t = useMemo(() => getAuthTranslation(language), [language]);
+  const rtl = language === "he" || language === "ar";
+  const captchaConfigured = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaResetSignal, setCaptchaResetSignal] = useState(0);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [isError, setIsError] = useState(false);
   const [resetSessionReady, setResetSessionReady] = useState(mode !== "reset");
   const [checkingRedirect, setCheckingRedirect] = useState(mode === "callback" || mode === "reset");
-  const [acceptedTerms, setAcceptedTerms] = useState(false);
+
+  const handleCaptchaToken = useCallback((token: string | null) => {
+    setCaptchaToken(token);
+  }, []);
 
   useEffect(() => {
     if (mode !== "callback" && mode !== "reset") return;
@@ -165,11 +96,10 @@ export default function AuthPanel({
           if (mode === "reset") {
             setResetSessionReady(false);
             setNotice(t.resetInvalid);
-            setIsError(true);
           } else {
             setNotice(t.callbackError);
-            setIsError(true);
           }
+          setIsError(true);
           return;
         }
 
@@ -194,25 +124,34 @@ export default function AuthPanel({
     return () => {
       active = false;
     };
-  }, [language, mode, router, t.callbackError, t.genericError, t.resetInvalid]);
+  }, [language, mode, router, t]);
+
+  function resetCaptcha() {
+    if (!captchaConfigured) return;
+    setCaptchaToken(null);
+    setCaptchaResetSignal((current) => current + 1);
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy) return;
+
     setNotice("");
     setIsError(false);
 
-    if (!email.trim() && (mode === "login" || mode === "signup" || mode === "forgot")) {
+    const needsEmail = mode === "login" || mode === "signup" || mode === "forgot";
+    const needsPassword = mode === "login" || mode === "signup" || mode === "reset";
+
+    if (needsEmail && !email.trim()) {
       setNotice(t.required);
       setIsError(true);
       return;
     }
 
-    if (mode === "signup" || mode === "login" || mode === "reset") {
-      if (!password) {
-        setNotice(t.required);
-        setIsError(true);
-        return;
-      }
+    if (needsPassword && !password) {
+      setNotice(t.required);
+      setIsError(true);
+      return;
     }
 
     if ((mode === "signup" || mode === "reset") && password.length < 8) {
@@ -233,18 +172,27 @@ export default function AuthPanel({
       return;
     }
 
+    if (captchaConfigured && !captchaToken) {
+      setNotice(t.captchaRequired);
+      setIsError(true);
+      return;
+    }
+
     setBusy(true);
 
     try {
       const client = getAuthClient();
+      const normalizedEmail = email.trim().toLowerCase();
 
       if (mode === "login") {
         const { error } = await client.auth.signInWithPassword({
-          email: email.trim(),
+          email: normalizedEmail,
           password,
+          options: captchaToken ? { captchaToken } : undefined,
         });
         if (error) throw error;
-        router.replace(`/${language}/library`);
+
+        router.replace(safeNextPath(language));
         router.refresh();
         return;
       }
@@ -252,10 +200,11 @@ export default function AuthPanel({
       if (mode === "signup") {
         const redirectTo = `${window.location.origin}/${language}/auth/callback?next=${encodeURIComponent(`/${language}/library`)}`;
         const { data, error } = await client.auth.signUp({
-          email: email.trim(),
+          email: normalizedEmail,
           password,
           options: {
             emailRedirectTo: redirectTo,
+            captchaToken: captchaToken ?? undefined,
             data: { preferred_language: language },
           },
         });
@@ -273,8 +222,9 @@ export default function AuthPanel({
 
       if (mode === "forgot") {
         const redirectTo = `${window.location.origin}/${language}/reset-password`;
-        const { error } = await client.auth.resetPasswordForEmail(email.trim(), {
+        const { error } = await client.auth.resetPasswordForEmail(normalizedEmail, {
           redirectTo,
+          captchaToken: captchaToken ?? undefined,
         });
         if (error) throw error;
         setNotice(t.resetSent);
@@ -285,24 +235,29 @@ export default function AuthPanel({
         const { error } = await client.auth.updateUser({ password });
         if (error) throw error;
         setNotice(t.passwordUpdated);
-        window.setTimeout(() => router.replace(`/${language}/login`), 1200);
+        window.setTimeout(() => router.replace(`/${language}/login`), 1400);
       }
     } catch (error) {
       setNotice(readableError(error, t.genericError, t));
       setIsError(true);
     } finally {
       setBusy(false);
+      resetCaptcha();
     }
   }
 
   async function continueWithGoogle() {
+    if (busy) return;
+
     setNotice("");
     setIsError(false);
+
     if (mode === "signup" && !acceptedTerms) {
       setNotice(t.mustAcceptTerms);
       setIsError(true);
       return;
     }
+
     setBusy(true);
 
     try {
@@ -324,179 +279,221 @@ export default function AuthPanel({
     mode === "login" ? t.loginTitle :
     mode === "signup" ? t.signupTitle :
     mode === "forgot" ? t.forgotTitle :
-    mode === "reset" ? t.resetTitle : t.callback;
+    mode === "reset" ? t.resetTitle : t.verifying;
 
   const subtitle =
     mode === "login" ? t.loginSubtitle :
-    mode === "signup" ? t.signupSubtitle :
-    mode === "forgot" ? t.forgotSubtitle :
-    mode === "reset" ? t.resetSubtitle : "";
+    mode === "signup" ? t.signupSubtitle : "";
 
   const showEmail = mode === "login" || mode === "signup" || mode === "forgot";
   const showPassword = mode === "login" || mode === "signup" || mode === "reset";
   const showGoogle = mode === "login" || mode === "signup";
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#090b12] px-4 py-12 text-slate-100">
+    <main
+      dir={rtl ? "rtl" : "ltr"}
+      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#050509] px-4 py-10 text-white sm:py-14"
+    >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-violet-600/15 blur-3xl" />
-        <div className="absolute -bottom-48 right-1/4 h-96 w-96 rounded-full bg-blue-600/10 blur-3xl" />
+        <div className="absolute -top-44 left-[18%] h-[28rem] w-[28rem] rounded-full bg-purple-500/15 blur-[100px]" />
+        <div className="absolute -bottom-48 right-[12%] h-[30rem] w-[30rem] rounded-full bg-cyan-500/10 blur-[110px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(124,58,237,0.12),transparent_48%)]" />
       </div>
 
-      <section className="relative z-10 w-full max-w-md">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-blue-500 text-lg font-black text-white shadow-lg shadow-violet-950/40">
-            M
-          </div>
-          <p className="text-sm font-bold tracking-wide text-violet-200">{t.brand}</p>
-          <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-white">{title}</h1>
-          {subtitle && <p className="mt-2 text-sm leading-6 text-slate-400">{subtitle}</p>}
+      <section className="relative z-10 w-full max-w-[460px]">
+        <div className="mb-7 flex justify-center">
+          <Link
+            href={`/${language}`}
+            aria-label={t.backToSite}
+            className="rounded-2xl outline-none transition hover:opacity-90 focus-visible:ring-2 focus-visible:ring-cyan-300"
+          >
+            <Logo />
+          </Link>
         </div>
 
-        <div className="rounded-3xl border border-white/10 bg-white/[0.035] p-6 shadow-2xl shadow-black/30 backdrop-blur sm:p-8">
-          {mode === "callback" ? (
-            <div className="py-6 text-center">
-              <div className="mx-auto mb-4 h-9 w-9 animate-spin rounded-full border-2 border-violet-300/25 border-t-violet-300" />
-              <p className="text-sm text-slate-300">{notice || t.callback}</p>
-              {isError && (
-                <Link href={`/${language}/login`} className="mt-5 inline-block text-sm font-semibold text-violet-200 hover:text-white">
-                  {t.backToLogin}
-                </Link>
+        <div className="overflow-hidden rounded-[28px] border border-white/15 bg-[#080910]/75 shadow-[0_24px_90px_rgba(0,0,0,.55)] backdrop-blur-2xl">
+          <div className="h-[3px] w-full bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-400" />
+          <div className="p-6 sm:p-9">
+            <div className="mb-7 text-center">
+              <h1 className="text-2xl font-black tracking-tight text-white sm:text-[28px]">{title}</h1>
+              {subtitle && <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-white/60">{subtitle}</p>}
+              {(mode === "callback" || (mode === "reset" && checkingRedirect)) && (
+                <p className="mt-2 text-sm text-white/60">{t.verifying}</p>
               )}
             </div>
-          ) : mode === "reset" && checkingRedirect ? (
-            <div className="py-6 text-center">
-              <div className="mx-auto mb-4 h-9 w-9 animate-spin rounded-full border-2 border-violet-300/25 border-t-violet-300" />
-              <p className="text-sm text-slate-300">{t.loading}</p>
-            </div>
-          ) : mode === "reset" && !resetSessionReady ? (
-            <div className="py-4 text-center">
-              <p role="alert" className="text-sm leading-6 text-rose-200">{notice || t.resetInvalid}</p>
-              <Link href={`/${language}/forgot-password`} className="mt-5 inline-block text-sm font-semibold text-violet-200 hover:text-white">
-                {t.sendReset}
-              </Link>
-            </div>
-          ) : (
-            <>
-              {mode === "signup" && (
-                <label className="mb-5 flex items-start gap-3 text-xs leading-5 text-slate-400">
-                  <input
-                    type="checkbox"
-                    checked={acceptedTerms}
-                    onChange={(event) => setAcceptedTerms(event.target.checked)}
-                    className="mt-1 accent-violet-400"
-                  />
-                  <span>
-                    {t.terms}{" "}
-                    <Link href={`/${language}/legal/terms`} className="text-violet-200 underline underline-offset-2">{t.termsLink}</Link>
-                    {" · "}
-                    <Link href={`/${language}/legal/privacy`} className="text-violet-200 underline underline-offset-2">{t.privacyLink}</Link>
-                  </span>
-                </label>
-              )}
-              {showGoogle && (
-                <>
-                  <button
-                    type="button"
-                    onClick={continueWithGoogle}
-                    disabled={busy}
-                    className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-white/10 bg-white px-4 text-sm font-bold text-slate-900 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center rounded-full border border-slate-200 text-xs font-black text-blue-600">G</span>
-                    {t.google}
-                  </button>
-                  <div className="my-5 flex items-center gap-3 text-[11px] text-slate-500">
-                    <span className="h-px flex-1 bg-white/10" />
-                    {t.continueEmail}
-                    <span className="h-px flex-1 bg-white/10" />
-                  </div>
-                </>
-              )}
 
-              <form onSubmit={submit} className="space-y-4">
-                {showEmail && (
-                  <label className="block">
-                    <span className="mb-2 block text-xs font-semibold text-slate-300">{t.email}</span>
-                    <input
-                      type="email"
-                      autoComplete="email"
-                      required
-                      value={email}
-                      onChange={(event) => setEmail(event.target.value)}
-                      className="h-12 w-full rounded-xl border border-white/10 bg-[#090b12] px-4 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-violet-400/50 focus:ring-2 focus:ring-violet-400/10"
-                    />
-                  </label>
-                )}
-
-                {showPassword && (
-                  <label className="block">
-                    <span className="mb-2 block text-xs font-semibold text-slate-300">{t.password}</span>
-                    <input
-                      type="password"
-                      autoComplete={mode === "reset" ? "new-password" : mode === "signup" ? "new-password" : "current-password"}
-                      minLength={mode === "login" ? undefined : 8}
-                      required
-                      value={password}
-                      onChange={(event) => setPassword(event.target.value)}
-                      className="h-12 w-full rounded-xl border border-white/10 bg-[#090b12] px-4 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-violet-400/50 focus:ring-2 focus:ring-violet-400/10"
-                    />
-                  </label>
-                )}
-
-                {(mode === "signup" || mode === "reset") && (
-                  <label className="block">
-                    <span className="mb-2 block text-xs font-semibold text-slate-300">{t.confirmPassword}</span>
-                    <input
-                      type="password"
-                      autoComplete="new-password"
-                      minLength={8}
-                      required
-                      value={confirmPassword}
-                      onChange={(event) => setConfirmPassword(event.target.value)}
-                      className="h-12 w-full rounded-xl border border-white/10 bg-[#090b12] px-4 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-violet-400/50 focus:ring-2 focus:ring-violet-400/10"
-                    />
-                  </label>
-                )}
-
-                {mode === "login" && (
-                  <div className="text-end">
-                    <Link href={`/${language}/forgot-password`} className="text-xs font-semibold text-violet-200 hover:text-white">
-                      {t.forgot}
-                    </Link>
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={busy}
-                  className="flex h-12 w-full items-center justify-center rounded-xl bg-gradient-to-r from-violet-500 to-blue-500 px-4 text-sm font-bold text-white shadow-lg shadow-violet-950/30 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  {busy ? t.loading :
-                    mode === "login" ? t.login :
-                    mode === "signup" ? t.signup :
-                    mode === "forgot" ? t.sendReset : t.savePassword}
-                </button>
-              </form>
-
-              {notice && (
-                <p role={isError ? "alert" : "status"} aria-live="polite" className={`mt-4 rounded-xl border px-4 py-3 text-xs leading-5 ${isError ? "border-rose-300/15 bg-rose-300/[0.06] text-rose-200" : "border-emerald-300/15 bg-emerald-300/[0.06] text-emerald-100"}`}>
-                  {notice}
-                </p>
-              )}
-
-              <div className="mt-6 border-t border-white/[0.07] pt-5 text-center text-xs text-slate-400">
-                {mode === "login" && (
-                  <>{t.noAccount}{" "}<Link href={`/${language}/signup`} className="font-bold text-violet-200 hover:text-white">{t.createAccount}</Link></>
-                )}
-                {mode === "signup" && (
-                  <>{t.haveAccount}{" "}<Link href={`/${language}/login`} className="font-bold text-violet-200 hover:text-white">{t.backToLogin}</Link></>
-                )}
-                {(mode === "forgot" || mode === "reset") && (
-                  <Link href={`/${language}/login`} className="font-bold text-violet-200 hover:text-white">{t.backToLogin}</Link>
+            {mode === "callback" || (mode === "reset" && checkingRedirect) ? (
+              <div className="flex flex-col items-center gap-4 py-8" role="status" aria-live="polite">
+                <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/15 border-t-cyan-300" />
+                <p className="text-sm text-white/70">{t.verifying}</p>
+                {notice && <p role="alert" className="text-center text-sm text-rose-200">{notice}</p>}
+                {isError && (
+                  <Link href={`/${language}/login`} className="text-sm font-semibold text-cyan-200 hover:text-white">
+                    {t.backToLogin}
+                  </Link>
                 )}
               </div>
-            </>
-          )}
+            ) : mode === "reset" && !resetSessionReady ? (
+              <div className="py-5 text-center">
+                <p role="alert" className="text-sm leading-6 text-rose-200">{notice || t.resetInvalid}</p>
+                <Link href={`/${language}/forgot-password`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cyan-200 hover:text-white">
+                  <ArrowLeft size={15} />{t.sendReset}
+                </Link>
+              </div>
+            ) : (
+              <>
+                {mode === "signup" && (
+                  <label className="mb-6 flex cursor-pointer items-start gap-3 text-xs leading-5 text-white/65">
+                    <input
+                      type="checkbox"
+                      checked={acceptedTerms}
+                      onChange={(event) => setAcceptedTerms(event.target.checked)}
+                      className="mt-1 h-4 w-4 shrink-0 accent-cyan-400"
+                    />
+                    <span>
+                      {t.terms}{" "}
+                      <Link href={`/${language}/legal/terms`} className="font-semibold text-cyan-200 underline decoration-cyan-200/40 underline-offset-4 hover:text-white">{t.termsLink}</Link>
+                      {" · "}
+                      <Link href={`/${language}/legal/privacy`} className="font-semibold text-cyan-200 underline decoration-cyan-200/40 underline-offset-4 hover:text-white">{t.privacyLink}</Link>
+                    </span>
+                  </label>
+                )}
+
+                {showGoogle && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={continueWithGoogle}
+                      disabled={busy}
+                      className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-white/15 bg-white px-4 text-sm font-bold text-[#15151c] shadow-sm transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center rounded-full border border-slate-200 text-xs font-black text-blue-600">G</span>
+                      {t.google}
+                    </button>
+                    <div className="my-5 flex items-center gap-3 text-[11px] font-medium text-white/35">
+                      <span className="h-px flex-1 bg-white/10" />
+                      {t.continueEmail}
+                      <span className="h-px flex-1 bg-white/10" />
+                    </div>
+                  </>
+                )}
+
+                <form onSubmit={submit} className="space-y-4">
+                  {showEmail && (
+                    <label className="block">
+                      <span className="mb-2 block text-xs font-semibold text-white/75">{t.email}</span>
+                      <input
+                        type="email"
+                        name="email"
+                        autoComplete="email"
+                        inputMode="email"
+                        dir="ltr"
+                        required
+                        value={email}
+                        onChange={(event) => setEmail(event.target.value)}
+                        className="h-12 w-full rounded-xl border border-white/12 bg-black/35 px-4 text-left text-sm text-white outline-none transition placeholder:text-white/25 focus:border-cyan-300/60 focus:ring-2 focus:ring-cyan-300/10"
+                      />
+                    </label>
+                  )}
+
+                  {showPassword && (
+                    <label className="block">
+                      <span className="mb-2 block text-xs font-semibold text-white/75">{t.password}</span>
+                      <input
+                        type="password"
+                        name="password"
+                        autoComplete={mode === "reset" || mode === "signup" ? "new-password" : "current-password"}
+                        minLength={mode === "login" ? undefined : 8}
+                        dir="ltr"
+                        required
+                        value={password}
+                        onChange={(event) => setPassword(event.target.value)}
+                        className="h-12 w-full rounded-xl border border-white/12 bg-black/35 px-4 text-left text-sm text-white outline-none transition placeholder:text-white/25 focus:border-cyan-300/60 focus:ring-2 focus:ring-cyan-300/10"
+                      />
+                    </label>
+                  )}
+
+                  {(mode === "signup" || mode === "reset") && (
+                    <label className="block">
+                      <span className="mb-2 block text-xs font-semibold text-white/75">{t.confirmPassword}</span>
+                      <input
+                        type="password"
+                        name="confirmPassword"
+                        autoComplete="new-password"
+                        minLength={8}
+                        dir="ltr"
+                        required
+                        value={confirmPassword}
+                        onChange={(event) => setConfirmPassword(event.target.value)}
+                        className="h-12 w-full rounded-xl border border-white/12 bg-black/35 px-4 text-left text-sm text-white outline-none transition placeholder:text-white/25 focus:border-cyan-300/60 focus:ring-2 focus:ring-cyan-300/10"
+                      />
+                    </label>
+                  )}
+
+                  {mode === "login" && (
+                    <div className="text-end">
+                      <Link href={`/${language}/forgot-password`} className="text-xs font-semibold text-cyan-200 hover:text-white">
+                        {t.forgot}
+                      </Link>
+                    </div>
+                  )}
+
+                  {captchaConfigured && (mode === "login" || mode === "signup" || mode === "forgot") && (
+                    <div className="rounded-xl border border-white/10 bg-white/[0.025] px-3 py-3">
+                      <div className="mb-2 flex items-center justify-center gap-2 text-[11px] text-white/55">
+                        <ShieldCheck size={14} className="text-cyan-200" />
+                        {t.captchaRequired}
+                      </div>
+                      <TurnstileChallenge onToken={handleCaptchaToken} resetSignal={captchaResetSignal} />
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={busy}
+                    className="flex h-12 w-full items-center justify-center rounded-xl bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-400 px-4 text-sm font-extrabold text-white shadow-[0_10px_30px_rgba(59,130,246,.2)] transition hover:brightness-110 hover:shadow-[0_10px_35px_rgba(34,211,238,.2)] disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {busy ? t.loading :
+                      mode === "login" ? t.login :
+                      mode === "signup" ? t.signup :
+                      mode === "forgot" ? t.sendReset : t.savePassword}
+                  </button>
+                </form>
+
+                {notice && (
+                  <p
+                    role={isError ? "alert" : "status"}
+                    aria-live="polite"
+                    className={`mt-4 rounded-xl border px-4 py-3 text-xs leading-5 ${
+                      isError
+                        ? "border-rose-300/20 bg-rose-300/[0.07] text-rose-100"
+                        : "border-emerald-300/20 bg-emerald-300/[0.07] text-emerald-100"
+                    }`}
+                  >
+                    {notice}
+                  </p>
+                )}
+
+                <div className="mt-6 border-t border-white/10 pt-5 text-center text-xs text-white/50">
+                  {mode === "login" && (
+                    <>{t.noAccount}{" "}<Link href={`/${language}/signup`} className="font-bold text-cyan-200 hover:text-white">{t.createAccount}</Link></>
+                  )}
+                  {mode === "signup" && (
+                    <>{t.haveAccount}{" "}<Link href={`/${language}/login`} className="font-bold text-cyan-200 hover:text-white">{t.backToLogin}</Link></>
+                  )}
+                  {(mode === "forgot" || mode === "reset") && (
+                    <Link href={`/${language}/login`} className="font-bold text-cyan-200 hover:text-white">{t.backToLogin}</Link>
+                  )}
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+
+        <div className="mt-6 flex justify-center">
+          <Link href={`/${language}`} className="text-xs font-medium text-white/45 transition hover:text-cyan-200">
+            {t.backToSite}
+          </Link>
         </div>
       </section>
     </main>
