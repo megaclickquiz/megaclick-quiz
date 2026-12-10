@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { getAuthClient } from "@/lib/supabase/auth-client";
 
 type AuthMode = "login" | "signup" | "forgot" | "reset" | "callback";
@@ -47,6 +47,10 @@ const messages = {
     googleError: "לא ניתן להתחבר דרך Google כרגע. ייתכן שהספק עדיין לא הוגדר.",
     continueEmail: "או באמצעות אימייל",
     required: "יש למלא את השדות הנדרשים.",
+    mustAcceptTerms: "יש לאשר את תנאי השימוש ומדיניות הפרטיות כדי להמשיך.",
+    invalidCredentials: "כתובת האימייל או הסיסמה אינן נכונות.",
+    alreadyRegistered: "כבר קיים חשבון עם כתובת האימייל הזו.",
+    emailUnconfirmed: "יש לאמת את כתובת האימייל לפני ההתחברות.",
     loading: "רק רגע...",
   },
   en: {
@@ -88,6 +92,10 @@ const messages = {
     googleError: "Google sign-in isn't available yet. The provider may not be configured.",
     continueEmail: "Or continue with email",
     required: "Please complete the required fields.",
+    mustAcceptTerms: "Please accept the Terms of Service and Privacy Policy to continue.",
+    invalidCredentials: "The email address or password is incorrect.",
+    alreadyRegistered: "An account with this email already exists.",
+    emailUnconfirmed: "Please verify your email address before signing in.",
     loading: "Please wait...",
   },
 } as const;
@@ -107,24 +115,19 @@ function safeNextPath(language: string): string {
   return fallback;
 }
 
-function readableError(error: unknown, fallback: string): string {
+type AuthMessages = { [Key in keyof typeof messages.en]: string };
+
+function readableError(error: unknown, fallback: string, t: AuthMessages): string {
   if (!(error instanceof Error)) return fallback;
   const message = error.message.toLowerCase();
 
-  if (message.includes("invalid login credentials")) {
-    return "Invalid email or password.";
-  }
-  if (message.includes("user already registered")) {
-    return "An account with this email already exists.";
-  }
-  if (message.includes("email not confirmed")) {
-    return "Please verify your email address before signing in.";
-  }
-  if (message.includes("password")) {
-    return error.message;
-  }
+  if (message.includes("invalid login credentials")) return t.invalidCredentials;
+  if (message.includes("user already registered")) return t.alreadyRegistered;
+  if (message.includes("email not confirmed")) return t.emailUnconfirmed;
+  if (message.includes("provider") && message.includes("enabled")) return t.googleError;
+  if (message.includes("not configured") || message.includes("publishable key")) return t.configError;
 
-  return error.message || fallback;
+  return fallback;
 }
 
 export default function AuthPanel({
@@ -143,6 +146,8 @@ export default function AuthPanel({
   const [notice, setNotice] = useState("");
   const [isError, setIsError] = useState(false);
   const [resetSessionReady, setResetSessionReady] = useState(mode !== "reset");
+  const [checkingRedirect, setCheckingRedirect] = useState(mode === "callback" || mode === "reset");
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   useEffect(() => {
     if (mode !== "callback" && mode !== "reset") return;
@@ -176,9 +181,11 @@ export default function AuthPanel({
         }
       } catch (error) {
         if (!active) return;
-        setNotice(readableError(error, t.genericError));
+        setNotice(readableError(error, t.genericError, t));
         setIsError(true);
         if (mode === "reset") setResetSessionReady(false);
+      } finally {
+        if (active) setCheckingRedirect(false);
       }
     }
 
@@ -216,6 +223,12 @@ export default function AuthPanel({
 
     if ((mode === "signup" || mode === "reset") && password !== confirmPassword) {
       setNotice(t.passwordMismatch);
+      setIsError(true);
+      return;
+    }
+
+    if (mode === "signup" && !acceptedTerms) {
+      setNotice(t.mustAcceptTerms);
       setIsError(true);
       return;
     }
@@ -275,8 +288,7 @@ export default function AuthPanel({
         window.setTimeout(() => router.replace(`/${language}/login`), 1200);
       }
     } catch (error) {
-      const fallback = mode === "signup" ? t.genericError : t.genericError;
-      setNotice(readableError(error, fallback));
+      setNotice(readableError(error, t.genericError, t));
       setIsError(true);
     } finally {
       setBusy(false);
@@ -286,6 +298,11 @@ export default function AuthPanel({
   async function continueWithGoogle() {
     setNotice("");
     setIsError(false);
+    if (mode === "signup" && !acceptedTerms) {
+      setNotice(t.mustAcceptTerms);
+      setIsError(true);
+      return;
+    }
     setBusy(true);
 
     try {
@@ -297,7 +314,7 @@ export default function AuthPanel({
       });
       if (error) throw error;
     } catch (error) {
-      setNotice(readableError(error, t.googleError));
+      setNotice(readableError(error, t.googleError, t));
       setIsError(true);
       setBusy(false);
     }
@@ -347,6 +364,11 @@ export default function AuthPanel({
                 </Link>
               )}
             </div>
+          ) : mode === "reset" && checkingRedirect ? (
+            <div className="py-6 text-center">
+              <div className="mx-auto mb-4 h-9 w-9 animate-spin rounded-full border-2 border-violet-300/25 border-t-violet-300" />
+              <p className="text-sm text-slate-300">{t.loading}</p>
+            </div>
           ) : mode === "reset" && !resetSessionReady ? (
             <div className="py-4 text-center">
               <p role="alert" className="text-sm leading-6 text-rose-200">{notice || t.resetInvalid}</p>
@@ -356,6 +378,22 @@ export default function AuthPanel({
             </div>
           ) : (
             <>
+              {mode === "signup" && (
+                <label className="mb-5 flex items-start gap-3 text-xs leading-5 text-slate-400">
+                  <input
+                    type="checkbox"
+                    checked={acceptedTerms}
+                    onChange={(event) => setAcceptedTerms(event.target.checked)}
+                    className="mt-1 accent-violet-400"
+                  />
+                  <span>
+                    {t.terms}{" "}
+                    <Link href={`/${language}/legal/terms`} className="text-violet-200 underline underline-offset-2">{t.termsLink}</Link>
+                    {" · "}
+                    <Link href={`/${language}/legal/privacy`} className="text-violet-200 underline underline-offset-2">{t.privacyLink}</Link>
+                  </span>
+                </label>
+              )}
               {showGoogle && (
                 <>
                   <button
@@ -417,18 +455,6 @@ export default function AuthPanel({
                       onChange={(event) => setConfirmPassword(event.target.value)}
                       className="h-12 w-full rounded-xl border border-white/10 bg-[#090b12] px-4 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-violet-400/50 focus:ring-2 focus:ring-violet-400/10"
                     />
-                  </label>
-                )}
-
-                {mode === "signup" && (
-                  <label className="flex items-start gap-3 text-xs leading-5 text-slate-400">
-                    <input type="checkbox" required className="mt-1 accent-violet-400" />
-                    <span>
-                      {t.terms}{" "}
-                      <Link href={`/${language}/legal/terms`} className="text-violet-200 underline underline-offset-2">{t.termsLink}</Link>
-                      {" · "}
-                      <Link href={`/${language}/legal/privacy`} className="text-violet-200 underline underline-offset-2">{t.privacyLink}</Link>
-                    </span>
                   </label>
                 )}
 
