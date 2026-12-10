@@ -56,7 +56,7 @@ Keep the Google Client Secret in the Supabase dashboard only. Never add it to Gi
 The account screens support Turnstile when a site key is configured. Email/password and password-reset requests pass the token to Supabase Auth. The Google OAuth button uses a server-side verification route first because Supabase's OAuth redirect call does not accept a CAPTCHA token.
 
 1. In Cloudflare Dashboard → Turnstile, create a widget.
-2. Add your production domain and `localhost` to its allowed hostnames.
+2. Add your production hostname and `localhost` to its allowed hostnames. Add the Vercel preview hostname(s) only if you plan to test preview deployments.
 3. Copy the **Site Key** and **Secret Key**.
 4. In Vercel, set both:
    - `NEXT_PUBLIC_TURNSTILE_SITE_KEY` — public Site Key used by the browser widget.
@@ -79,7 +79,7 @@ Then open Supabase Dashboard → Authentication → Hooks, enable **Before User 
 
 `megaclick_auth.block_disposable_email_domains`
 
-The included list covers common temporary-email providers. No static blocklist can catch every disposable domain, so it should be maintained as abuse patterns change.
+The included list covers common temporary-email providers. No static blocklist can catch every disposable domain, so it should be maintained as abuse patterns change. The hook runs before a new account is created, including new accounts created through social sign-in.
 
 ## 7. Email delivery for confirmation and password reset
 
