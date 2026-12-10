@@ -53,17 +53,19 @@ Keep the Google Client Secret in the Supabase dashboard only. Never add it to Gi
 
 ## 5. Cloudflare Turnstile CAPTCHA
 
-The account screens already support Turnstile when a site key is configured.
+The account screens support Turnstile when a site key is configured. Email/password and password-reset requests pass the token to Supabase Auth. The Google OAuth button uses a server-side verification route first because Supabase's OAuth redirect call does not accept a CAPTCHA token.
 
 1. In Cloudflare Dashboard → Turnstile, create a widget.
 2. Add your production domain and `localhost` to its allowed hostnames.
 3. Copy the **Site Key** and **Secret Key**.
-4. Add `NEXT_PUBLIC_TURNSTILE_SITE_KEY` to Vercel environment variables. The Site Key is public by design.
-5. In Supabase Dashboard → Authentication → Bot and Abuse Protection, enable CAPTCHA, select **Cloudflare Turnstile**, and paste the **Secret Key**.
+4. In Vercel, set both:
+   - `NEXT_PUBLIC_TURNSTILE_SITE_KEY` — public Site Key used by the browser widget.
+   - `TURNSTILE_SECRET_KEY` — Secret Key used only by the server-side Google OAuth verification route.
+5. In Supabase Dashboard → Authentication → Bot and Abuse Protection, enable CAPTCHA, select **Cloudflare Turnstile**, and paste the **same Secret Key**.
 
-Do not put the Turnstile Secret Key in Vercel's `NEXT_PUBLIC_*` variables or in the repository.
+Never place the Turnstile Secret Key in a `NEXT_PUBLIC_*` variable, commit it to GitHub, or send it in chat.
 
-Until both sides are configured, leave the Supabase CAPTCHA toggle disabled. Otherwise Auth requests will be rejected because the app cannot provide a valid challenge token.
+Until both Vercel keys and the Supabase CAPTCHA secret are configured, leave the Supabase CAPTCHA toggle disabled. Otherwise email Auth requests will be rejected because the app cannot provide a valid challenge token.
 
 ## 6. Block disposable email domains
 
