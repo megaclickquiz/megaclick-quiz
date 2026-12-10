@@ -54,9 +54,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const result = (await response.json()) as { success?: boolean };
+    const result = (await response.json()) as { success?: boolean; hostname?: string };
 
-    if (!result.success) {
+    if (!result.success || result.hostname !== request.nextUrl.hostname) {
       return NextResponse.json(
         { error: "Security verification failed. Please try again." },
         { status: 400, headers: NO_STORE }
