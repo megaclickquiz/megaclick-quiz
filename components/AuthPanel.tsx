@@ -62,6 +62,8 @@ export default function AuthPanel({
   const t = useMemo(() => getAuthTranslation(language), [language]);
   const rtl = language === "he" || language === "ar";
   const captchaConfigured = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
+  const captchaMandatory = process.env.NODE_ENV === "production";
+  const captchaBlocked = captchaMandatory && !captchaConfigured;
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -172,8 +174,8 @@ export default function AuthPanel({
       return;
     }
 
-    if (captchaConfigured && !captchaToken) {
-      setNotice(t.captchaRequired);
+    if ((captchaMandatory || captchaConfigured) && (!captchaConfigured || !captchaToken)) {
+      setNotice(captchaBlocked ? t.configError : t.captchaRequired);
       setIsError(true);
       return;
     }
@@ -260,8 +262,8 @@ export default function AuthPanel({
       return;
     }
 
-    if (captchaConfigured && !captchaToken) {
-      setNotice(t.captchaRequired);
+    if ((captchaMandatory || captchaConfigured) && (!captchaConfigured || !captchaToken)) {
+      setNotice(captchaBlocked ? t.configError : t.captchaRequired);
       setIsError(true);
       return;
     }
@@ -301,14 +303,14 @@ export default function AuthPanel({
     setNotice("");
     setIsError(false);
 
-    if (mode === "signup" && !acceptedTerms) {
+    if (!acceptedTerms) {
       setNotice(t.mustAcceptTerms);
       setIsError(true);
       return;
     }
 
-    if (captchaConfigured && !captchaToken) {
-      setNotice(t.captchaRequired);
+    if ((captchaMandatory || captchaConfigured) && (!captchaConfigured || !captchaToken)) {
+      setNotice(captchaBlocked ? t.configError : t.captchaRequired);
       setIsError(true);
       return;
     }
@@ -363,15 +365,82 @@ export default function AuthPanel({
   return (
     <main
       dir={rtl ? "rtl" : "ltr"}
-      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#050509] px-4 py-10 text-white sm:py-14"
+      className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#070914] px-4 py-7 text-white sm:px-6 sm:py-10 lg:px-10"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-44 left-[18%] h-[28rem] w-[28rem] rounded-full bg-purple-500/15 blur-[100px]" />
-        <div className="absolute -bottom-48 right-[12%] h-[30rem] w-[30rem] rounded-full bg-cyan-500/10 blur-[110px]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(124,58,237,0.12),transparent_48%)]" />
+        <div className="absolute -top-44 left-[12%] h-[34rem] w-[34rem] rounded-full bg-violet-500/15 blur-[125px]" />
+        <div className="absolute -bottom-56 right-[5%] h-[34rem] w-[34rem] rounded-full bg-cyan-400/10 blur-[130px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(99,102,241,0.16),transparent_48%)]" />
+        <div className="absolute inset-0 opacity-[0.035] [background-image:linear-gradient(rgba(255,255,255,0.7)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.7)_1px,transparent_1px)] [background-size:56px_56px]" />
       </div>
 
-      <section className="relative z-10 w-full max-w-[460px]">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(420px,500px)] lg:gap-16">
+        <section className="relative hidden min-w-0 lg:block">
+          <div className="absolute -left-10 top-12 h-72 w-72 rounded-full bg-cyan-400/10 blur-[90px]" />
+          <div className="relative overflow-hidden rounded-[36px] border border-white/10 bg-[linear-gradient(145deg,rgba(19,27,52,0.96),rgba(10,13,27,0.96)_62%,rgba(29,18,49,0.96))] p-8 shadow-[0_32px_100px_rgba(0,0,0,0.45)] xl:p-10">
+            <div aria-hidden="true" className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-violet-500/15 blur-[70px]" />
+            <div className="relative">
+              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-200/15 bg-cyan-200/[0.07] px-3 py-2 text-[10px] font-bold tracking-[0.16em] text-cyan-100/85">
+                <ShieldCheck size={14} />
+                MEGACLICK · CREATOR STUDIO
+              </div>
+              <h2 className="mt-8 max-w-lg text-4xl font-black leading-[1.12] tracking-tight text-white xl:text-[46px]">
+                {subtitle || t.loginSubtitle}
+              </h2>
+              <p className="mt-4 max-w-md text-sm leading-7 text-slate-300/70">
+                {mode === "signup" ? t.loginSubtitle : t.signupSubtitle}
+              </p>
+
+              <div className="relative mt-12">
+                <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-cyan-300/15 blur-3xl" />
+                <div className="relative rotate-[-1.5deg] rounded-[26px] border border-white/10 bg-[#0a1022]/90 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.5)]">
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-emerald-300 shadow-[0_0_14px_rgba(110,231,183,0.8)]" />
+                      <span className="text-[10px] font-bold tracking-[0.18em] text-white/65">LIVE QUIZ PREVIEW</span>
+                    </div>
+                    <span className="rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1 text-[10px] font-bold text-white/45">01 / 04</span>
+                  </div>
+                  <div className="mt-7 flex items-center gap-3">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-400 to-cyan-300 text-lg font-black text-[#0b1020]">?</div>
+                    <div className="flex-1 space-y-2">
+                      <div className="h-2.5 w-4/5 rounded-full bg-white/75" />
+                      <div className="h-2 w-2/5 rounded-full bg-white/20" />
+                    </div>
+                  </div>
+                  <div className="mt-7 grid grid-cols-2 gap-3">
+                    <div className="flex items-center gap-3 rounded-2xl border border-violet-300/20 bg-violet-400/[0.09] p-3">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-300/20 text-[11px] font-black text-violet-100">A</span>
+                      <span className="h-2 flex-1 rounded-full bg-white/35" />
+                    </div>
+                    <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-3">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/10 text-[11px] font-black text-white/65">B</span>
+                      <span className="h-2 flex-1 rounded-full bg-white/20" />
+                    </div>
+                    <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-3">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/10 text-[11px] font-black text-white/65">C</span>
+                      <span className="h-2 flex-1 rounded-full bg-white/20" />
+                    </div>
+                    <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-3">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/10 text-[11px] font-black text-white/65">D</span>
+                      <span className="h-2 flex-1 rounded-full bg-white/20" />
+                    </div>
+                  </div>
+                </div>
+                <div className="absolute -bottom-6 left-7 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#11192c]/95 px-4 py-3 shadow-xl">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-300/10 text-cyan-200">
+                    <ShieldCheck size={16} />
+                  </div>
+                  <div>
+                    <div className="text-[9px] font-bold tracking-[0.16em] text-white/40">ACCOUNT SPACE</div>
+                    <div className="mt-0.5 text-xs font-bold text-white/90">MEGACLICK STUDIO</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="relative z-10 w-full max-w-[500px] justify-self-center">
         <div className="mb-7 flex justify-center">
           <Link
             href={`/${language}`}
@@ -382,7 +451,7 @@ export default function AuthPanel({
           </Link>
         </div>
 
-        <div className="overflow-hidden rounded-[28px] border border-white/15 bg-[#080910]/75 shadow-[0_24px_90px_rgba(0,0,0,.55)] backdrop-blur-2xl">
+        <div className="overflow-hidden rounded-[30px] border border-white/10 bg-[linear-gradient(155deg,rgba(17,22,39,0.97),rgba(8,10,20,0.98))] shadow-[0_30px_90px_rgba(0,0,0,0.55)] backdrop-blur-2xl sm:rounded-[34px]">
           <div className="h-[3px] w-full bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-400" />
           <div className="p-6 sm:p-9">
             <div className="mb-7 text-center">
@@ -413,7 +482,7 @@ export default function AuthPanel({
               </div>
             ) : (
               <>
-                {mode === "signup" && (
+                {showGoogle && (
                   <label className="mb-6 flex cursor-pointer items-start gap-3 text-xs leading-5 text-white/65">
                     <input
                       type="checkbox"
@@ -435,7 +504,7 @@ export default function AuthPanel({
                     <button
                       type="button"
                       onClick={continueWithGoogle}
-                      disabled={busy}
+                      disabled={busy || captchaBlocked}
                       className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-white/15 bg-white px-4 text-sm font-bold text-[#15151c] shadow-sm transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center rounded-full border border-slate-200 text-xs font-black text-blue-600">G</span>
@@ -512,6 +581,12 @@ export default function AuthPanel({
                     </div>
                   )}
 
+                  {captchaBlocked && (mode === "login" || mode === "signup" || mode === "forgot") && (
+                    <p role="alert" className="rounded-xl border border-amber-300/20 bg-amber-300/[0.06] px-4 py-3 text-xs leading-5 text-amber-100">
+                      {t.configError}
+                    </p>
+                  )}
+
                   {captchaConfigured && (mode === "login" || mode === "signup" || mode === "forgot") && (
                     <div className="rounded-xl border border-white/10 bg-white/[0.025] px-3 py-3">
                       <div className="mb-2 flex items-center justify-center gap-2 text-[11px] text-white/55">
@@ -582,7 +657,8 @@ export default function AuthPanel({
             {t.backToSite}
           </Link>
         </div>
-      </section>
+        </section>
+      </div>
     </main>
   );
 }
