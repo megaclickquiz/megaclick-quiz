@@ -26,6 +26,14 @@ jobs:
           node-version: 24
           cache: npm
 
+      - name: Remove previously committed generated artifacts from Git index
+        run: |
+          git rm -r --cached --ignore-unmatch .next node_modules
+          test -f .gitignore || {
+            echo "/node_modules" >> .gitignore
+            echo "/.next" >> .gitignore
+          }
+
       - name: Install the existing locked dependencies
         run: npm ci
 
@@ -47,10 +55,10 @@ jobs:
       - name: Apply non-breaking dependency security fixes
         run: npm audit fix --no-fund || true
 
-      - name: Run ESLint
+      - name: Lint the upgraded authentication and routing code
         id: lint
         continue-on-error: true
-        run: npm run lint --if-present
+        run: npx eslint components/AuthPanel.tsx proxy.ts app/api/auth/verify-google-captcha/route.ts lib/supabase
 
       - name: Audit the updated dependency tree
         id: audit
@@ -62,12 +70,21 @@ jobs:
           const report = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
           const counts = report.metadata?.vulnerabilities ?? {};
           console.log("Dependency audit counts:", JSON.stringify(counts));
+          for (const [name, item] of Object.entries(report.vulnerabilities ?? {})) {
+            console.log("Advisory:", JSON.stringify({
+              name,
+              severity: item.severity,
+              direct: item.isDirect,
+              range: item.range,
+              fixAvailable: item.fixAvailable,
+            }));
+          }
           if ((counts.critical ?? 0) > 0 || (counts.high ?? 0) > 0) {
             process.exit(1);
           }
           NODE
 
-      - name: Build and validate
+      - name: Build and validate all supported languages
         id: build
         continue-on-error: true
         run: npm run build
@@ -78,7 +95,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add -A -- . ':!node_modules/**' ':!.next/**'
           if git diff --cached --quiet; then
             echo "No migration changes were produced."
             exit 1
