@@ -19,7 +19,7 @@ grant usage on schema megaclick_auth to supabase_auth_admin;
 create or replace function megaclick_auth.block_disposable_email_domains(event jsonb)
 returns jsonb
 language plpgsql
-security definer
+-- SECURITY INVOKER is the default: this hook only inspects its JSON event and needs no elevated database privileges.
 set search_path = ''
 as $function$
 declare
