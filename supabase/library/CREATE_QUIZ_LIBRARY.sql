@@ -79,9 +79,9 @@ as $$
   );
 $$;
 
-revoke all on function private.is_quiz_owner(uuid) from public, anon;
-revoke all on function private.can_read_quiz(uuid) from public, anon;
-revoke all on function private.can_edit_quiz(uuid) from public, anon;
+revoke all on function private.is_quiz_owner(uuid) from public, anon, service_role;
+revoke all on function private.can_read_quiz(uuid) from public, anon, service_role;
+revoke all on function private.can_edit_quiz(uuid) from public, anon, service_role;
 grant execute on function private.is_quiz_owner(uuid) to authenticated;
 grant execute on function private.can_read_quiz(uuid) to authenticated;
 grant execute on function private.can_edit_quiz(uuid) to authenticated;
@@ -133,8 +133,13 @@ create policy "Owners delete quiz shares"
 on public.quiz_shares for delete to authenticated
 using (private.is_quiz_owner(quiz_id));
 
-grant select, insert, update, delete on public.quizzes to authenticated;
-grant select, insert, update, delete on public.quiz_shares to authenticated;
+-- Supabase projects may have permissive legacy default grants. Explicitly
+-- remove anonymous/PUBLIC access instead of relying on project-wide defaults.
+revoke all on table public.quizzes from anon, public;
+revoke all on table public.quiz_shares from anon, public;
+
+grant select, insert, update, delete on public.quizzes to authenticated, service_role;
+grant select, insert, update, delete on public.quiz_shares to authenticated, service_role;
 
 -- Quiz ownership is immutable. Editors can edit content, but cannot take
 -- ownership or move another user's quiz to/from the recycle bin.
@@ -157,7 +162,7 @@ begin
 end;
 $$;
 
-revoke all on function private.protect_quiz_owner_and_trash() from public, anon, authenticated;
+revoke all on function private.protect_quiz_owner_and_trash() from public, anon, authenticated, service_role;
 drop trigger if exists protect_quiz_owner_and_trash on public.quizzes;
 create trigger protect_quiz_owner_and_trash
 before update on public.quizzes
@@ -174,7 +179,7 @@ begin
 end;
 $$;
 
-revoke all on function public.set_quiz_updated_at() from public, anon, authenticated;
+revoke all on function public.set_quiz_updated_at() from public, anon, authenticated, service_role;
 drop trigger if exists set_quiz_updated_at on public.quizzes;
 create trigger set_quiz_updated_at
 before update on public.quizzes
