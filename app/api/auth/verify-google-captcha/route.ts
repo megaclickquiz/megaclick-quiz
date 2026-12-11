@@ -1,39 +1,60 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const NO_STORE = { "Cache-Control": "no-store, max-age=0" };
+const RESPONSE_HEADERS = {
+  "Cache-Control": "no-store, max-age=0",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "no-referrer",
+};
+
+function jsonResponse(
+  body: Record<string, boolean | string>,
+  status: number
+) {
+  return NextResponse.json(body, {
+    status,
+    headers: RESPONSE_HEADERS,
+  });
+}
 
 export async function POST(request: NextRequest) {
   const origin = request.headers.get("origin");
   if (!origin || origin !== request.nextUrl.origin) {
-    return NextResponse.json(
-      { error: "Invalid request origin." },
-      { status: 403, headers: NO_STORE }
-    );
+    return jsonResponse({ error: "Invalid request origin." }, 403);
+  }
+
+  const contentType = request.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase();
+  if (contentType !== "application/json") {
+    return jsonResponse({ error: "Expected an application/json request." }, 415);
+  }
+
+  const contentLength = Number(request.headers.get("content-length") ?? "0");
+  if (Number.isFinite(contentLength) && contentLength > 8192) {
+    return jsonResponse({ error: "Request body is too large." }, 413);
   }
 
   const secret = process.env.TURNSTILE_SECRET_KEY;
   if (!secret) {
-    return NextResponse.json(
-      { error: "Security verification is not configured." },
-      { status: 503, headers: NO_STORE }
-    );
+    return jsonResponse({ error: "Security verification is not configured." }, 503);
   }
 
   let token = "";
   try {
-    const body = (await request.json()) as { token?: unknown };
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).byteLength > 8192) {
+      return jsonResponse({ error: "Request body is too large." }, 413);
+    }
+
+    const body = JSON.parse(rawBody) as { token?: unknown };
     if (typeof body.token === "string" && body.token.length <= 4096) {
       token = body.token.trim();
     }
   } catch {
-    // Treat an invalid or missing request body as a failed challenge.
+    return jsonResponse({ error: "Invalid security verification request." }, 400);
   }
 
   if (!token) {
-    return NextResponse.json(
-      { error: "Security verification is required." },
-      { status: 400, headers: NO_STORE }
-    );
+    return jsonResponse({ error: "Security verification is required." }, 400);
   }
 
   try {
@@ -44,30 +65,34 @@ export async function POST(request: NextRequest) {
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({ secret, response: token }),
         cache: "no-store",
+        signal: AbortSignal.timeout(8000),
       }
     );
 
     if (!response.ok) {
-      return NextResponse.json(
+      return jsonResponse(
         { error: "Security verification is temporarily unavailable." },
-        { status: 502, headers: NO_STORE }
+        502
       );
     }
 
-    const result = (await response.json()) as { success?: boolean; hostname?: string };
+    const result = (await response.json()) as {
+      success?: boolean;
+      hostname?: string;
+    };
 
     if (!result.success || result.hostname !== request.nextUrl.hostname) {
-      return NextResponse.json(
+      return jsonResponse(
         { error: "Security verification failed. Please try again." },
-        { status: 400, headers: NO_STORE }
+        400
       );
     }
 
-    return NextResponse.json({ success: true }, { status: 200, headers: NO_STORE });
+    return jsonResponse({ success: true }, 200);
   } catch {
-    return NextResponse.json(
+    return jsonResponse(
       { error: "Security verification is temporarily unavailable." },
-      { status: 502, headers: NO_STORE }
+      502
     );
   }
 }
