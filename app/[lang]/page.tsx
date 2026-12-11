@@ -21,7 +21,8 @@ export function generateStaticParams() {
   return supportedLanguages.map((lang) => ({ lang }));
 }
 
-export default function Home({ params }: { params: { lang: string } }) {
+export default async function Home(props: { params: Promise<{ lang: string }> }) {
+  const params = await props.params;
   if (!supportedLanguages.includes(params.lang as SupportedLanguage)) {
     notFound();
   }

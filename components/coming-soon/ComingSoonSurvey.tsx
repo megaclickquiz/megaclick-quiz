@@ -9,6 +9,7 @@ import { supabase } from "@/lib/supabase";
 import {
   CONSENT_VERSION,
   getSurveyConsentText,
+  type SupportedLanguage,
 } from "@/lib/privacyConsent";
 import { translations } from "@/lib/translations";
 import { trackEvent } from "@/lib/analytics";
@@ -143,7 +144,7 @@ export default function ComingSoonSurvey({
 }: Props) {
   const consent = getSurveyConsentText(language);
   const consentUi =
-    (translations[language] ?? translations.en).consent;
+    (translations[language as SupportedLanguage] ?? translations.en).consent;
 
   /*
    * The email is intentionally kept in local state here.

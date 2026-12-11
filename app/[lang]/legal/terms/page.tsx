@@ -8,11 +8,12 @@ import { localizedMetadata } from "@/lib/metadata";
 import JsonLd from "@/components/JsonLd";
 import { graphForPage } from "@/lib/structuredData";
 
-export function generateMetadata({
-  params,
-}: {
-  params: { lang: string };
-}): Metadata {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ lang: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   if (!supportedLanguages.includes(params.lang as SupportedLanguage)) return {};
   const language = params.lang as SupportedLanguage;
   const document = legalDocuments[language].terms;
@@ -24,7 +25,8 @@ export function generateMetadata({
   );
 }
 
-export default function Page({ params }: { params: { lang: string } }) {
+export default async function Page(props: { params: Promise<{ lang: string }> }) {
+  const params = await props.params;
   if (!supportedLanguages.includes(params.lang as SupportedLanguage)) {
     notFound();
   }

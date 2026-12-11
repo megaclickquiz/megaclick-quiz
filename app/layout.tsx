@@ -33,12 +33,14 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const requestHeaders = headers();
+export default async function RootLayout(
+  {
+    children,
+  }: {
+    children: React.ReactNode;
+  }
+) {
+  const requestHeaders = await headers();
   const language = requestHeaders.get("x-megaclick-language") || "en";
   const dir = language === "he" || language === "ar" ? "rtl" : "ltr";
 
