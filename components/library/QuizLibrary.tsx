@@ -7,8 +7,8 @@ import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import {
   Search, Plus, LayoutGrid, List, Settings2, Copy, Trash2,
-  Clock3, Sparkles, X, ArrowUpDown, BookOpen, RotateCcw, Archive,
-  ChevronDown, WandSparkles, FolderOpen, LoaderCircle, PartyPopper, Trash, ArrowUpRight,
+  Clock3, X, ArrowUpDown, BookOpen, RotateCcw, Archive,
+  ChevronDown, FolderOpen, LoaderCircle, Trash, ArrowUpRight,
 } from "lucide-react";
 import SignOutButton from "@/components/SignOutButton";
 import { getAuthClient } from "@/lib/supabase/auth-client";
@@ -380,20 +380,19 @@ export default function QuizLibrary({
   const descriptionId = `${dialogId}-description`;
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#080b18] text-white">
-      <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-48 end-[-10rem] h-[38rem] w-[38rem] rounded-full bg-violet-600/[0.16] blur-[145px]" />
-        <div className="absolute top-[38%] start-[-14rem] h-[34rem] w-[34rem] rounded-full bg-cyan-500/[0.10] blur-[140px]" />
-        <div className="absolute bottom-[-18rem] end-[20%] h-[34rem] w-[34rem] rounded-full bg-rose-500/[0.08] blur-[145px]" />
-      </div>
+    <main className="relative min-h-screen overflow-hidden bg-[#0b1220] text-[#edf2f8]">
+      <div
+        className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,rgba(79,108,151,0.14),transparent_58%)]"
+        aria-hidden="true"
+      />
 
       <div className="relative mx-auto max-w-[1480px] px-4 pb-8 pt-5 sm:px-7 lg:px-10">
-        <header className="mb-10 flex items-center justify-between border-b border-white/[0.09] pb-5">
-          <a href={`/${language}`} className="group flex items-center gap-3 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-violet-300">
-            <span className="grid h-11 w-11 place-items-center rounded-[15px] bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-400 shadow-lg shadow-violet-950/50 transition group-hover:rotate-3">
-              <Sparkles size={21} strokeWidth={2.5} />
+        <header className="mb-8 flex items-center justify-between border-b border-[#26364a] pb-5">
+          <a href={`/${language}`} className="group flex items-center gap-3 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#91a8cf]">
+            <span className="grid h-10 w-10 place-items-center rounded-xl border border-[#354a66] bg-[#1a2a40] text-[#a8bddc] transition-colors group-hover:bg-[#223751]">
+              <BookOpen size={19} strokeWidth={1.8} />
             </span>
-            <span className="text-lg font-black tracking-tight">MegaClick <span className="font-medium text-white/35">/ Studio</span></span>
+            <span className="text-lg font-semibold tracking-tight text-[#edf2f8]">MegaClick <span className="font-medium text-[#8292a8]">/ Studio</span></span>
           </a>
 
           <div className="flex items-center gap-2 sm:gap-3">
@@ -403,14 +402,14 @@ export default function QuizLibrary({
                 aria-expanded={settingsOpen}
                 aria-haspopup="dialog"
                 onClick={() => setSettingsOpen((value) => !value)}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.035] px-3 py-2.5 text-sm font-semibold text-slate-300 transition hover:border-white/20 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#30435a] bg-[#142338] px-3 py-2.5 text-sm font-semibold text-[#b8c6d8] transition-colors hover:border-[#4d6789] hover:bg-[#1b2d45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91a8cf]"
               >
                 <Settings2 size={17} />
                 <span className="hidden sm:inline">{t.settings}</span>
                 <ChevronDown size={14} className={settingsOpen ? "rotate-180 transition" : "transition"} />
               </button>
               {settingsOpen && (
-                <div role="dialog" aria-label={t.settings} className="absolute end-0 top-[calc(100%+12px)] z-30 w-[min(300px,calc(100vw-2rem))] rounded-2xl border border-white/10 bg-[#151a2c] p-4 shadow-2xl shadow-black/50">
+                <div role="dialog" aria-label={t.settings} className="absolute end-0 top-[calc(100%+12px)] z-30 w-[min(300px,calc(100vw-2rem))] rounded-2xl border border-white/10 border border-[#354761] bg-[#17263a] p-4 shadow-xl shadow-black/35">
                   <div className="mb-3 flex items-center gap-2">
                     <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-500/25 to-cyan-400/20 text-violet-200"><Settings2 size={17}/></span>
                     <div className="min-w-0">
@@ -427,28 +426,29 @@ export default function QuizLibrary({
           </div>
         </header>
 
-        <section className="relative mb-8 overflow-hidden rounded-[30px] border border-white/[0.09] bg-gradient-to-br from-[#171a35] via-[#11182a] to-[#10252e] p-6 shadow-2xl shadow-black/20 sm:p-9 lg:p-10">
-          <div className="pointer-events-none absolute -end-8 -top-24 h-72 w-72 rounded-full border-[38px] border-fuchsia-400/[0.08]" />
-          <div className="pointer-events-none absolute end-[18%] bottom-[-8rem] h-64 w-64 rounded-full bg-cyan-400/[0.10] blur-3xl" />
-          <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-end">
+        <section className="relative mb-7 overflow-hidden rounded-[22px] border border-[#2b3d53] bg-[#142136] p-6 shadow-lg shadow-black/10 sm:p-8 lg:p-9">
+          <div className="pointer-events-none absolute inset-y-0 end-0 w-1 bg-gradient-to-b from-[#7b8fb8] via-[#657ea8] to-[#4e888b]" />
+          <div className="relative flex flex-col justify-between gap-7 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-300/[0.09] px-3.5 py-1.5 text-[11px] font-extrabold tracking-[0.16em] text-violet-100">
-                <WandSparkles size={13} /> {t.eyebrow.toUpperCase()}
+              <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.08em] text-[#9db1cf]">
+                <BookOpen size={14} strokeWidth={1.8} /> {t.eyebrow}
               </div>
-              <h1 className="text-4xl font-black leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.35rem]">{t.title}</h1>
-              <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">{t.subtitle}</p>
+              <h1 className="text-3xl font-semibold leading-tight tracking-[-0.025em] text-[#f2f5fa] sm:text-4xl lg:text-[2.85rem]">{t.title}</h1>
+              <p className="mt-3 max-w-xl text-sm leading-7 text-[#aab8c9] sm:text-base">{t.subtitle}</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
-              <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.055] px-4 py-3 backdrop-blur">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-amber-300 to-orange-400 text-[#3c1a0b] shadow-lg shadow-orange-950/25"><PartyPopper size={20}/></span>
-                <div><p className="text-xl font-black tabular-nums">{counts.owned + counts.shared}</p><p className="text-[11px] font-medium text-slate-400">{t.all}</p></div>
+              <div className="flex items-center gap-3 rounded-xl border border-[#34475f] bg-[#1a2b42] px-4 py-3">
+                <span className="grid h-10 w-10 place-items-center rounded-lg border border-[#415b7b] bg-[#243a55] text-[#b8c9e1]">
+                  <BookOpen size={19} strokeWidth={1.8}/>
+                </span>
+                <div><p className="text-xl font-semibold tabular-nums text-[#f0f4fa]">{counts.owned + counts.shared}</p><p className="text-[11px] font-medium text-[#98a8bd]">{t.all}</p></div>
               </div>
               <button
                 type="button"
                 onClick={openCreateModal}
-                className="group inline-flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-violet-500 via-fuchsia-500 to-rose-400 px-6 py-4 text-sm font-extrabold text-white shadow-xl shadow-fuchsia-950/35 transition duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#171a35]"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-xl border border-[#7189b3] bg-[#627da8] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#718bb5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c0cee2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#142136]"
               >
-                <span className="grid h-7 w-7 place-items-center rounded-lg bg-white/15 transition group-hover:rotate-90"><Plus size={18}/></span>
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-white/10"><Plus size={17}/></span>
                 {t.create}
               </button>
             </div>
@@ -472,16 +472,16 @@ export default function QuizLibrary({
           </div>
         )}
 
-        <section className="rounded-[28px] border border-white/[0.085] bg-[#101525]/85 p-3 shadow-2xl shadow-black/20 backdrop-blur-xl sm:p-5">
+        <section className="rounded-[22px] border border-[#293a50] bg-[#111d2d] p-3 shadow-lg shadow-black/15 sm:p-5">
           <div className="flex flex-col gap-4 border-b border-white/[0.075] pb-5 xl:flex-row xl:items-center xl:justify-between">
-            <div className="flex flex-wrap gap-1.5 rounded-2xl bg-black/25 p-1.5" role="tablist" aria-label={t.title}>
-              <button type="button" role="tab" aria-selected={tab === "all"} onClick={() => setTab("all")} className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-bold transition sm:px-4 ${tab === "all" ? "bg-gradient-to-r from-violet-500/25 to-fuchsia-500/15 text-white shadow-inner shadow-white/[0.04]" : "text-slate-400 hover:text-white"}`}>
+            <div className="flex flex-wrap gap-1.5 rounded-xl border border-[#293a50] bg-[#0c1726] p-1" role="tablist" aria-label={t.title}>
+              <button type="button" role="tab" aria-selected={tab === "all"} onClick={() => setTab("all")} className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-bold transition sm:px-4 ${tab === "all" ? "border border-[#435a78] bg-[#22344b] text-[#f3f6fb]" : "border border-transparent text-[#96a6ba] hover:bg-[#1a293b] hover:text-[#e8eef6]"}`}>
                 <FolderOpen size={15}/>{t.all}<span className="rounded-md bg-white/[0.08] px-1.5 py-0.5 text-[11px] tabular-nums">{counts.owned + counts.shared}</span>
               </button>
-              <button type="button" role="tab" aria-selected={tab === "shared"} onClick={() => setTab("shared")} className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-bold transition sm:px-4 ${tab === "shared" ? "bg-gradient-to-r from-cyan-400/20 to-blue-500/15 text-white shadow-inner shadow-white/[0.04]" : "text-slate-400 hover:text-white"}`}>
+              <button type="button" role="tab" aria-selected={tab === "shared"} onClick={() => setTab("shared")} className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-bold transition sm:px-4 ${tab === "shared" ? "border border-[#435a78] bg-[#22344b] text-[#f3f6fb]" : "border border-transparent text-[#96a6ba] hover:bg-[#1a293b] hover:text-[#e8eef6]"}`}>
                 <Archive size={15}/>{t.shared}<span className="rounded-md bg-white/[0.08] px-1.5 py-0.5 text-[11px] tabular-nums">{counts.shared}</span>
               </button>
-              <button type="button" role="tab" aria-selected={tab === "trash"} onClick={() => setTab("trash")} className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-bold transition sm:px-4 ${tab === "trash" ? "bg-gradient-to-r from-rose-400/20 to-orange-400/15 text-white shadow-inner shadow-white/[0.04]" : "text-slate-400 hover:text-white"}`}>
+              <button type="button" role="tab" aria-selected={tab === "trash"} onClick={() => setTab("trash")} className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-bold transition sm:px-4 ${tab === "trash" ? "border border-[#435a78] bg-[#22344b] text-[#f3f6fb]" : "border border-transparent text-[#96a6ba] hover:bg-[#1a293b] hover:text-[#e8eef6]"}`}>
                 <Trash size={15}/>{t.trash}<span className="rounded-md bg-white/[0.08] px-1.5 py-0.5 text-[11px] tabular-nums">{counts.trash}</span>
               </button>
             </div>
@@ -516,15 +516,13 @@ export default function QuizLibrary({
           {filtered.length === 0 ? (
             <div className="grid min-h-[360px] place-items-center px-5 py-12 text-center">
               <div className="max-w-md">
-                <div className="relative mx-auto mb-6 grid h-24 w-24 place-items-center rounded-[30px] border border-white/10 bg-gradient-to-br from-violet-500/20 via-fuchsia-400/10 to-cyan-300/15 text-violet-100 shadow-xl shadow-violet-950/20">
-                  <div className="absolute -end-2 -top-2 h-5 w-5 rounded-full border-4 border-[#101525] bg-amber-300"/>
-                  <div className="absolute -bottom-1 -start-2 h-4 w-4 rounded-full border-[3px] border-[#101525] bg-cyan-300"/>
-                  {tab === "trash" ? <Trash size={35}/> : query ? <Search size={35}/> : <Sparkles size={38}/>}
+                <div className="mx-auto mb-6 grid h-20 w-20 place-items-center rounded-2xl border border-[#354a64] bg-[#1b2b41] text-[#a8bdd7]">
+                  {tab === "trash" ? <Trash size={29} strokeWidth={1.7}/> : query ? <Search size={29} strokeWidth={1.7}/> : <BookOpen size={31} strokeWidth={1.7}/>}
                 </div>
                 <h2 className="text-2xl font-extrabold tracking-tight">{tab === "trash" ? t.trashEmptyTitle : query ? t.noResults : t.emptyTitle}</h2>
                 <p className="mt-3 text-sm leading-7 text-slate-400">{tab === "trash" ? t.trashEmptyBody : query ? "" : t.emptyBody}</p>
                 {tab === "all" && !query && (
-                  <button type="button" onClick={openCreateModal} className="mt-7 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 via-fuchsia-500 to-rose-400 px-5 py-3 text-sm font-extrabold shadow-lg shadow-fuchsia-950/25 transition hover:-translate-y-0.5 hover:brightness-110">
+                  <button type="button" onClick={openCreateModal} className="mt-7 inline-flex items-center gap-2 rounded-xl border border-[#7189b3] bg-[#627da8] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#718bb5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8c9e1]">
                     <Plus size={17}/>{t.emptyCreate}
                   </button>
                 )}
@@ -535,13 +533,13 @@ export default function QuizLibrary({
               {filtered.map((quiz, index) => (
                 <article
                   key={quiz.id}
-                  className={`group relative overflow-hidden rounded-[22px] border border-white/[0.085] bg-gradient-to-br from-[#171d30] to-[#111725] p-5 transition duration-200 hover:-translate-y-0.5 hover:border-violet-300/25 hover:shadow-xl hover:shadow-violet-950/15 ${view === "list" ? "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between" : ""}`}
+                  className={`group relative overflow-hidden rounded-[18px] border border-[#2a3b50] bg-[#152236] p-5 transition-colors duration-150 hover:border-[#506887] hover:bg-[#192a40] ${view === "list" ? "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between" : ""}`}
                 >
-                  <div className={`absolute inset-x-0 top-0 h-[2px] ${index % 3 === 0 ? "bg-gradient-to-r from-violet-400 via-fuchsia-400 to-rose-300" : index % 3 === 1 ? "bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400" : "bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400"} opacity-70`} />
+
                   <div className="min-w-0 flex-1">
                     <div className="mb-4 flex items-center justify-between gap-2">
-                      <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ${quiz.status === "published" ? "bg-emerald-400/10 text-emerald-300" : quiz.status === "archived" ? "bg-slate-400/10 text-slate-300" : "bg-amber-300/10 text-amber-200"}`}>
-                        <span className={`h-1.5 w-1.5 rounded-full ${quiz.status === "published" ? "bg-emerald-300" : quiz.status === "archived" ? "bg-slate-400" : "bg-amber-300"}`}/>
+                      <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ${quiz.status === "published" ? "bg-[#1d3b35] text-[#abd7c8]" : quiz.status === "archived" ? "bg-[#293748] text-[#bdc9d8]" : "bg-[#403824] text-[#e1cc91]"}`}>
+                        <span className={`h-1.5 w-1.5 rounded-full ${quiz.status === "published" ? "bg-[#83bfa9]" : quiz.status === "archived" ? "bg-[#91a1b5]" : "bg-[#d6b96e]"}`}/>
                         {quiz.status === "published" ? t.published : quiz.status === "archived" ? t.archived : t.draft}
                       </span>
                       <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${quiz.shared_permission ? "bg-cyan-300/10 text-cyan-200" : "bg-white/[0.06] text-slate-400"}`}>{quiz.shared_permission ? t.sharedBadge : t.owner}</span>
@@ -598,32 +596,28 @@ export default function QuizLibrary({
             aria-modal="true"
             aria-labelledby={titleId}
             aria-describedby={descriptionId}
-            className="relative my-auto w-full max-w-[650px] overflow-hidden rounded-[30px] border border-white/[0.13] bg-[#11172a] shadow-[0_35px_120px_rgba(0,0,0,0.65)]"
+            className="relative my-auto w-full max-w-[620px] overflow-hidden rounded-[24px] border border-[#354761] bg-[#111e30] shadow-[0_28px_90px_rgba(0,0,0,0.55)]"
           >
-            <div className="relative overflow-hidden border-b border-white/[0.08] bg-gradient-to-br from-violet-600/35 via-fuchsia-500/20 to-cyan-400/20 px-6 pb-7 pt-6 sm:px-8 sm:pb-8 sm:pt-7">
-              <div className="pointer-events-none absolute -end-12 -top-24 h-64 w-64 rounded-full border-[34px] border-white/[0.055]"/>
-              <div className="pointer-events-none absolute bottom-[-5rem] start-[35%] h-48 w-48 rounded-full bg-rose-400/[0.16] blur-3xl"/>
+            <div className="relative border-b border-[#2d4057] bg-[#17263a] px-6 pb-6 pt-7 sm:px-8 sm:pb-7 sm:pt-8">
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#7c91bd] via-[#6f88b1] to-[#548c8d]" />
               <div className="relative flex items-start justify-between gap-4">
                 <div className="max-w-[470px]">
-                  <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.09] px-3 py-1.5 text-[10px] font-extrabold tracking-[0.17em] text-white/90">
-                    <Sparkles size={12}/>{t.modalEyebrow.toUpperCase()}
+                  <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.06em] text-[#a9bbd4]">
+                    <BookOpen size={14} strokeWidth={1.8}/>{t.modalEyebrow}
                   </div>
-                  <h2 id={titleId} className="text-2xl font-black leading-tight tracking-tight text-white sm:text-[2rem]">{t.modalTitle}</h2>
-                  <p id={descriptionId} className="mt-2 max-w-md text-sm leading-6 text-slate-200/80">{t.modalBody}</p>
+                  <h2 id={titleId} className="text-2xl font-semibold leading-tight tracking-[-0.02em] text-[#f2f5fa] sm:text-[1.8rem]">{t.modalTitle}</h2>
+                  <p id={descriptionId} className="mt-2 max-w-md text-sm leading-6 text-[#aab9cb]">{t.modalBody}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
                   disabled={busy}
                   aria-label={t.back}
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/[0.08] text-white/80 transition hover:rotate-90 hover:bg-white/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-50"
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#405671] bg-[#20334a] text-[#b8c7da] transition-colors hover:bg-[#2b4059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8c9e1] disabled:opacity-50"
                 ><X size={18}/></button>
               </div>
-              <div className="relative mt-6 flex items-center gap-3">
-                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-amber-300 via-orange-400 to-rose-400 text-[#3b1c12] shadow-xl shadow-orange-950/20"><WandSparkles size={23}/></div>
-                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-cyan-300 to-blue-500 text-[#10213a] shadow-xl shadow-cyan-950/20"><BookOpen size={22}/></div>
-                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-fuchsia-400 to-violet-500 text-white shadow-xl shadow-violet-950/20"><PartyPopper size={22}/></div>
-                <span className="ms-1 text-xs font-semibold text-white/65">{t.modalEyebrow}</span>
+              <div className="relative mt-5 inline-flex items-center gap-2 rounded-lg border border-[#405671] bg-[#20334a] px-3 py-2 text-xs font-medium text-[#c5d2e3]">
+                <BookOpen size={15} strokeWidth={1.8}/>{t.modalEyebrow}
               </div>
             </div>
 
@@ -641,7 +635,7 @@ export default function QuizLibrary({
                   required
                   autoComplete="off"
                   placeholder={t.namePlaceholder}
-                  className="w-full rounded-2xl border border-white/[0.12] bg-[#080e1c] px-4 py-4 text-base font-semibold text-white outline-none transition placeholder:font-normal placeholder:text-slate-600 hover:border-white/20 focus:border-violet-300/70 focus:ring-4 focus:ring-violet-400/[0.10]"
+                  className="w-full rounded-2xl border border-[#35485f] bg-[#0d1828] px-4 py-4 text-base font-semibold text-white outline-none transition placeholder:font-normal placeholder:text-slate-600 hover:border-[#536b89] focus:border-[#8198bc] focus:ring-4 focus:ring-[#7891b8]/[0.12]"
                 />
               </div>
               <div className="mb-6">
@@ -653,7 +647,7 @@ export default function QuizLibrary({
                   maxLength={1000}
                   rows={3}
                   placeholder={t.descriptionPlaceholder}
-                  className="w-full resize-none rounded-2xl border border-white/[0.12] bg-[#080e1c] px-4 py-4 text-sm leading-6 text-white outline-none transition placeholder:text-slate-600 hover:border-white/20 focus:border-cyan-300/70 focus:ring-4 focus:ring-cyan-300/[0.08]"
+                  className="w-full resize-none rounded-2xl border border-[#35485f] bg-[#0d1828] px-4 py-4 text-sm leading-6 text-white outline-none transition placeholder:text-slate-600 hover:border-[#536b89] focus:border-[#789fa3] focus:ring-4 focus:ring-[#548c8d]/[0.12]"
                 />
               </div>
               {error && <p role="alert" className="mb-4 rounded-xl border border-rose-300/20 bg-rose-400/[0.08] px-3 py-2.5 text-sm text-rose-200">{error}</p>}
@@ -662,12 +656,12 @@ export default function QuizLibrary({
                   type="button"
                   onClick={() => setModalOpen(false)}
                   disabled={busy}
-                  className="rounded-xl px-4 py-3 text-sm font-bold text-slate-400 transition hover:bg-white/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 disabled:opacity-50"
+                  className="rounded-xl px-4 py-3 text-sm font-semibold text-[#9eacc0] transition-colors hover:bg-[#1e3046] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91a8cf] disabled:opacity-50"
                 >{t.back}</button>
                 <button
                   type="submit"
                   disabled={!quizTitle.trim() || busy}
-                  className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-violet-500 via-fuchsia-500 to-rose-400 px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-fuchsia-950/30 transition hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#11172a] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-[#7189b3] bg-[#627da8] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#718bb5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d7e1ef] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111e30] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {busy ? <LoaderCircle size={17} className="animate-spin"/> : <Plus size={18}/>}
                   {busy ? t.saving : t.createNow}
