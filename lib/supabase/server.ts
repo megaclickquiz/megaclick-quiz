@@ -11,7 +11,7 @@ export async function createSupabaseServerClient() {
     throw new Error("Supabase environment variables are missing.");
   }
 
-  // Next.js 14.2 exposes cookies() synchronously.
+  // Next.js 16 exposes cookies() asynchronously.
   const cookieStore = await cookies();
 
   return createServerClient(url, key, {
