@@ -1,112 +1,195 @@
-# MegaClick account system — setup checklist
+# MegaClick — הקמת התחברות ואבטחה
 
-This guide is for the new account and application area only. The public homepage, demo, coming-soon pages, existing forms, and existing database tables are not part of this setup.
+המדריך הזה מיועד רק למערכת החשבונות ולאזור האפליקציה החדש. הוא לא דורש לשנות את דף הבית, עמודי השיווק, הדמו או הטפסים הקיימים.
 
-## 1. Supabase project URL and browser key
+## לפני שמתחילים
 
-In Vercel, open the existing MegaClick project and verify that these environment variables are present for the deployment environments you use:
+- הפרויקט שודרג בענף העבודה ל־Next.js 16.5.1 ול־React 19.
+- סריקת התלויות האחרונה עברה עם **0 ממצאי אבטחה** (npm audit), וה־build ובדיקות 20 השפות עברו.
+- PR #2 נשאר Draft ולא מוזג. אין לבצע Merge לפני בדיקה ידנית של Preview.
+- לא בוצעו שינויי Supabase או Production על ידי התהליך הזה.
+- לא להוסיף מפתח סודי לקוד, ל־GitHub או להודעת ChatGPT.
 
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+## 1. משתני סביבה ב־Vercel
 
-The code still accepts the existing `NEXT_PUBLIC_SUPABASE_ANON_KEY` as a backward-compatible fallback. Do not put a Supabase `service_role` or secret key in any `NEXT_PUBLIC_*` variable, in the repository, or in browser code.
+ב־Vercel פותחים את הפרויקט **megaclick-quiz** → Settings → Environment Variables.
 
-The existing project is:
-- Supabase project ref: `ksfiajpjzntlcouomkxb`
-- Project URL: `https://ksfiajpjzntlcouomkxb.supabase.co`
+ודא שקיימים:
 
-## 2. Auth URL configuration
+| שם | סוג | סביבה |
+|---|---|---|
+| NEXT_PUBLIC_SUPABASE_URL | כתובת הפרויקט | Preview + Production |
+| NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY | מפתח ציבורי (מומלץ) | Preview + Production |
+| NEXT_PUBLIC_TURNSTILE_SITE_KEY | מפתח ציבורי של Cloudflare | Preview + Production |
+| TURNSTILE_SECRET_KEY | סוד שרת של Cloudflare | Preview + Production |
 
-In Supabase Dashboard → Authentication → URL Configuration:
+הקוד עדיין תומך ב־NEXT_PUBLIC_SUPABASE_ANON_KEY כחלופה זמנית ל־Publishable Key, אבל עדיף להגדיר את ה־Publishable Key החדש.
 
-- Set the Site URL to the production website URL you intend to use.
-- Add the production auth redirect path: `https://YOUR_DOMAIN/**`
-- Add local development: `http://localhost:3000/**`
-- Add the Vercel preview domain pattern only if you actively use preview deployments. Prefer the narrowest pattern possible.
+**אסור** להוסיף את TURNSTILE_SECRET_KEY, את Google Client Secret או את Supabase service_role/Secret Key תחת משתנה שמתחיל ב־NEXT_PUBLIC_. מפתחות ציבוריים בלבד יכולים להיות כאלה.
 
-The callback path used by the app is `/[language]/auth/callback`, and the password recovery path is `/[language]/reset-password`.
+פרויקט Supabase:
+- Project ref: ksfiajpjzntlcouomkxb
+- Project URL: https://ksfiajpjzntlcouomkxb.supabase.co
 
-## 3. Email/password authentication
+לאחר הוספת משתני הסביבה, יש ליצור Deployment חדש ל־Preview כדי שהמשתנים ייכנסו לתוקף.
 
-In Supabase Dashboard → Authentication → Providers:
+## 2. כתובות חזרה ב־Supabase
 
-- Keep Email enabled.
-- Keep email confirmations enabled. Do not disable confirmation to get around mail-delivery problems.
-- Keep password-based sign-in enabled.
+פותחים Supabase Dashboard → Authentication → URL Configuration.
 
-The app sends users to the quiz library after successful login, and shows a confirmation message after sign-up when email confirmation is required.
+**Site URL** צריך להיות כתובת הבסיס של האתר החי, בלי /he או נתיב אחר. את הדומיין המדויק של Production יש לקחת מ־Vercel → Project → Settings → Domains.
 
-## 4. Google sign-in
+תחת Redirect URLs יש להוסיף:
+- https://YOUR_PRODUCTION_DOMAIN/**
+- http://localhost:3000/** רק אם מתכננים פיתוח מקומי.
+- כתובת ה־Preview הקבועה של ענף העבודה, אם רוצים לבדוק התחברות מתוך Preview:
+  https://megaclick-quiz-git-feature-auth-foundation-megaclickquiz1.vercel.app/**
 
-In Google Cloud Console:
+אל תוסיף wildcard רחב לכל vercel.app. יש לאפשר רק כתובות שנדרשות בפועל.
 
-1. Create or select a Google Cloud project.
-2. Configure the OAuth consent screen.
-3. Create an OAuth Client ID of type **Web application**.
-4. Copy the exact callback URL shown in the Supabase Google provider setup and add it as an **Authorized redirect URI** in Google Cloud.
-5. In Supabase Dashboard → Authentication → Providers → Google, enable Google and paste the Client ID and Client Secret.
+המערכת משתמשת בנתיבים:
+- callback של אימות/Google: /[language]/auth/callback
+- איפוס סיסמה: /[language]/reset-password
 
-For this Supabase project, the callback URL should be:
-`https://ksfiajpjzntlcouomkxb.supabase.co/auth/v1/callback`
+Supabase בודק שכתובת redirectTo נמצאת ברשימת ה־Redirect URLs המורשים. ראה [Supabase Redirect URLs](https://supabase.com/docs/guides/auth/redirect-urls).
 
-Keep the Google Client Secret in the Supabase dashboard only. Never add it to GitHub or a `NEXT_PUBLIC_*` environment variable.
+## 3. Google OAuth
 
-## 5. Cloudflare Turnstile CAPTCHA
+### יצירת המפתח ב־Google
 
-The account screens support Turnstile when a site key is configured. Email/password and password-reset requests pass the token to Supabase Auth. The Google OAuth button uses a server-side verification route first because Supabase's OAuth redirect call does not accept a CAPTCHA token.
+1. פותחים [Google Cloud Console](https://console.cloud.google.com/).
+2. בוחרים פרויקט קיים או יוצרים פרויקט חדש.
+3. נכנסים ל־Google Auth Platform ומגדירים את מסך ההסכמה (OAuth consent screen). לשימוש ציבורי, יש להשלים את פרטי האפליקציה ופרטי יצירת קשר. בזמן בדיקות אפשר להשאיר את האפליקציה במצב Testing ולהוסיף את כתובות הבדיקה כ־Test users; לפני השקה ציבורית ייתכן שיידרש מעבר ל־Production ואימות Google.
+4. ב־Clients יוצרים OAuth Client ID מסוג **Web application**.
+5. תחת **Authorized JavaScript origins** מוסיפים את כתובת האתר הראשית, לדוגמה https://YOUR_PRODUCTION_DOMAIN. אם בודקים Preview, מוסיפים גם את origin המדויק של Preview. בפיתוח מקומי אפשר להוסיף http://localhost:3000.
+6. תחת **Authorized redirect URIs** מוסיפים את כתובת ה־callback של Supabase, בדיוק כך:
 
-1. In Cloudflare Dashboard → Turnstile, create a widget.
-2. Add your production hostname and `localhost` to its allowed hostnames. Add the Vercel preview hostname(s) only if you plan to test preview deployments.
-3. Copy the **Site Key** and **Secret Key**.
-4. In Vercel, set both:
-   - `NEXT_PUBLIC_TURNSTILE_SITE_KEY` — public Site Key used by the browser widget.
-   - `TURNSTILE_SECRET_KEY` — Secret Key used only by the server-side Google OAuth verification route.
-5. In Supabase Dashboard → Authentication → Bot and Abuse Protection, enable CAPTCHA, select **Cloudflare Turnstile**, and paste the **same Secret Key**.
+    https://ksfiajpjzntlcouomkxb.supabase.co/auth/v1/callback
 
-Never place the Turnstile Secret Key in a `NEXT_PUBLIC_*` variable, commit it to GitHub, or send it in chat.
+### חיבור ל־Supabase
 
-Until both Vercel keys and the Supabase CAPTCHA secret are configured, leave the Supabase CAPTCHA toggle disabled. Otherwise email Auth requests will be rejected because the app cannot provide a valid challenge token.
+1. מעתיקים מ־Google את **Client ID** ואת **Client Secret**.
+2. פותחים Supabase Dashboard → Authentication → Providers → Google.
+3. מפעילים Google ומדביקים שם את שני הערכים.
+4. שומרים.
 
-## 6. Block disposable email domains
+ה־Client Secret נשאר ב־Supabase בלבד. לא מוסיפים אותו ל־Vercel ולא לקוד. ה־Google OAuth באפליקציה משתמש ב־Supabase PKCE flow וב־callback המקומי של MegaClick. ראה [Supabase Google sign-in](https://supabase.com/docs/guides/auth/social-sign-in/auth-google).
 
-The additive SQL setup is in:
+## 4. CAPTCHA — Cloudflare Turnstile
 
-`supabase/auth/INSTALL_DISPOSABLE_EMAIL_HOOK.sql`
+השתמש ב־[Cloudflare Turnstile](https://dash.cloudflare.com/) — יש לו Free plan שמתאים גם לרוב אפליקציות ה־Production. נכון לעכשיו התוכנית החינמית כוללת עד 20 widgets, אתגרי אימות ללא הגבלת כמות ועד 10 hostnames לכל widget. [מקור: Cloudflare Plans](https://developers.cloudflare.com/turnstile/plans/).
 
-After reviewing it, run it once in Supabase Dashboard → SQL Editor. It creates one dedicated schema and one Auth Hook function. It does not alter or delete existing public tables or functions.
+### יצירת Widget
 
-Then open Supabase Dashboard → Authentication → Hooks, enable **Before User Created**, and configure this Postgres function:
+1. נכנסים ל־Cloudflare Dashboard → Turnstile → Add widget.
+2. נותנים שם, למשל MegaClick Auth.
+3. בוחרים Managed challenge (ברירת המחדל המומלצת לרוב המקרים).
+4. מוסיפים את ה־hostnames המדויקים:
+   - דומיין Production.
+   - כתובת Preview הקבועה של הענף.
+   - localhost רק אם בודקים מקומית.
+5. שומרים ומעתיקים את **Site Key** ואת **Secret Key**.
 
-`pg-functions://postgres/megaclick_auth/block_disposable_email_domains`
+### איפה מכניסים את המפתחות
 
-The function must be executable by `supabase_auth_admin`; the SQL script grants only the required schema usage and function execution to that role.
+ב־Vercel → Settings → Environment Variables:
+- NEXT_PUBLIC_TURNSTILE_SITE_KEY = Site Key.
+- TURNSTILE_SECRET_KEY = Secret Key.
 
-The included list covers common temporary-email providers. No static blocklist can catch every disposable domain, so it should be maintained as abuse patterns change. The hook runs before a new account is created, including new accounts created through social sign-in.
+בחר Preview + Production עבור שניהם. ה־Secret Key נשאר בצד השרת בלבד.
 
-## 7. Email delivery for confirmation and password reset
+### הפעלה ב־Supabase
 
-Supabase's built-in email sender is for testing only: it currently sends at most 2 messages per hour and only to pre-authorized project-team addresses. It is not suitable for public registration.
+אחרי ששני המפתחות כבר מוגדרים ב־Vercel:
+1. פותחים Supabase → Authentication → Bot and Abuse Protection.
+2. מפעילים Enable CAPTCHA protection.
+3. בוחרים Cloudflare Turnstile.
+4. מדביקים את אותו **Secret Key** של ה־Widget.
+5. שומרים.
 
-A free starting option is Resend Free: currently 3,000 emails/month with a 100-email/day limit. Brevo Free is another option with 300 emails/day, but adds Brevo branding to free-plan emails. Check each provider's current terms before activating it.
+הקוד מעביר CAPTCHA token ל־Supabase בבקשות הרשמה, התחברות באימייל/סיסמה, שליחה חוזרת של אימות ואיפוס סיסמה. בכפתור Google מתבצע אימות Turnstile בצד השרת לפני תחילת OAuth, בנוסף ל־Before User Created hook.
 
-After selecting a provider:
+**חשוב:** ב־Preview וב־Production הדף ייחשב סביבת Production מבחינת Next.js. עד שה־Site Key מוגדר, המסכים חוסמים פעולות התחברות/הרשמה ולא מאפשרים לעקוף CAPTCHA. לכן יש להגדיר את מפתחות Preview לפני בדיקת זרימות ההתחברות.
 
-1. Verify a sending domain you control and publish the SPF/DKIM records the provider supplies.
-2. Copy the SMTP host, port, username, and SMTP password from that provider.
-3. Enter those values in Supabase Dashboard → Authentication → SMTP Settings.
-4. Set a sender address on the verified domain, such as `no-reply@YOUR_DOMAIN`.
-5. Send a test signup and password-reset email before opening registration to the public.
+אל תפעיל את CAPTCHA ב־Supabase לפני שהמפתח הציבורי והסודי מוגדרים ב־Vercel והמפתח הסודי תואם. אחרת Supabase ידחה את בקשות האימות. ראה [Supabase CAPTCHA](https://supabase.com/docs/guides/auth/auth-captcha).
 
-Do not add a payment method or enable paid overages. Keep the provider on its free plan and stop sending when its free quota is reached.
+## 5. חסימת כתובות אימייל זמניות
 
-## 8. Final checks before public launch
+ההגנה מבוצעת ב־Supabase Auth לפני יצירת משתמש חדש, ולא רק בבדיקת JavaScript בדפדפן.
 
-- Verify sign-up, email confirmation, sign-in, Google sign-in, sign-out, and password reset.
-- Verify that an unauthenticated visitor cannot open `/[language]/library`.
-- Verify Hebrew and Arabic right-to-left rendering and a sample from each language family.
-- Check the 20 supported language routes.
-- Confirm CAPTCHA and disposable-domain rejection in Supabase itself, not just in the browser.
-- Review the email templates and sender identity.
-- Only after the account flow is verified should links be added from the existing homepage.
+קובץ ה־SQL:
+**supabase/auth/INSTALL_DISPOSABLE_EMAIL_HOOK.sql**
 
-No settings or database changes are performed by this document. They are manual deployment tasks.
+הפעולות שלך:
+1. פותחים Supabase Dashboard → SQL Editor.
+2. פותחים את קובץ ה־SQL מתוך PR #2, קוראים אותו ומוודאים שהקובץ מכיל רק יצירה של schema/function ייעודיים.
+3. מריצים את הקובץ פעם אחת.
+4. פותחים Supabase Dashboard → Authentication → Hooks.
+5. מפעילים **Before User Created** ומגדירים Postgres function:
+
+    pg-functions://postgres/megaclick_auth/block_disposable_email_domains
+
+6. שומרים ומוודאים שה־Hook מופיע כפעיל.
+
+הסקריפט:
+- יוצר schema ייעודי megaclick_auth ופונקציה אחת.
+- מעניק ל־supabase_auth_admin רק את הרשאות השימוש/ההרצה הנדרשות.
+- לא מוחק, לא משנה ולא מחליף טבלאות או פונקציות קיימות ב־public.
+- חוסם רשימה של ספקי אימייל זמני מוכרים.
+
+ה־Hook של Supabase פועל לפני יצירת משתמש חדש ומאפשר לדחות הרשמה לפי כתובת האימייל; הוא זמין גם בתוכנית Free. [מקור: Before User Created Hook](https://supabase.com/docs/guides/auth/auth-hooks/before-user-created-hook).
+
+רשימת חסימה סטטית לא יכולה לזהות כל ספק זמני בעולם. ייתכן שספק חדש יעבור או שדומיין לגיטימי ייחסם בטעות. יש לתחזק את הרשימה ולבדוק את תוצאותיה. משתמשים קיימים לא נמחקים ולא מושפעים מהרצת ה־Hook.
+
+## 6. שליחת מיילים — SMTP
+
+שרת המייל המובנה של Supabase מיועד לבדיקות: הוא שולח רק לכתובות של חברי הצוות בפרויקט ומוגבל כרגע ל־2 הודעות בשעה. שדרוג Supabase plan לא מעלה את המגבלה הזו; Custom SMTP זמין גם בתוכנית Free. [מקור: Supabase SMTP](https://supabase.com/docs/guides/auth/auth-smtp).
+
+אפשר להתחיל עם ספק חינמי אחד:
+- **Resend Free** — $0, עד 3,000 הודעות בחודש ועד 100 ביום. [מחירון Resend](https://resend.com/pricing).
+- **Brevo Free** — $0, עד 300 הודעות ביום. [מגבלות Brevo Free](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan).
+
+התחל עם Resend Free אם מכסת 100 הודעות ביום מספיקה. אין צורך להוסיף אמצעי תשלום או להפעיל overages. אם המכסה נגמרת, עוצרים ושוקלים את האפשרות החינמית השנייה — לא עוברים אוטומטית לתוכנית בתשלום.
+
+### חיבור SMTP
+
+1. פותחים חשבון בספק שבחרת ונשארים בתוכנית Free.
+2. מאמתים דומיין שליחה שבבעלותך (לא דומיין של Vercel). הספק יספק רשומות DNS מסוג SPF ו־DKIM; מוסיפים אותן אצל ספק ה־DNS של הדומיין.
+3. לאחר שהדומיין אומת, יוצרים SMTP credentials בספק.
+4. מעתיקים את פרטי SMTP מתוך הספק: Host, Port, Username ו־SMTP Password.
+5. פותחים Supabase Dashboard → Authentication → SMTP Settings.
+6. מפעילים Custom SMTP ומדביקים את פרטי ה־SMTP.
+7. מגדירים Sender name, למשל MegaClick, וכתובת שולח בדומיין שאומת, למשל no-reply@YOUR_DOMAIN.
+8. שומרים ושולחים בדיקת הרשמה ואיפוס סיסמה לכתובת אמיתית שבבעלותך.
+
+אל תשתמש בסיסמת החשבון הרגילה של ספק המייל; יש להשתמש ב־SMTP credential ייעודי. לעולם אל תשלח את הסיסמה הזו בצ'אט.
+
+לאחר הגדרת Custom SMTP ניתן לבדוק את מגבלת שליחת המיילים תחת Supabase → Authentication → Rate Limits. השאר אותה נמוכה ומתאימה לצורך; אין סיבה להגדיל מכסות לפני שיש צורך.
+
+## 7. בדיקות לפני פתיחת ההרשמה
+
+יש לבצע את כל הבדיקות תחילה ב־Vercel Preview ולא באתר החי:
+
+1. הרשמה עם כתובת אימייל רגילה: מתקבל מייל אימות, הקישור מחזיר ל־MegaClick והמשתמש מגיע לספרייה.
+2. הרשמה עם דומיין זמני מוכר: Supabase דוחה אותה לפני יצירת משתמש.
+3. התחברות רגילה עם אימייל וסיסמה.
+4. שליחת מייל אימות מחדש.
+5. איפוס סיסמה וקביעת סיסמה חדשה.
+6. Google OAuth: גם כניסה לחשבון קיים וגם הרשמה של משתמש חדש; בשני המקרים יש לאשר תנאים ומדיניות פרטיות.
+7. כניסה ל־/[language]/library ללא התחברות: מופנית למסך הכניסה.
+8. התנתקות: המשתמש מאבד גישה לאזור המוגן.
+9. בדיקת עברית וערבית RTL ובדיקת שאר השפות.
+
+## 8. הערה חשובה על הסכמה לתנאים
+
+מסך ההרשמה דורש סימון של תנאי השימוש ומדיניות הפרטיות, כולל לפני יצירת חשבון דרך Google. בשלב הנוכחי הסימון הוא **תנאי להמשך בצד הממשק בלבד**; אין עדיין טבלת audit שמאחסנת באופן עמיד מי אישר, מתי ואיזו גרסת מסמכים אושרה. אם נדרש תיעוד משפטי/רגולטורי של ההסכמה, צריך לתכנן ולהוסיף טבלת הסכמות נפרדת עם RLS ומדיניות שמירה לפני השקה ציבורית. לא נוצרה טבלה כזו במסגרת השלב הזה.
+
+## 9. מה לא לעשות
+
+- לא להריץ את supabase/MEGACLICK_FINAL.sql הישן — הוא עלול למחוק טבלאות קיימות.
+- לא להכניס service_role, Google Client Secret או Turnstile Secret ל־GitHub או למשתני NEXT_PUBLIC_.
+- לא לכבות אימות מייל כדי לעקוף בעיית SMTP.
+- לא למזג את PR #2 ולא להוסיף קישורים באתר הציבורי לפני בדיקת Preview מלאה ואישור נפרד.
+- לא לשדרג שום ספק לתוכנית בתשלום ולא להפעיל חיובים אוטומטיים.
+
+המסמך הזה הוא מדריך בלבד. הוא לא משנה הגדרות Supabase, לא משנה את בסיס הנתונים ולא מבצע פריסה ל־Production.
