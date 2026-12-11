@@ -251,7 +251,7 @@ export default function QuizLibrary({
     setModalOpen(true);
   }
 
-  async function createQuiz(event: React.FormEvent<HTMLFormElement>) {
+  async function createQuiz(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const cleanTitle = quizTitle.trim();
     const cleanDescription = description.trim();
