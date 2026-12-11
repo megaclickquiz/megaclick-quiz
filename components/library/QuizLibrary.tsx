@@ -85,6 +85,7 @@ export default function QuizLibrary({
   const titleInputRef = useRef<HTMLInputElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<HTMLDivElement>(null);
+  const modalOpenerRef = useRef<HTMLElement | null>(null);
 
   const all = useMemo(
     () => [...owned, ...shared.filter((item) => !owned.some((own) => own.id === item.id))],
@@ -315,6 +316,15 @@ export default function QuizLibrary({
   }, [modalOpen, busy]);
 
   useEffect(() => {
+    if (modalOpen) return;
+    const opener = modalOpenerRef.current;
+    if (opener) {
+      opener.focus();
+      modalOpenerRef.current = null;
+    }
+  }, [modalOpen]);
+
+  useEffect(() => {
     if (!settingsOpen) return;
     const client = getAuthClient();
     void client.auth.getUser().then(({ data }) => setAccountEmail(data.user?.email ?? ""));
@@ -326,6 +336,7 @@ export default function QuizLibrary({
   }, [settingsOpen]);
 
   function openCreateModal() {
+    modalOpenerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setError("");
     setNotice("");
     setQuizTitle("");
@@ -502,7 +513,7 @@ export default function QuizLibrary({
                     </div>
                   </div>
                   <p className="mb-4 text-xs leading-5 text-[#a8b7c9]">{t.settingsSoon}</p>
-                  <SignOutButton language={language} className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 px-3 py-2.5 text-sm font-semibold text-white/80 transition hover:bg-white/5" />
+                  <SignOutButton language={language} className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#3a4e67] px-3 py-2.5 text-sm font-semibold text-[#d2dce9] transition-colors hover:bg-[#20344b] sm:hidden" />
                 </div>
               )}
             </div>
@@ -544,7 +555,7 @@ export default function QuizLibrary({
             <h2 className="font-bold text-[#e2ce9a]">{t.setupTitle}</h2>
             <p className="mt-1 text-sm leading-6 text-[#c8b98d]">{t.setupBody}</p>
             <a className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-amber-100 underline underline-offset-4" href="https://github.com/megaclickquiz/megaclick-quiz/blob/feature/quiz-library/supabase/library/CREATE_QUIZ_LIBRARY.sql" target="_blank" rel="noreferrer">
-              Open SQL setup <ArrowUpRight size={14}/>
+              {t.setupTitle} <ArrowUpRight size={14}/>
             </a>
           </div>
         )}
@@ -618,7 +629,7 @@ export default function QuizLibrary({
             </div>
           ) : (
             <div className={view === "grid" ? "grid gap-4 pt-5 sm:grid-cols-2 xl:grid-cols-3" : "flex flex-col gap-3 pt-5"}>
-              {filtered.map((quiz, index) => (
+              {filtered.map((quiz) => (
                 <article
                   key={quiz.id}
                   className={`group relative overflow-hidden rounded-[18px] border border-[#2a3b50] bg-[#152236] p-5 transition-colors duration-150 hover:border-[#506887] hover:bg-[#192a40] ${view === "list" ? "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between" : ""}`}
@@ -675,7 +686,7 @@ export default function QuizLibrary({
 
       {modalOpen && (
         <div
-          className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-[#030510]/80 p-3 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-[#070d17]/80 p-3 backdrop-blur-sm sm:p-6"
           onMouseDown={(event) => { if (event.target === event.currentTarget && !busy) setModalOpen(false); }}
         >
           <section
