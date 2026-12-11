@@ -409,15 +409,15 @@ export default function QuizLibrary({
                 <ChevronDown size={14} className={settingsOpen ? "rotate-180 transition" : "transition"} />
               </button>
               {settingsOpen && (
-                <div role="dialog" aria-label={t.settings} className="absolute end-0 top-[calc(100%+12px)] z-30 w-[min(300px,calc(100vw-2rem))] rounded-2xl border border-white/10 border border-[#354761] bg-[#17263a] p-4 shadow-xl shadow-black/35">
+                <div role="dialog" aria-label={t.settings} className="absolute end-0 top-[calc(100%+12px)] z-30 w-[min(300px,calc(100vw-2rem))] rounded-2xl border border-[#354761] bg-[#17263a] p-4 shadow-xl shadow-black/35">
                   <div className="mb-3 flex items-center gap-2">
-                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-500/25 to-cyan-400/20 text-violet-200"><Settings2 size={17}/></span>
+                    <span className="grid h-9 w-9 place-items-center rounded-xl border border-[#3b516e] bg-[#20344b] text-[#afc1db]"><Settings2 size={17}/></span>
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-white">{t.settings}</p>
-                      <p className="truncate text-xs text-slate-400">{accountEmail}</p>
+                      <p className="text-sm font-semibold text-[#edf2f8]">{t.settings}</p>
+                      <p className="truncate text-xs text-[#9eacc0]">{accountEmail}</p>
                     </div>
                   </div>
-                  <p className="mb-4 text-xs leading-5 text-slate-400">{t.settingsSoon}</p>
+                  <p className="mb-4 text-xs leading-5 text-[#a8b7c9]">{t.settingsSoon}</p>
                   <SignOutButton language={language} className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 px-3 py-2.5 text-sm font-semibold text-white/80 transition hover:bg-white/5" />
                 </div>
               )}
@@ -456,9 +456,9 @@ export default function QuizLibrary({
         </section>
 
         {setupRequired && (
-          <div role="alert" className="mb-6 rounded-2xl border border-amber-300/25 bg-amber-300/[0.08] p-5">
-            <h2 className="font-bold text-amber-100">{t.setupTitle}</h2>
-            <p className="mt-1 text-sm leading-6 text-amber-100/70">{t.setupBody}</p>
+          <div role="alert" className="mb-6 rounded-2xl border border-amber-300/25 bg-[#3a3325] p-5">
+            <h2 className="font-bold text-[#e2ce9a]">{t.setupTitle}</h2>
+            <p className="mt-1 text-sm leading-6 text-[#c8b98d]">{t.setupBody}</p>
             <a className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-amber-100 underline underline-offset-4" href="https://github.com/megaclickquiz/megaclick-quiz/blob/feature/quiz-library/supabase/library/CREATE_QUIZ_LIBRARY.sql" target="_blank" rel="noreferrer">
               Open SQL setup <ArrowUpRight size={14}/>
             </a>
@@ -466,7 +466,7 @@ export default function QuizLibrary({
         )}
 
         {(notice || error) && (
-          <div className={`mb-5 flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm ${error ? "border-rose-300/20 bg-rose-400/[0.08] text-rose-100" : "border-emerald-300/20 bg-emerald-400/[0.08] text-emerald-100"}`}>
+          <div className={`mb-5 flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm ${error ? "border-rose-300/20 bg-[#3b2630] text-[#e4b6bd]" : "border-emerald-300/20 bg-[#203b36] text-[#b7dacc]"}`}>
             <p role={error ? "alert" : "status"}>{error || notice}</p>
             <button type="button" aria-label="Dismiss" onClick={() => { setError(""); setNotice(""); }} className="rounded-lg p-1 opacity-70 hover:bg-white/10 hover:opacity-100"><X size={15}/></button>
           </div>
@@ -488,27 +488,27 @@ export default function QuizLibrary({
 
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <label className="relative min-w-0 flex-1 sm:w-64">
-                <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 text-slate-500" size={17}/>
+                <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 text-[#8495aa]" size={17}/>
                 <input
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder={t.search}
                   aria-label={t.search}
-                  className="w-full rounded-xl border border-white/10 bg-black/25 py-3 pe-3 ps-10 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-violet-300/60 focus:ring-2 focus:ring-violet-400/10"
+                  className="w-full rounded-xl border border-[#30435a] bg-[#0c1726] py-3 pe-3 ps-10 text-sm text-[#edf2f8] outline-none transition placeholder:text-[#718198] focus:border-[#8198bc] focus:ring-2 focus:ring-[#7891b8]/[0.12]"
                 />
               </label>
               <label className="relative">
-                <ArrowUpDown className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-slate-500" size={15}/>
-                <select value={sort} onChange={(event) => setSort(event.target.value)} aria-label={t.nameSort} className="w-full appearance-none rounded-xl border border-white/10 bg-[#101525] py-3 pe-9 ps-9 text-sm text-slate-300 outline-none transition focus:border-violet-300/60 sm:min-w-[170px]">
+                <ArrowUpDown className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-[#8495aa]" size={15}/>
+                <select value={sort} onChange={(event) => setSort(event.target.value)} aria-label={t.nameSort} className="w-full appearance-none rounded-xl border border-[#30435a] bg-[#0c1726] py-3 pe-9 ps-9 text-sm text-[#c3cede] outline-none transition focus:border-[#8198bc] sm:min-w-[170px]">
                   <option value="recent">{t.recent}</option>
                   <option value="oldest">{t.oldest}</option>
                   <option value="name">{t.nameSort}</option>
                 </select>
-                <ChevronDown className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-slate-500" size={14}/>
+                <ChevronDown className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-[#8495aa]" size={14}/>
               </label>
-              <div className="flex items-center rounded-xl border border-white/10 bg-black/25 p-1" aria-label={t.cards}>
-                <button type="button" aria-label={t.cards} aria-pressed={view === "grid"} onClick={() => setView("grid")} className={`rounded-lg p-2.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 ${view === "grid" ? "bg-white/[0.12] text-white shadow" : "text-slate-500 hover:text-white"}`}><LayoutGrid size={17}/></button>
-                <button type="button" aria-label={t.list} aria-pressed={view === "list"} onClick={() => setView("list")} className={`rounded-lg p-2.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 ${view === "list" ? "bg-white/[0.12] text-white shadow" : "text-slate-500 hover:text-white"}`}><List size={17}/></button>
+              <div className="flex items-center rounded-xl border border-[#30435a] bg-[#0c1726] p-1" aria-label={t.cards}>
+                <button type="button" aria-label={t.cards} aria-pressed={view === "grid"} onClick={() => setView("grid")} className={`rounded-lg p-2.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91a8cf] ${view === "grid" ? "bg-[#2a405b] text-white" : "text-[#8fa0b5] hover:text-white"}`}><LayoutGrid size={17}/></button>
+                <button type="button" aria-label={t.list} aria-pressed={view === "list"} onClick={() => setView("list")} className={`rounded-lg p-2.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91a8cf] ${view === "list" ? "bg-[#2a405b] text-white" : "text-[#8fa0b5] hover:text-white"}`}><List size={17}/></button>
               </div>
             </div>
           </div>
@@ -542,25 +542,25 @@ export default function QuizLibrary({
                         <span className={`h-1.5 w-1.5 rounded-full ${quiz.status === "published" ? "bg-[#83bfa9]" : quiz.status === "archived" ? "bg-[#91a1b5]" : "bg-[#d6b96e]"}`}/>
                         {quiz.status === "published" ? t.published : quiz.status === "archived" ? t.archived : t.draft}
                       </span>
-                      <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${quiz.shared_permission ? "bg-cyan-300/10 text-cyan-200" : "bg-white/[0.06] text-slate-400"}`}>{quiz.shared_permission ? t.sharedBadge : t.owner}</span>
+                      <span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${quiz.shared_permission ? "bg-[#203944] text-[#9dc6c4]" : "bg-[#223147] text-[#a9b7c9]"}`}>{quiz.shared_permission ? t.sharedBadge : t.owner}</span>
                     </div>
-                    <h3 className="truncate text-lg font-extrabold tracking-tight text-white">{quiz.title}</h3>
-                    <p className="mt-2 line-clamp-2 min-h-10 text-sm leading-5 text-slate-400">{quiz.description || "—"}</p>
-                    <div className="mt-5 flex items-center gap-2 text-xs text-slate-500">
+                    <h3 className="truncate text-lg font-semibold tracking-tight text-[#edf2f8]">{quiz.title}</h3>
+                    <p className="mt-2 line-clamp-2 min-h-10 text-sm leading-5 text-[#a5b4c6]">{quiz.description || "—"}</p>
+                    <div className="mt-5 flex items-center gap-2 text-xs text-[#8394aa]">
                       <Clock3 size={13}/>
                       <span>{t.updated} · {new Date(quiz.updated_at).toLocaleDateString(language)}</span>
                     </div>
                   </div>
 
-                  <div className={`mt-5 flex flex-wrap items-center gap-2 border-t border-white/[0.07] pt-4 sm:mt-4 sm:border-0 sm:pt-0 ${view === "list" ? "sm:justify-end" : ""}`}>
+                  <div className={`mt-5 flex flex-wrap items-center gap-2 border-t border-[#2a3b50] pt-4 sm:mt-4 sm:border-0 sm:pt-0 ${view === "list" ? "sm:justify-end" : ""}`}>
                     {tab === "trash" ? (
                       <>
-                        <button type="button" onClick={() => void restoreQuiz(quiz)} className="inline-flex items-center gap-2 rounded-xl border border-emerald-300/15 bg-emerald-300/[0.08] px-3.5 py-2.5 text-xs font-bold text-emerald-200 transition hover:bg-emerald-300/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"><RotateCcw size={14}/>{t.restore}</button>
+                        <button type="button" onClick={() => void restoreQuiz(quiz)} className="inline-flex items-center gap-2 rounded-xl border border-[#416b61] bg-[#203b36] px-3.5 py-2.5 text-xs font-semibold text-[#b7dacc] transition-colors hover:bg-[#294a42] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"><RotateCcw size={14}/>{t.restore}</button>
                         <button type="button" title={t.deleteForever} onClick={() => void deleteForever(quiz)} className="rounded-xl p-2.5 text-slate-500 transition hover:bg-rose-400/10 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"><Trash2 size={16}/></button>
                       </>
                     ) : (
                       <>
-                        <button type="button" onClick={() => void duplicateQuiz(quiz)} className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.045] px-3.5 py-2.5 text-xs font-bold text-slate-200 transition hover:border-violet-300/25 hover:bg-violet-400/[0.09] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"><Copy size={14}/>{t.duplicate}</button>
+                        <button type="button" onClick={() => void duplicateQuiz(quiz)} className="inline-flex items-center gap-2 rounded-xl border border-[#3a4e67] bg-[#1b2c42] px-3.5 py-2.5 text-xs font-semibold text-[#c3cede] transition-colors hover:border-[#617a9d] hover:bg-[#233851] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91a8cf]"><Copy size={14}/>{t.duplicate}</button>
                         {!quiz.shared_permission && <button type="button" title={t.moveTrash} onClick={() => void moveToTrash(quiz)} className="rounded-xl p-2.5 text-slate-500 transition hover:bg-rose-400/10 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"><Trash2 size={16}/></button>}
                       </>
                     )}
@@ -579,9 +579,9 @@ export default function QuizLibrary({
           </div>
         </section>
 
-        <footer className="flex flex-col items-center justify-between gap-2 px-2 py-7 text-xs text-slate-600 sm:flex-row">
+        <footer className="flex flex-col items-center justify-between gap-2 px-2 py-7 text-xs text-[#75869c] sm:flex-row">
           <span>© {new Date().getFullYear()} MegaClick Quiz</span>
-          <span className="inline-flex items-center gap-1.5">Made for creators <Sparkles size={12} className="text-fuchsia-300"/></span>
+          <span className="inline-flex items-center gap-1.5 text-[#8198bc]"><BookOpen size={12}/> Creator Studio</span>
         </footer>
       </div>
 
@@ -616,14 +616,11 @@ export default function QuizLibrary({
                   className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#405671] bg-[#20334a] text-[#b8c7da] transition-colors hover:bg-[#2b4059] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8c9e1] disabled:opacity-50"
                 ><X size={18}/></button>
               </div>
-              <div className="relative mt-5 inline-flex items-center gap-2 rounded-lg border border-[#405671] bg-[#20334a] px-3 py-2 text-xs font-medium text-[#c5d2e3]">
-                <BookOpen size={15} strokeWidth={1.8}/>{t.modalEyebrow}
-              </div>
             </div>
 
             <form onSubmit={createQuiz} className="p-6 sm:p-8">
               <div className="mb-5">
-                <label htmlFor={`${dialogId}-quiz-name`} className="mb-2.5 flex items-center justify-between text-sm font-bold text-white">
+                <label htmlFor={`${dialogId}-quiz-name`} className="mb-2.5 flex items-center justify-between text-sm font-semibold text-[#e6edf5]">
                   <span>{t.name}</span><span className="text-[11px] font-medium text-slate-500">{quizTitle.length} / 120</span>
                 </label>
                 <input
@@ -639,7 +636,7 @@ export default function QuizLibrary({
                 />
               </div>
               <div className="mb-6">
-                <label htmlFor={`${dialogId}-quiz-description`} className="mb-2.5 block text-sm font-bold text-white">{t.description}</label>
+                <label htmlFor={`${dialogId}-quiz-description`} className="mb-2.5 block text-sm font-semibold text-[#e6edf5]">{t.description}</label>
                 <textarea
                   id={`${dialogId}-quiz-description`}
                   value={description}
@@ -650,7 +647,7 @@ export default function QuizLibrary({
                   className="w-full resize-none rounded-2xl border border-[#35485f] bg-[#0d1828] px-4 py-4 text-sm leading-6 text-white outline-none transition placeholder:text-slate-600 hover:border-[#536b89] focus:border-[#789fa3] focus:ring-4 focus:ring-[#548c8d]/[0.12]"
                 />
               </div>
-              {error && <p role="alert" className="mb-4 rounded-xl border border-rose-300/20 bg-rose-400/[0.08] px-3 py-2.5 text-sm text-rose-200">{error}</p>}
+              {error && <p role="alert" className="mb-4 rounded-xl border border-rose-300/20 bg-[#3b2630] px-3 py-2.5 text-sm text-[#e4b6bd]">{error}</p>}
               <div className="flex flex-col-reverse gap-3 border-t border-white/[0.08] pt-5 sm:flex-row sm:items-center sm:justify-between">
                 <button
                   type="button"
