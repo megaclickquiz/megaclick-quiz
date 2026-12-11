@@ -11,6 +11,25 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+const PAGE_SIZE = 24;
+const QUIZ_FIELDS = "id,title,description,status,created_at,updated_at,owner_id,deleted_at";
+
+type QuizRow = {
+  id: string;
+  title: string;
+  description: string;
+  status: "draft" | "published" | "archived";
+  created_at: string;
+  updated_at: string;
+  owner_id: string;
+  deleted_at: string | null;
+  shared_permission?: "viewer" | "editor";
+};
+
+function isMissingTable(error: { code?: string } | null) {
+  return error?.code === "42P01" || error?.code === "PGRST205";
+}
+
 export default async function LibraryPage(props: { params: Promise<{ lang: string }> }) {
   const { lang } = await props.params;
   if (!supportedLanguages.includes(lang as (typeof supportedLanguages)[number])) notFound();
@@ -19,42 +38,64 @@ export default async function LibraryPage(props: { params: Promise<{ lang: strin
   const supabase = await createSupabaseServerClient();
   const userId = claims.sub as string;
 
-  const [ownedResult, sharesResult] = await Promise.all([
+  const [ownedResult, sharesResult, trashResult] = await Promise.all([
     supabase.from("quizzes")
-      .select("id,title,description,status,content,created_at,updated_at,owner_id")
+      .select(QUIZ_FIELDS)
       .eq("owner_id", userId)
       .is("deleted_at", null)
       .order("updated_at", { ascending: false })
-      .limit(24),
+      .order("id", { ascending: false })
+      .limit(PAGE_SIZE + 1),
     supabase.from("quiz_shares")
-      .select("quiz_id,permission")
+      .select("id,quiz_id,permission,created_at")
       .eq("shared_with", userId)
-      .limit(100),
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(PAGE_SIZE + 1),
+    supabase.from("quizzes")
+      .select(QUIZ_FIELDS)
+      .eq("owner_id", userId)
+      .not("deleted_at", "is", null)
+      .order("deleted_at", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(PAGE_SIZE + 1),
   ]);
 
-  const owned = ownedResult.data ?? [];
-  let shared: Array<Record<string, unknown>> = [];
-  if (sharesResult.data?.length) {
-    const ids = sharesResult.data.map((share) => share.quiz_id);
-    const sharedResult = await supabase.from("quizzes")
-      .select("id,title,description,status,created_at,updated_at,owner_id")
-      .in("id", ids)
-      .is("deleted_at", null)
-      .limit(100);
-    const permissionById = new Map(sharesResult.data.map((share) => [share.quiz_id, share.permission]));
-    shared = (sharedResult.data ?? []).map((quiz) => ({
+  const shareRows = sharesResult.data ?? [];
+  let shared: QuizRow[] = [];
+  let sharedResultError: { code?: string } | null = null;
+
+  if (shareRows.length) {
+    const { data, error } = await supabase.from("quizzes")
+      .select(QUIZ_FIELDS)
+      .in("id", shareRows.slice(0, PAGE_SIZE).map((share) => share.quiz_id))
+      .is("deleted_at", null);
+    sharedResultError = error;
+    const permissions = new Map(shareRows.map((share) => [share.quiz_id, share.permission]));
+    shared = ((data ?? []) as QuizRow[]).map((quiz) => ({
       ...quiz,
-      shared_permission: permissionById.get(quiz.id) ?? "viewer",
+      shared_permission: permissions.get(quiz.id) as "viewer" | "editor" | undefined,
     }));
   }
 
-  const setupError = ownedResult.error?.code === "42P01" || sharesResult.error?.code === "42P01";
+  const errors = [ownedResult.error, sharesResult.error, trashResult.error, sharedResultError];
+  const setupRequired = errors.some((error) => isMissingTable(error));
+  const initialError = !setupRequired && errors.some(Boolean);
+
   return (
     <QuizLibrary
       language={lang}
-      initialOwned={owned}
+      initialOwned={((ownedResult.data ?? []).slice(0, PAGE_SIZE)) as QuizRow[]}
       initialShared={shared}
-      setupRequired={Boolean(setupError)}
+      initialTrash={((trashResult.data ?? []).slice(0, PAGE_SIZE)) as QuizRow[]}
+      initialHasMore={{
+        owned: (ownedResult.data?.length ?? 0) > PAGE_SIZE,
+        shared: shareRows.length > PAGE_SIZE,
+        trash: (trashResult.data?.length ?? 0) > PAGE_SIZE,
+      }}
+      initialSharedOffset={Math.min(shareRows.length, PAGE_SIZE)}
+      setupRequired={setupRequired}
+      initialError={initialError}
     />
   );
 }
