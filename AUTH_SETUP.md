@@ -4,10 +4,10 @@
 
 ## לפני שמתחילים
 
-- הפרויקט שודרג בענף העבודה ל־Next.js 16.5.1 ול־React 19.
-- סריקת התלויות האחרונה עברה עם **0 ממצאי אבטחה** (npm audit), וה־build ובדיקות 20 השפות עברו.
-- PR #2 נשאר Draft ולא מוזג. אין לבצע Merge לפני בדיקה ידנית של Preview.
-- לא בוצעו שינויי Supabase או Production על ידי התהליך הזה.
+- הפרויקט עודכן ל־Next.js 16.5.1 ול־React 19, עם התאמות ל־Proxy ול־API האסינכרוני.
+- הספרייה משתמשת בטבלאות חדשות `quizzes` ו־`quiz_shares` וב־RLS; מיגרציות הספרייה כבר הוחלו בפרויקט Supabase.
+- חיפוש הספרייה מתבצע דרך RPC מסוג SECURITY INVOKER, כך שאותן מדיניות RLS חלות גם על החיפוש.
+- כפתור Google מוסתר כברירת מחדל עד להשלמת הגדרת ספק Google ב־Supabase.
 - לא להוסיף מפתח סודי לקוד, ל־GitHub או להודעת ChatGPT.
 
 ## 1. משתני סביבה ב־Vercel
@@ -74,6 +74,8 @@ Supabase בודק שכתובת redirectTo נמצאת ברשימת ה־Redirect U
 4. שומרים.
 
 ה־Client Secret נשאר ב־Supabase בלבד. לא מוסיפים אותו ל־Vercel ולא לקוד. ה־Google OAuth באפליקציה משתמש ב־Supabase PKCE flow וב־callback המקומי של MegaClick. ראה [Supabase Google sign-in](https://supabase.com/docs/guides/auth/social-sign-in/auth-google).
+
+**הצגת כפתור Google באפליקציה:** עד שהספק הוגדר ונבדק בהצלחה, הכפתור מוסתר כדי שלא תופיע אפשרות התחברות שבורה. רק לאחר שהשלמת את ההגדרה ובדקת אותה ב־Preview, הוסף ב־Vercel את המשתנה `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true` לסביבת Preview. לאחר בדיקה מוצלחת אפשר להוסיף אותו גם ל־Production. כשהמשתנה חסר או שווה `false`, ההרשמה וההתחברות באימייל ממשיכות לפעול והכפתור נשאר מוסתר.
 
 ## 4. CAPTCHA — Cloudflare Turnstile
 
