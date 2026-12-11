@@ -1,0 +1,3 @@
+{
+  "/api/auth/verify-google-captcha/route": "app/api/auth/verify-google-captcha/route.js"
+}

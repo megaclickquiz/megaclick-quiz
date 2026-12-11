@@ -12,7 +12,7 @@ export async function createSupabaseServerClient() {
   }
 
   // Next.js 14.2 exposes cookies() synchronously.
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
 
   return createServerClient(url, key, {
     cookies: {

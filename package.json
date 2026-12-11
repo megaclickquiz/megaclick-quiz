@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "translate": "tsx scripts/translate.ts",
     "prebuild": "npm run validate:translations && npm run validate:seo",
     "validate:seo": "node scripts/validate-seo.cjs",
@@ -14,29 +14,33 @@
   },
   "dependencies": {
     "@google/genai": "^2.16.0",
+    "@supabase/ssr": "0.12.4",
     "@supabase/supabase-js": "^2.112.0",
     "@types/node": "^20.0.0",
-    "@types/react": "^18.3.0",
-    "@types/react-dom": "^18.3.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "autoprefixer": "^10.4.15",
     "canvas-confetti": "^1.9.4",
     "dotenv": "^17.4.2",
-    "eslint": "^8.49.0",
-    "eslint-config-next": "^14.2.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
     "framer-motion": "^11.0.0",
-    "lucide-react": "^0.300.0",
-    "next": "^14.2.0",
+    "lucide-react": "1.89.0",
+    "next": "16.5.1",
     "postcss": "^8.4.30",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-qr-code": "^2.0.15",
     "tailwindcss": "^3.4.0",
     "translate": "^3.1.0",
     "ts-morph": "^28.0.0",
-    "typescript": "^5.0.0",
-    "@supabase/ssr": "0.12.4"
+    "typescript": "^5.0.0"
   },
   "devDependencies": {
     "tsx": "^4.23.10"
+  },
+  "overrides": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0"
   }
 }

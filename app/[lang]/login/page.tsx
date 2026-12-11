@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function LoginPage({ params }: { params: { lang: string } }) {
+export default async function LoginPage(props: { params: Promise<{ lang: string }> }) {
+  const params = await props.params;
   if (!supportedLanguages.includes(params.lang as (typeof supportedLanguages)[number])) {
     notFound();
   }
