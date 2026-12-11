@@ -1,104 +1,672 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import {
+  useCallback, useEffect, useId, useMemo, useRef, useState,
+} from "react";
 import { useRouter } from "next/navigation";
 import {
-  Search, Plus, LayoutGrid, List, SlidersHorizontal, Settings2,
-  MoreHorizontal, Pencil, Copy, Trash2, Clock3, Users, Sparkles,
-  X, ArrowUpDown, BookOpen, LogOut, ChevronDown, Play, Archive,
+  Search, Plus, LayoutGrid, List, Settings2, Pencil, Copy, Trash2,
+  Clock3, Sparkles, X, ArrowUpDown, BookOpen, RotateCcw, Archive,
+  ChevronDown, Check, MoreHorizontal, WandSparkles, FolderOpen,
+  ShieldCheck, LoaderCircle, PartyPopper, Trash, ArrowUpRight,
 } from "lucide-react";
 import SignOutButton from "@/components/SignOutButton";
 import { getAuthClient } from "@/lib/supabase/auth-client";
+import { getLibraryLabels } from "@/lib/library/translations";
+
+const PAGE_SIZE = 24;
+const QUIZ_FIELDS = "id,title,description,status,created_at,updated_at,owner_id,deleted_at";
 
 type Quiz = {
-  id: string; title: string; description: string; status: string;
-  created_at: string; updated_at: string; owner_id: string;
-  shared_permission?: string;
+  id: string;
+  title: string;
+  description: string;
+  status: "draft" | "published" | "archived";
+  created_at: string;
+  updated_at: string;
+  owner_id: string;
+  deleted_at?: string | null;
+  shared_permission?: "viewer" | "editor";
 };
 
-const copy: Record<string, Record<string, string>> = {
-  he: { title:"ספריית החידונים", subtitle:"כל הרעיונות, המשחקים והחידונים שלך — במקום אחד.", all:"כל החידונים", shared:"שותפו איתי", create:"חידון חדש", search:"חיפוש חידונים...", recent:"עודכנו לאחרונה", oldest:"הישנים ביותר", name:"לפי שם", cards:"כרטיסים", list:"רשימה", empty:"הספרייה שלך מתחילה כאן", emptyText:"צור את החידון הראשון שלך והפוך רעיון למשחק שאנשים ירצו לשחק.", createFirst:"יצירת החידון הראשון", nameLabel:"שם החידון", description:"תיאור קצר (לא חובה)", cancel:"חזרה לספרייה", createNow:"צור חידון", draft:"טיוטה", published:"פורסם", archived:"בארכיון", edit:"עריכה", duplicate:"יצירת עותק", delete:"העברה לסל המחזור", owner:"שלי", sharedBadge:"שותף איתי", setup:"צריך להשלים את הקמת ספריית החידונים", setupText:"טבלאות הספרייה עדיין לא הותקנו ב־Supabase. התקן את קובץ ה־SQL המצורף לענף העבודה, ואז רענן את הדף.", error:"לא הצלחנו לבצע את הפעולה. נסה שוב.", noResults:"לא נמצאו חידונים מתאימים.", deleting:"מוחק...", saving:"יוצר..." },
-  en: { title:"Quiz library", subtitle:"All your ideas, games and quizzes — in one place.", all:"All quizzes", shared:"Shared with me", create:"New quiz", search:"Search quizzes...", recent:"Recently updated", oldest:"Oldest first", name:"Name", cards:"Cards", list:"List", empty:"Your library starts here", emptyText:"Create your first quiz and turn an idea into a game people love to play.", createFirst:"Create your first quiz", nameLabel:"Quiz name", description:"Short description (optional)", cancel:"Back to library", createNow:"Create quiz", draft:"Draft", published:"Published", archived:"Archived", edit:"Edit", duplicate:"Make a copy", delete:"Move to trash", owner:"Mine", sharedBadge:"Shared with me", setup:"Quiz library setup required", setupText:"The library tables have not been installed in Supabase yet. Run the SQL setup file from this branch, then refresh.", error:"We couldn't complete that action. Try again.", noResults:"No matching quizzes found.", deleting:"Deleting...", saving:"Creating..." },
-  es: {title:"Biblioteca de cuestionarios",subtitle:"Todas tus ideas y juegos en un solo lugar.",all:"Todos",shared:"Compartidos conmigo",create:"Nuevo cuestionario",search:"Buscar cuestionarios...",recent:"Actualizados recientemente",oldest:"Más antiguos",name:"Nombre",cards:"Tarjetas",list:"Lista",empty:"Tu biblioteca empieza aquí",emptyText:"Crea tu primer cuestionario.",createFirst:"Crear el primero",nameLabel:"Nombre",description:"Descripción (opcional)",cancel:"Volver",createNow:"Crear",draft:"Borrador",published:"Publicado",archived:"Archivado",edit:"Editar",duplicate:"Hacer copia",delete:"Mover a papelera",owner:"Mío",sharedBadge:"Compartido",setup:"Falta configurar la biblioteca",setupText:"Instala el SQL de la biblioteca en Supabase y actualiza.",error:"No se pudo completar. Inténtalo de nuevo.",noResults:"No hay resultados.",deleting:"Eliminando...",saving:"Creando..."},
-  fr: {title:"Bibliothèque de quiz",subtitle:"Toutes vos idées et vos jeux au même endroit.",all:"Tous les quiz",shared:"Partagés avec moi",create:"Nouveau quiz",search:"Rechercher...",recent:"Récemment modifiés",oldest:"Plus anciens",name:"Nom",cards:"Cartes",list:"Liste",empty:"Votre bibliothèque commence ici",emptyText:"Créez votre premier quiz.",createFirst:"Créer mon premier quiz",nameLabel:"Nom du quiz",description:"Description (facultative)",cancel:"Retour",createNow:"Créer",draft:"Brouillon",published:"Publié",archived:"Archivé",edit:"Modifier",duplicate:"Créer une copie",delete:"Mettre à la corbeille",owner:"À moi",sharedBadge:"Partagé",setup:"Configuration requise",setupText:"Installez le SQL de la bibliothèque dans Supabase puis actualisez.",error:"Une erreur est survenue.",noResults:"Aucun résultat.",deleting:"Suppression...",saving:"Création..."},
-  de: {title:"Quiz-Bibliothek",subtitle:"Alle Ideen und Spiele an einem Ort.",all:"Alle Quizze",shared:"Mit mir geteilt",create:"Neues Quiz",search:"Quiz suchen...",recent:"Zuletzt aktualisiert",oldest:"Älteste zuerst",name:"Name",cards:"Karten",list:"Liste",empty:"Deine Bibliothek beginnt hier",emptyText:"Erstelle dein erstes Quiz.",createFirst:"Erstes Quiz erstellen",nameLabel:"Quizname",description:"Kurzbeschreibung (optional)",cancel:"Zurück",createNow:"Quiz erstellen",draft:"Entwurf",published:"Veröffentlicht",archived:"Archiviert",edit:"Bearbeiten",duplicate:"Kopie erstellen",delete:"In Papierkorb verschieben",owner:"Mein",sharedBadge:"Geteilt",setup:"Einrichtung erforderlich",setupText:"Installiere das Bibliotheks-SQL in Supabase und lade die Seite neu.",error:"Aktion fehlgeschlagen.",noResults:"Keine passenden Quizze.",deleting:"Wird gelöscht...",saving:"Wird erstellt..."},
-  ar: {title:"مكتبة الاختبارات",subtitle:"كل أفكارك وألعابك في مكان واحد.",all:"كل الاختبارات",shared:"تمت مشاركتها معي",create:"اختبار جديد",search:"ابحث عن اختبار...",recent:"آخر تحديث",oldest:"الأقدم أولاً",name:"الاسم",cards:"بطاقات",list:"قائمة",empty:"مكتبتك تبدأ من هنا",emptyText:"أنشئ اختبارك الأول وحوّل فكرتك إلى لعبة.",createFirst:"إنشاء أول اختبار",nameLabel:"اسم الاختبار",description:"وصف مختصر (اختياري)",cancel:"العودة للمكتبة",createNow:"إنشاء",draft:"مسودة",published:"منشور",archived:"مؤرشف",edit:"تعديل",duplicate:"إنشاء نسخة",delete:"نقل إلى سلة المهملات",owner:"لي",sharedBadge:"مشارك",setup:"يلزم إعداد المكتبة",setupText:"ثبّت ملف SQL في Supabase ثم حدّث الصفحة.",error:"تعذر إكمال العملية.",noResults:"لا توجد نتائج.",deleting:"جارٍ الحذف...",saving:"جارٍ الإنشاء..."},
-};
-const common = { title:"Quiz library",subtitle:"All your ideas and games in one place.",all:"All quizzes",shared:"Shared with me",create:"New quiz",search:"Search quizzes...",recent:"Recently updated",oldest:"Oldest first",name:"Name",cards:"Cards",list:"List",empty:"Your library starts here",emptyText:"Create your first quiz.",createFirst:"Create your first quiz",nameLabel:"Quiz name",description:"Short description (optional)",cancel:"Back to library",createNow:"Create quiz",draft:"Draft",published:"Published",archived:"Archived",edit:"Edit",duplicate:"Make a copy",delete:"Move to trash",owner:"Mine",sharedBadge:"Shared with me",setup:"Library setup required",setupText:"Install the library SQL in Supabase, then refresh.",error:"Something went wrong.",noResults:"No matching quizzes.",deleting:"Deleting...",saving:"Creating..."};
+type Tab = "all" | "shared" | "trash";
+type View = "grid" | "list";
 
-export default function QuizLibrary({ language, initialOwned, initialShared, setupRequired }: {
-  language:string; initialOwned:Quiz[]; initialShared:Quiz[]; setupRequired:boolean;
+export default function QuizLibrary({
+  language,
+  initialOwned,
+  initialShared,
+  initialTrash,
+  initialHasMore,
+  initialSharedOffset,
+  setupRequired,
+}: {
+  language: string;
+  initialOwned: Quiz[];
+  initialShared: Quiz[];
+  initialTrash: Quiz[];
+  initialHasMore: { owned: boolean; shared: boolean; trash: boolean };
+  initialSharedOffset: number;
+  setupRequired: boolean;
 }) {
-  const t = copy[language] ?? common;
+  const t = getLibraryLabels(language);
   const router = useRouter();
-  const [owned,setOwned] = useState(initialOwned);
-  const [shared,setShared] = useState(initialShared);
-  const [tab,setTab] = useState<"all"|"shared">("all");
-  const [view,setView] = useState<"grid"|"list">("grid");
-  const [sort,setSort] = useState("recent");
-  const [query,setQuery] = useState("");
-  const [modal,setModal] = useState(false);
-  const [title,setTitle] = useState("");
-  const [description,setDescription] = useState("");
-  const [busy,setBusy] = useState(false);
-  const [error,setError] = useState("");
-  const all = useMemo(()=>[...owned,...shared.filter(q=>!owned.some(o=>o.id===q.id))], [owned,shared]);
-  const source = tab==="shared" ? shared : all;
-  const filtered = useMemo(()=>{
-    const rows=source.filter(q=>`${q.title} ${q.description}`.toLowerCase().includes(query.toLowerCase()));
-    return rows.sort((a,b)=>sort==="name"?a.title.localeCompare(b.title):sort==="oldest"?new Date(a.updated_at).getTime()-new Date(b.updated_at).getTime():new Date(b.updated_at).getTime()-new Date(a.updated_at));
-  },[source,query,sort]);
+  const dialogId = useId();
+  const [owned, setOwned] = useState(initialOwned);
+  const [shared, setShared] = useState(initialShared);
+  const [trash, setTrash] = useState(initialTrash);
+  const [hasMoreOwned, setHasMoreOwned] = useState(initialHasMore.owned);
+  const [hasMoreShared, setHasMoreShared] = useState(initialHasMore.shared);
+  const [hasMoreTrash, setHasMoreTrash] = useState(initialHasMore.trash);
+  const [sharedOffset, setSharedOffset] = useState(initialSharedOffset);
+  const [tab, setTab] = useState<Tab>("all");
+  const [view, setView] = useState<View>("grid");
+  const [sort, setSort] = useState("recent");
+  const [query, setQuery] = useState("");
+  const [modalOpen, setModalOpen] = useState(false);
+  const [quizTitle, setQuizTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [error, setError] = useState("");
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [accountEmail, setAccountEmail] = useState("");
+  const dialogRef = useRef<HTMLElement>(null);
+  const titleInputRef = useRef<HTMLInputElement>(null);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const settingsRef = useRef<HTMLDivElement>(null);
 
-  async function createQuiz() {
-    if(!title.trim() || busy) return;
-    setBusy(true); setError("");
-    const client=getAuthClient();
-    const {data:{user}}=await client.auth.getUser();
-    if(!user){setError(t.error);setBusy(false);return;}
-    const {data,error:insertError}=await client.from("quizzes").insert({owner_id:user.id,title:title.trim(),description:description.trim(),status:"draft"}).select("id,title,description,status,created_at,updated_at,owner_id").single();
-    if(insertError || !data){setError(t.error);setBusy(false);return;}
-    setOwned(current=>[data as Quiz,...current]); setModal(false); setTitle(""); setDescription(""); setBusy(false); router.refresh();
-  }
-  async function duplicateQuiz(quiz:Quiz) {
-    const client=getAuthClient(); const {data:{user}}=await client.auth.getUser(); if(!user) return;
-    const {data,error:copyError}=await client.from("quizzes").insert({owner_id:user.id,title:`${quiz.title} (copy)`,description:quiz.description,status:"draft",content:quiz.content ?? {}}).select("id,title,description,status,content,created_at,updated_at,owner_id").single();
-    if(copyError||!data){setError(t.error);return;} setOwned(current=>[data as Quiz,...current]);
-  }
-  async function moveToTrash(quiz:Quiz) {
-    if(quiz.owner_id===undefined) return;
-    const {error:deleteError}=await getAuthClient().from("quizzes").update({deleted_at:new Date().toISOString()}).eq("id",quiz.id);
-    if(deleteError){setError(t.error);return;} setOwned(current=>current.filter(q=>q.id!==quiz.id));
+  const all = useMemo(
+    () => [...owned, ...shared.filter((item) => !owned.some((own) => own.id === item.id))],
+    [owned, shared],
+  );
+  const source = tab === "shared" ? shared : tab === "trash" ? trash : all;
+  const filtered = useMemo(() => {
+    const needle = query.trim().toLocaleLowerCase(language);
+    const rows = source.filter((item) =>
+      `${item.title} ${item.description}`.toLocaleLowerCase(language).includes(needle)
+    );
+    return [...rows].sort((a, b) => {
+      if (sort === "name") return a.title.localeCompare(b.title, language);
+      if (sort === "oldest") return Date.parse(a.updated_at) - Date.parse(b.updated_at);
+      return Date.parse(b.updated_at) - Date.parse(a.updated_at);
+    });
+  }, [source, query, sort, language]);
+
+  const canLoadMore = tab === "shared"
+    ? hasMoreShared
+    : tab === "trash"
+      ? hasMoreTrash
+      : hasMoreOwned || hasMoreShared;
+
+  const loadMore = useCallback(async () => {
+    if (loadingMore || !canLoadMore || setupRequired) return;
+    setLoadingMore(true);
+    setError("");
+
+    try {
+      const client = getAuthClient();
+      const { data: authData, error: authError } = await client.auth.getUser();
+      if (authError || !authData.user) throw new Error("unauthorized");
+      const userId = authData.user.id;
+
+      if (tab === "trash") {
+        if (!hasMoreTrash) return;
+        const { data, error: fetchError } = await client
+          .from("quizzes")
+          .select(QUIZ_FIELDS)
+          .eq("owner_id", userId)
+          .not("deleted_at", "is", null)
+          .order("deleted_at", { ascending: false })
+          .order("id", { ascending: false })
+          .range(trash.length, trash.length + PAGE_SIZE - 1);
+        if (fetchError) throw fetchError;
+        const rows = (data ?? []) as Quiz[];
+        setTrash((current) => [...current, ...rows.filter((row) => !current.some((item) => item.id === row.id))]);
+        setHasMoreTrash(rows.length === PAGE_SIZE);
+      } else {
+        const requests: Promise<void>[] = [];
+
+        if (tab === "all" && hasMoreOwned) {
+          requests.push((async () => {
+            const { data, error: fetchError } = await client
+              .from("quizzes")
+              .select(QUIZ_FIELDS)
+              .eq("owner_id", userId)
+              .is("deleted_at", null)
+              .order("updated_at", { ascending: false })
+              .order("id", { ascending: false })
+              .range(owned.length, owned.length + PAGE_SIZE - 1);
+            if (fetchError) throw fetchError;
+            const rows = (data ?? []) as Quiz[];
+            setOwned((current) => [...current, ...rows.filter((row) => !current.some((item) => item.id === row.id))]);
+            setHasMoreOwned(rows.length === PAGE_SIZE);
+          })());
+        }
+
+        if (hasMoreShared) {
+          requests.push((async () => {
+            const { data: shareRows, error: sharesError } = await client
+              .from("quiz_shares")
+              .select("quiz_id,permission,created_at,id")
+              .eq("shared_with", userId)
+              .order("created_at", { ascending: false })
+              .order("id", { ascending: false })
+              .range(sharedOffset, sharedOffset + PAGE_SIZE - 1);
+            if (sharesError) throw sharesError;
+            const rows = shareRows ?? [];
+            setSharedOffset((current) => current + rows.length);
+            setHasMoreShared(rows.length === PAGE_SIZE);
+            if (!rows.length) return;
+
+            const { data: quizzes, error: quizzesError } = await client
+              .from("quizzes")
+              .select(QUIZ_FIELDS)
+              .in("id", rows.map((row) => row.quiz_id))
+              .is("deleted_at", null);
+            if (quizzesError) throw quizzesError;
+            const permissions = new Map(rows.map((row) => [row.quiz_id, row.permission]));
+            const mapped = ((quizzes ?? []) as Quiz[]).map((quiz) => ({
+              ...quiz,
+              shared_permission: permissions.get(quiz.id) as "viewer" | "editor" | undefined,
+            }));
+            setShared((current) => [...current, ...mapped.filter((row) => !current.some((item) => item.id === row.id))]);
+          })());
+        }
+
+        await Promise.all(requests);
+      }
+    } catch {
+      setError(t.actionError);
+    } finally {
+      setLoadingMore(false);
+    }
+  }, [
+    loadingMore, canLoadMore, setupRequired, tab, hasMoreTrash, hasMoreOwned,
+    hasMoreShared, trash.length, owned.length, sharedOffset, t.actionError,
+  ]);
+
+  useEffect(() => {
+    const node = sentinelRef.current;
+    if (!node || !canLoadMore || setupRequired) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) void loadMore();
+      },
+      { rootMargin: "360px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [canLoadMore, loadMore, setupRequired]);
+
+  useEffect(() => {
+    if (!modalOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const frame = window.requestAnimationFrame(() => titleInputRef.current?.focus());
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !busy) setModalOpen(false);
+      if (event.key !== "Tab") return;
+      const root = dialogRef.current;
+      if (!root) return;
+      const focusable = Array.from(root.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [href], select:not([disabled])'
+      ));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [modalOpen, busy]);
+
+  useEffect(() => {
+    if (!settingsOpen) return;
+    const client = getAuthClient();
+    void client.auth.getUser().then(({ data }) => setAccountEmail(data.user?.email ?? ""));
+    const onPointerDown = (event: PointerEvent) => {
+      if (!settingsRef.current?.contains(event.target as Node)) setSettingsOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [settingsOpen]);
+
+  function openCreateModal() {
+    setError("");
+    setNotice("");
+    setQuizTitle("");
+    setDescription("");
+    setModalOpen(true);
   }
 
-  return <main className="min-h-screen bg-[#080a12] text-white">
-    <div className="pointer-events-none fixed inset-0 overflow-hidden"><div className="absolute -top-48 right-[-8rem] h-[34rem] w-[34rem] rounded-full bg-violet-600/10 blur-[130px]"/><div className="absolute bottom-0 left-[-8rem] h-[28rem] w-[28rem] rounded-full bg-cyan-500/10 blur-[120px]"/></div>
-    <div className="relative mx-auto max-w-[1440px] px-4 py-6 sm:px-8 lg:px-12">
-      <header className="mb-12 flex items-center justify-between border-b border-white/[0.08] pb-5">
-        <a href={`/${language}`} className="flex items-center gap-3 text-lg font-black tracking-tight"><span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 shadow-lg shadow-violet-950/40"><Sparkles size={21}/></span>MegaClick <span className="text-white/35">/ Studio</span></a>
-        <div className="flex items-center gap-2"><button type="button" aria-label="Settings" className="rounded-xl border border-white/10 p-3 text-white/65 hover:bg-white/5"><Settings2 size={18}/></button><SignOutButton language={language}/></div>
-      </header>
-      <section className="mb-9 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div><div className="mb-3 inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1 text-xs font-bold text-violet-200"><BookOpen size={13}/> CREATOR STUDIO</div><h1 className="text-4xl font-black tracking-tight sm:text-5xl">{t.title}</h1><p className="mt-3 max-w-xl text-base text-slate-400">{t.subtitle}</p></div>
-        <button onClick={()=>setModal(true)} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-500 px-6 py-4 font-bold shadow-xl shadow-violet-950/40 transition hover:-translate-y-0.5 hover:brightness-110"><Plus size={19}/>{t.create}</button>
-      </section>
-      {setupRequired && <div role="alert" className="mb-6 rounded-2xl border border-amber-400/25 bg-amber-400/10 p-5"><h2 className="font-bold text-amber-100">{t.setup}</h2><p className="mt-1 text-sm text-amber-100/70">{t.setupText}</p><a className="mt-3 inline-block underline" href="https://github.com/megaclickquiz/megaclick-quiz/blob/feature/quiz-library/supabase/library/CREATE_QUIZ_LIBRARY.sql" target="_blank" rel="noreferrer">Open SQL setup</a></div>}
-      <section className="rounded-[28px] border border-white/[0.08] bg-white/[0.025] p-3 shadow-2xl shadow-black/20 sm:p-5">
-        <div className="flex flex-col gap-4 border-b border-white/[0.07] pb-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex gap-1 rounded-2xl bg-black/25 p-1"><button onClick={()=>setTab("all")} className={`rounded-xl px-4 py-2.5 text-sm font-bold transition ${tab==="all"?"bg-white/10 text-white":"text-slate-400 hover:text-white"}`}>{t.all}<span className="ms-2 text-xs text-slate-500">{all.length}</span></button><button onClick={()=>setTab("shared")} className={`rounded-xl px-4 py-2.5 text-sm font-bold transition ${tab==="shared"?"bg-white/10 text-white":"text-slate-400 hover:text-white"}`}>{t.shared}<span className="ms-2 text-xs text-slate-500">{shared.length}</span></button></div>
-          <div className="flex flex-col gap-2 sm:flex-row"><label className="relative min-w-0 flex-1 sm:w-64"><Search className="absolute start-3 top-1/2 -translate-y-1/2 text-slate-500" size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={t.search} className="w-full rounded-xl border border-white/10 bg-black/25 py-3 pe-3 ps-10 text-sm outline-none placeholder:text-slate-600 focus:border-violet-400/60"/></label><label className="relative"><ArrowUpDown className="absolute start-3 top-1/2 -translate-y-1/2 text-slate-500" size={15}/><select value={sort} onChange={e=>setSort(e.target.value)} className="w-full appearance-none rounded-xl border border-white/10 bg-[#101321] py-3 ps-9 pe-8 text-sm text-slate-300 outline-none"><option value="recent">{t.recent}</option><option value="oldest">{t.oldest}</option><option value="name">{t.name}</option></select></label><div className="flex rounded-xl border border-white/10 bg-black/25 p-1"><button aria-label={t.cards} onClick={()=>setView("grid")} className={`rounded-lg p-2 ${view==="grid"?"bg-white/10 text-white":"text-slate-500"}`}><LayoutGrid size={17}/></button><button aria-label={t.list} onClick={()=>setView("list")} className={`rounded-lg p-2 ${view==="list"?"bg-white/10 text-white":"text-slate-500"}`}><List size={17}/></button></div></div>
+  async function createQuiz(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const cleanTitle = quizTitle.trim();
+    const cleanDescription = description.trim();
+    if (!cleanTitle || cleanTitle.length > 120 || cleanDescription.length > 1000 || busy) return;
+
+    setBusy(true);
+    setError("");
+    try {
+      const client = getAuthClient();
+      const { data: authData, error: authError } = await client.auth.getUser();
+      if (authError || !authData.user) throw new Error("unauthorized");
+      const { data, error: insertError } = await client
+        .from("quizzes")
+        .insert({
+          owner_id: authData.user.id,
+          title: cleanTitle,
+          description: cleanDescription,
+          status: "draft",
+          content: {},
+        })
+        .select(QUIZ_FIELDS)
+        .single();
+      if (insertError || !data) throw insertError ?? new Error("create_failed");
+      setOwned((current) => [data as Quiz, ...current]);
+      setHasMoreOwned(true);
+      setModalOpen(false);
+      setQuizTitle("");
+      setDescription("");
+      setNotice(t.createSuccess);
+      router.refresh();
+    } catch {
+      setError(t.actionError);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function duplicateQuiz(quiz: Quiz) {
+    setError("");
+    try {
+      const client = getAuthClient();
+      const { data: authData, error: authError } = await client.auth.getUser();
+      if (authError || !authData.user) throw new Error("unauthorized");
+      const { data: sourceQuiz, error: sourceError } = await client
+        .from("quizzes")
+        .select("title,description,content")
+        .eq("id", quiz.id)
+        .single();
+      if (sourceError || !sourceQuiz) throw sourceError ?? new Error("source_missing");
+      const { data, error: copyError } = await client
+        .from("quizzes")
+        .insert({
+          owner_id: authData.user.id,
+          title: `${sourceQuiz.title} ${t.copySuffix}`.slice(0, 120),
+          description: sourceQuiz.description,
+          content: sourceQuiz.content ?? {},
+          status: "draft",
+        })
+        .select(QUIZ_FIELDS)
+        .single();
+      if (copyError || !data) throw copyError ?? new Error("copy_failed");
+      setOwned((current) => [data as Quiz, ...current]);
+      setNotice(t.createSuccess);
+    } catch {
+      setError(t.actionError);
+    }
+  }
+
+  async function moveToTrash(quiz: Quiz) {
+    if (quiz.shared_permission) return;
+    setError("");
+    const { error: updateError } = await getAuthClient()
+      .from("quizzes")
+      .update({ deleted_at: new Date().toISOString() })
+      .eq("id", quiz.id);
+    if (updateError) {
+      setError(t.actionError);
+      return;
+    }
+    setOwned((current) => current.filter((item) => item.id !== quiz.id));
+    setTrash((current) => [{ ...quiz, deleted_at: new Date().toISOString() }, ...current]);
+    setHasMoreTrash(true);
+    setNotice(t.trashSuccess);
+  }
+
+  async function restoreQuiz(quiz: Quiz) {
+    setError("");
+    const { error: restoreError } = await getAuthClient()
+      .from("quizzes")
+      .update({ deleted_at: null })
+      .eq("id", quiz.id);
+    if (restoreError) {
+      setError(t.actionError);
+      return;
+    }
+    setTrash((current) => current.filter((item) => item.id !== quiz.id));
+    setOwned((current) => [{ ...quiz, deleted_at: null, updated_at: new Date().toISOString() }, ...current]);
+    setNotice(t.restoreSuccess);
+  }
+
+  async function deleteForever(quiz: Quiz) {
+    if (!window.confirm(t.confirmDelete)) return;
+    setError("");
+    const { error: deleteError } = await getAuthClient()
+      .from("quizzes")
+      .delete()
+      .eq("id", quiz.id);
+    if (deleteError) {
+      setError(t.actionError);
+      return;
+    }
+    setTrash((current) => current.filter((item) => item.id !== quiz.id));
+  }
+
+  const titleId = `${dialogId}-title`;
+  const descriptionId = `${dialogId}-description`;
+
+  return (
+    <main className="relative min-h-screen overflow-hidden bg-[#080b18] text-white">
+      <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-48 end-[-10rem] h-[38rem] w-[38rem] rounded-full bg-violet-600/[0.16] blur-[145px]" />
+        <div className="absolute top-[38%] start-[-14rem] h-[34rem] w-[34rem] rounded-full bg-cyan-500/[0.10] blur-[140px]" />
+        <div className="absolute bottom-[-18rem] end-[20%] h-[34rem] w-[34rem] rounded-full bg-rose-500/[0.08] blur-[145px]" />
+      </div>
+
+      <div className="relative mx-auto max-w-[1480px] px-4 pb-8 pt-5 sm:px-7 lg:px-10">
+        <header className="mb-10 flex items-center justify-between border-b border-white/[0.09] pb-5">
+          <a href={`/${language}`} className="group flex items-center gap-3 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-violet-300">
+            <span className="grid h-11 w-11 place-items-center rounded-[15px] bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-400 shadow-lg shadow-violet-950/50 transition group-hover:rotate-3">
+              <Sparkles size={21} strokeWidth={2.5} />
+            </span>
+            <span className="text-lg font-black tracking-tight">MegaClick <span className="font-medium text-white/35">/ Studio</span></span>
+          </a>
+
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="relative" ref={settingsRef}>
+              <button
+                type="button"
+                aria-expanded={settingsOpen}
+                aria-haspopup="dialog"
+                onClick={() => setSettingsOpen((value) => !value)}
+                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.035] px-3 py-2.5 text-sm font-semibold text-slate-300 transition hover:border-white/20 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
+              >
+                <Settings2 size={17} />
+                <span className="hidden sm:inline">{t.settings}</span>
+                <ChevronDown size={14} className={settingsOpen ? "rotate-180 transition" : "transition"} />
+              </button>
+              {settingsOpen && (
+                <div role="dialog" aria-label={t.settings} className="absolute end-0 top-[calc(100%+12px)] z-30 w-[min(300px,calc(100vw-2rem))] rounded-2xl border border-white/10 bg-[#151a2c] p-4 shadow-2xl shadow-black/50">
+                  <div className="mb-3 flex items-center gap-2">
+                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-500/25 to-cyan-400/20 text-violet-200"><Settings2 size={17}/></span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-white">{t.settings}</p>
+                      <p className="truncate text-xs text-slate-400">{accountEmail}</p>
+                    </div>
+                  </div>
+                  <p className="mb-4 text-xs leading-5 text-slate-400">{t.settingsSoon}</p>
+                  <SignOutButton language={language} className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 px-3 py-2.5 text-sm font-semibold text-white/80 transition hover:bg-white/5" />
+                </div>
+              )}
+            </div>
+            <SignOutButton language={language} className="hidden sm:inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.035] px-3 py-2.5 text-sm font-semibold text-slate-300 transition hover:border-white/20 hover:bg-white/[0.07]" />
+          </div>
+        </header>
+
+        <section className="relative mb-8 overflow-hidden rounded-[30px] border border-white/[0.09] bg-gradient-to-br from-[#171a35] via-[#11182a] to-[#10252e] p-6 shadow-2xl shadow-black/20 sm:p-9 lg:p-10">
+          <div className="pointer-events-none absolute -end-8 -top-24 h-72 w-72 rounded-full border-[38px] border-fuchsia-400/[0.08]" />
+          <div className="pointer-events-none absolute end-[18%] bottom-[-8rem] h-64 w-64 rounded-full bg-cyan-400/[0.10] blur-3xl" />
+          <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-300/[0.09] px-3.5 py-1.5 text-[11px] font-extrabold tracking-[0.16em] text-violet-100">
+                <WandSparkles size={13} /> {t.eyebrow.toUpperCase()}
+              </div>
+              <h1 className="text-4xl font-black leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.35rem]">{t.title}</h1>
+              <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">{t.subtitle}</p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
+              <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.055] px-4 py-3 backdrop-blur">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-amber-300 to-orange-400 text-[#3c1a0b] shadow-lg shadow-orange-950/25"><PartyPopper size={20}/></span>
+                <div><p className="text-xl font-black tabular-nums">{all.length}</p><p className="text-[11px] font-medium text-slate-400">{t.all}</p></div>
+              </div>
+              <button
+                type="button"
+                onClick={openCreateModal}
+                className="group inline-flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-violet-500 via-fuchsia-500 to-rose-400 px-6 py-4 text-sm font-extrabold text-white shadow-xl shadow-fuchsia-950/35 transition duration-200 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#171a35]"
+              >
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-white/15 transition group-hover:rotate-90"><Plus size={18}/></span>
+                {t.create}
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {setupRequired && (
+          <div role="alert" className="mb-6 rounded-2xl border border-amber-300/25 bg-amber-300/[0.08] p-5">
+            <h2 className="font-bold text-amber-100">{t.setupTitle}</h2>
+            <p className="mt-1 text-sm leading-6 text-amber-100/70">{t.setupBody}</p>
+            <a className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-amber-100 underline underline-offset-4" href="https://github.com/megaclickquiz/megaclick-quiz/blob/feature/quiz-library/supabase/library/CREATE_QUIZ_LIBRARY.sql" target="_blank" rel="noreferrer">
+              Open SQL setup <ArrowUpRight size={14}/>
+            </a>
+          </div>
+        )}
+
+        {(notice || error) && (
+          <div className={`mb-5 flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm ${error ? "border-rose-300/20 bg-rose-400/[0.08] text-rose-100" : "border-emerald-300/20 bg-emerald-400/[0.08] text-emerald-100"}`}>
+            <p role={error ? "alert" : "status"}>{error || notice}</p>
+            <button type="button" aria-label="Dismiss" onClick={() => { setError(""); setNotice(""); }} className="rounded-lg p-1 opacity-70 hover:bg-white/10 hover:opacity-100"><X size={15}/></button>
+          </div>
+        )}
+
+        <section className="rounded-[28px] border border-white/[0.085] bg-[#101525]/85 p-3 shadow-2xl shadow-black/20 backdrop-blur-xl sm:p-5">
+          <div className="flex flex-col gap-4 border-b border-white/[0.075] pb-5 xl:flex-row xl:items-center xl:justify-between">
+            <div className="flex flex-wrap gap-1.5 rounded-2xl bg-black/25 p-1.5" role="tablist" aria-label={t.title}>
+              <button type="button" role="tab" aria-selected={tab === "all"} onClick={() => setTab("all")} className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-bold transition sm:px-4 ${tab === "all" ? "bg-gradient-to-r from-violet-500/25 to-fuchsia-500/15 text-white shadow-inner shadow-white/[0.04]" : "text-slate-400 hover:text-white"}`}>
+                <FolderOpen size={15}/>{t.all}<span className="rounded-md bg-white/[0.08] px-1.5 py-0.5 text-[11px] tabular-nums">{all.length}</span>
+              </button>
+              <button type="button" role="tab" aria-selected={tab === "shared"} onClick={() => setTab("shared")} className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-bold transition sm:px-4 ${tab === "shared" ? "bg-gradient-to-r from-cyan-400/20 to-blue-500/15 text-white shadow-inner shadow-white/[0.04]" : "text-slate-400 hover:text-white"}`}>
+                <Archive size={15}/>{t.shared}<span className="rounded-md bg-white/[0.08] px-1.5 py-0.5 text-[11px] tabular-nums">{shared.length}</span>
+              </button>
+              <button type="button" role="tab" aria-selected={tab === "trash"} onClick={() => setTab("trash")} className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-bold transition sm:px-4 ${tab === "trash" ? "bg-gradient-to-r from-rose-400/20 to-orange-400/15 text-white shadow-inner shadow-white/[0.04]" : "text-slate-400 hover:text-white"}`}>
+                <Trash size={15}/>{t.trash}<span className="rounded-md bg-white/[0.08] px-1.5 py-0.5 text-[11px] tabular-nums">{trash.length}</span>
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+              <label className="relative min-w-0 flex-1 sm:w-64">
+                <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 text-slate-500" size={17}/>
+                <input
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder={t.search}
+                  aria-label={t.search}
+                  className="w-full rounded-xl border border-white/10 bg-black/25 py-3 pe-3 ps-10 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-violet-300/60 focus:ring-2 focus:ring-violet-400/10"
+                />
+              </label>
+              <label className="relative">
+                <ArrowUpDown className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-slate-500" size={15}/>
+                <select value={sort} onChange={(event) => setSort(event.target.value)} aria-label={t.nameSort} className="w-full appearance-none rounded-xl border border-white/10 bg-[#101525] py-3 pe-9 ps-9 text-sm text-slate-300 outline-none transition focus:border-violet-300/60 sm:min-w-[170px]">
+                  <option value="recent">{t.recent}</option>
+                  <option value="oldest">{t.oldest}</option>
+                  <option value="name">{t.nameSort}</option>
+                </select>
+                <ChevronDown className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-slate-500" size={14}/>
+              </label>
+              <div className="flex items-center rounded-xl border border-white/10 bg-black/25 p-1" aria-label={t.cards}>
+                <button type="button" aria-label={t.cards} aria-pressed={view === "grid"} onClick={() => setView("grid")} className={`rounded-lg p-2.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 ${view === "grid" ? "bg-white/[0.12] text-white shadow" : "text-slate-500 hover:text-white"}`}><LayoutGrid size={17}/></button>
+                <button type="button" aria-label={t.list} aria-pressed={view === "list"} onClick={() => setView("list")} className={`rounded-lg p-2.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 ${view === "list" ? "bg-white/[0.12] text-white shadow" : "text-slate-500 hover:text-white"}`}><List size={17}/></button>
+              </div>
+            </div>
+          </div>
+
+          {filtered.length === 0 ? (
+            <div className="grid min-h-[360px] place-items-center px-5 py-12 text-center">
+              <div className="max-w-md">
+                <div className="relative mx-auto mb-6 grid h-24 w-24 place-items-center rounded-[30px] border border-white/10 bg-gradient-to-br from-violet-500/20 via-fuchsia-400/10 to-cyan-300/15 text-violet-100 shadow-xl shadow-violet-950/20">
+                  <div className="absolute -end-2 -top-2 h-5 w-5 rounded-full border-4 border-[#101525] bg-amber-300"/>
+                  <div className="absolute -bottom-1 -start-2 h-4 w-4 rounded-full border-[3px] border-[#101525] bg-cyan-300"/>
+                  {tab === "trash" ? <Trash size={35}/> : query ? <Search size={35}/> : <Sparkles size={38}/>}
+                </div>
+                <h2 className="text-2xl font-extrabold tracking-tight">{tab === "trash" ? t.trashEmptyTitle : query ? t.noResults : t.emptyTitle}</h2>
+                <p className="mt-3 text-sm leading-7 text-slate-400">{tab === "trash" ? t.trashEmptyBody : query ? "" : t.emptyBody}</p>
+                {tab === "all" && !query && (
+                  <button type="button" onClick={openCreateModal} className="mt-7 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 via-fuchsia-500 to-rose-400 px-5 py-3 text-sm font-extrabold shadow-lg shadow-fuchsia-950/25 transition hover:-translate-y-0.5 hover:brightness-110">
+                    <Plus size={17}/>{t.emptyCreate}
+                  </button>
+                )}
+              </div>
+            </div>
+          ) : (
+            <div className={view === "grid" ? "grid gap-4 pt-5 sm:grid-cols-2 xl:grid-cols-3" : "flex flex-col gap-3 pt-5"}>
+              {filtered.map((quiz, index) => (
+                <article
+                  key={quiz.id}
+                  className={`group relative overflow-hidden rounded-[22px] border border-white/[0.085] bg-gradient-to-br from-[#171d30] to-[#111725] p-5 transition duration-200 hover:-translate-y-0.5 hover:border-violet-300/25 hover:shadow-xl hover:shadow-violet-950/15 ${view === "list" ? "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between" : ""}`}
+                >
+                  <div className={`absolute inset-x-0 top-0 h-[2px] ${index % 3 === 0 ? "bg-gradient-to-r from-violet-400 via-fuchsia-400 to-rose-300" : index % 3 === 1 ? "bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400" : "bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400"} opacity-70`} />
+                  <div className="min-w-0 flex-1">
+                    <div className="mb-4 flex items-center justify-between gap-2">
+                      <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ${quiz.status === "published" ? "bg-emerald-400/10 text-emerald-300" : quiz.status === "archived" ? "bg-slate-400/10 text-slate-300" : "bg-amber-300/10 text-amber-200"}`}>
+                        <span className={`h-1.5 w-1.5 rounded-full ${quiz.status === "published" ? "bg-emerald-300" : quiz.status === "archived" ? "bg-slate-400" : "bg-amber-300"}`}/>
+                        {quiz.status === "published" ? t.published : quiz.status === "archived" ? t.archived : t.draft}
+                      </span>
+                      <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${quiz.shared_permission ? "bg-cyan-300/10 text-cyan-200" : "bg-white/[0.06] text-slate-400"}`}>{quiz.shared_permission ? t.sharedBadge : t.owner}</span>
+                    </div>
+                    <h3 className="truncate text-lg font-extrabold tracking-tight text-white">{quiz.title}</h3>
+                    <p className="mt-2 line-clamp-2 min-h-10 text-sm leading-5 text-slate-400">{quiz.description || "—"}</p>
+                    <div className="mt-5 flex items-center gap-2 text-xs text-slate-500">
+                      <Clock3 size={13}/>
+                      <span>{t.updated} · {new Date(quiz.updated_at).toLocaleDateString(language)}</span>
+                    </div>
+                  </div>
+
+                  <div className={`mt-5 flex flex-wrap items-center gap-2 border-t border-white/[0.07] pt-4 sm:mt-4 sm:border-0 sm:pt-0 ${view === "list" ? "sm:justify-end" : ""}`}>
+                    {tab === "trash" ? (
+                      <>
+                        <button type="button" onClick={() => void restoreQuiz(quiz)} className="inline-flex items-center gap-2 rounded-xl border border-emerald-300/15 bg-emerald-300/[0.08] px-3.5 py-2.5 text-xs font-bold text-emerald-200 transition hover:bg-emerald-300/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"><RotateCcw size={14}/>{t.restore}</button>
+                        <button type="button" title={t.deleteForever} onClick={() => void deleteForever(quiz)} className="rounded-xl p-2.5 text-slate-500 transition hover:bg-rose-400/10 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"><Trash2 size={16}/></button>
+                      </>
+                    ) : (
+                      <>
+                        <button type="button" onClick={() => void duplicateQuiz(quiz)} className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.045] px-3.5 py-2.5 text-xs font-bold text-slate-200 transition hover:border-violet-300/25 hover:bg-violet-400/[0.09] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"><Copy size={14}/>{t.duplicate}</button>
+                        {!quiz.shared_permission && <button type="button" title={t.moveTrash} onClick={() => void moveToTrash(quiz)} className="rounded-xl p-2.5 text-slate-500 transition hover:bg-rose-400/10 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"><Trash2 size={16}/></button>}
+                      </>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+
+          <div ref={sentinelRef} className="flex min-h-12 items-center justify-center pt-4" aria-live="polite">
+            {loadingMore ? (
+              <span className="inline-flex items-center gap-2 text-xs font-semibold text-slate-400"><LoaderCircle size={15} className="animate-spin"/>{t.loading}</span>
+            ) : canLoadMore && filtered.length > 0 ? (
+              <button type="button" onClick={() => void loadMore()} className="rounded-xl border border-white/10 px-4 py-2 text-xs font-bold text-slate-400 transition hover:bg-white/5 hover:text-white">{t.loadMore}</button>
+            ) : null}
+          </div>
+        </section>
+
+        <footer className="flex flex-col items-center justify-between gap-2 px-2 py-7 text-xs text-slate-600 sm:flex-row">
+          <span>© {new Date().getFullYear()} MegaClick Quiz</span>
+          <span className="inline-flex items-center gap-1.5">Made for creators <Sparkles size={12} className="text-fuchsia-300"/></span>
+        </footer>
+      </div>
+
+      {modalOpen && (
+        <div
+          className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-[#030510]/80 p-3 backdrop-blur-md sm:p-6"
+          onMouseDown={(event) => { if (event.target === event.currentTarget && !busy) setModalOpen(false); }}
+        >
+          <section
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            aria-describedby={descriptionId}
+            className="relative my-auto w-full max-w-[650px] overflow-hidden rounded-[30px] border border-white/[0.13] bg-[#11172a] shadow-[0_35px_120px_rgba(0,0,0,0.65)]"
+          >
+            <div className="relative overflow-hidden border-b border-white/[0.08] bg-gradient-to-br from-violet-600/35 via-fuchsia-500/20 to-cyan-400/20 px-6 pb-7 pt-6 sm:px-8 sm:pb-8 sm:pt-7">
+              <div className="pointer-events-none absolute -end-12 -top-24 h-64 w-64 rounded-full border-[34px] border-white/[0.055]"/>
+              <div className="pointer-events-none absolute bottom-[-5rem] start-[35%] h-48 w-48 rounded-full bg-rose-400/[0.16] blur-3xl"/>
+              <div className="relative flex items-start justify-between gap-4">
+                <div className="max-w-[470px]">
+                  <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.09] px-3 py-1.5 text-[10px] font-extrabold tracking-[0.17em] text-white/90">
+                    <Sparkles size={12}/>{t.modalEyebrow.toUpperCase()}
+                  </div>
+                  <h2 id={titleId} className="text-2xl font-black leading-tight tracking-tight text-white sm:text-[2rem]">{t.modalTitle}</h2>
+                  <p id={descriptionId} className="mt-2 max-w-md text-sm leading-6 text-slate-200/80">{t.modalBody}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(false)}
+                  disabled={busy}
+                  aria-label={t.back}
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/[0.08] text-white/80 transition hover:rotate-90 hover:bg-white/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-50"
+                ><X size={18}/></button>
+              </div>
+              <div className="relative mt-6 flex items-center gap-3">
+                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-amber-300 via-orange-400 to-rose-400 text-[#3b1c12] shadow-xl shadow-orange-950/20"><WandSparkles size={23}/></div>
+                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-cyan-300 to-blue-500 text-[#10213a] shadow-xl shadow-cyan-950/20"><BookOpen size={22}/></div>
+                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-fuchsia-400 to-violet-500 text-white shadow-xl shadow-violet-950/20"><PartyPopper size={22}/></div>
+                <span className="ms-1 text-xs font-semibold text-white/65">{t.modalEyebrow}</span>
+              </div>
+            </div>
+
+            <form onSubmit={createQuiz} className="p-6 sm:p-8">
+              <div className="mb-5">
+                <label htmlFor={`${dialogId}-quiz-name`} className="mb-2.5 flex items-center justify-between text-sm font-bold text-white">
+                  <span>{t.name}</span><span className="text-[11px] font-medium text-slate-500">0 / 120</span>
+                </label>
+                <input
+                  ref={titleInputRef}
+                  id={`${dialogId}-quiz-name`}
+                  value={quizTitle}
+                  onChange={(event) => setQuizTitle(event.target.value)}
+                  maxLength={120}
+                  required
+                  autoComplete="off"
+                  placeholder={t.namePlaceholder}
+                  className="w-full rounded-2xl border border-white/[0.12] bg-[#080e1c] px-4 py-4 text-base font-semibold text-white outline-none transition placeholder:font-normal placeholder:text-slate-600 hover:border-white/20 focus:border-violet-300/70 focus:ring-4 focus:ring-violet-400/[0.10]"
+                />
+              </div>
+              <div className="mb-6">
+                <label htmlFor={`${dialogId}-quiz-description`} className="mb-2.5 block text-sm font-bold text-white">{t.description}</label>
+                <textarea
+                  id={`${dialogId}-quiz-description`}
+                  value={description}
+                  onChange={(event) => setDescription(event.target.value)}
+                  maxLength={1000}
+                  rows={3}
+                  placeholder={t.descriptionPlaceholder}
+                  className="w-full resize-none rounded-2xl border border-white/[0.12] bg-[#080e1c] px-4 py-4 text-sm leading-6 text-white outline-none transition placeholder:text-slate-600 hover:border-white/20 focus:border-cyan-300/70 focus:ring-4 focus:ring-cyan-300/[0.08]"
+                />
+              </div>
+              {error && <p role="alert" className="mb-4 rounded-xl border border-rose-300/20 bg-rose-400/[0.08] px-3 py-2.5 text-sm text-rose-200">{error}</p>}
+              <div className="flex flex-col-reverse gap-3 border-t border-white/[0.08] pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(false)}
+                  disabled={busy}
+                  className="rounded-xl px-4 py-3 text-sm font-bold text-slate-400 transition hover:bg-white/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 disabled:opacity-50"
+                >{t.back}</button>
+                <button
+                  type="submit"
+                  disabled={!quizTitle.trim() || busy}
+                  className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-violet-500 via-fuchsia-500 to-rose-400 px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-fuchsia-950/30 transition hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#11172a] disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {busy ? <LoaderCircle size={17} className="animate-spin"/> : <Plus size={18}/>}
+                  {busy ? t.saving : t.createNow}
+                </button>
+              </div>
+            </form>
+          </section>
         </div>
-        {error && <p role="alert" className="mt-4 text-sm text-rose-300">{error}</p>}
-        {filtered.length===0 ? <div className="grid min-h-[340px] place-items-center px-5 py-12 text-center"><div className="max-w-md"><div className="mx-auto mb-5 grid h-20 w-20 place-items-center rounded-3xl border border-violet-300/20 bg-violet-400/10 text-violet-200"><Sparkles size={34}/></div><h2 className="text-2xl font-extrabold">{query?t.noResults:t.empty}</h2><p className="mt-3 leading-7 text-slate-400">{query?"":t.emptyText}</p>{!query&&<button onClick={()=>setModal(true)} className="mt-6 rounded-xl bg-white px-5 py-3 font-bold text-slate-950 transition hover:bg-violet-100">{t.createFirst}</button>}</div></div> :
-          <div className={view==="grid"?"grid gap-4 pt-5 sm:grid-cols-2 xl:grid-cols-3":"flex flex-col gap-3 pt-5"}>
-            {filtered.map(quiz=><article key={quiz.id} className={`group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111522]/90 p-5 transition hover:-translate-y-0.5 hover:border-violet-300/30 hover:bg-[#151a2a] ${view==="list"?"flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between":""}`}>
-              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-300/40 to-transparent opacity-0 transition group-hover:opacity-100"/>
-              <div className="min-w-0 flex-1"><div className="mb-4 flex items-center justify-between"><span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${quiz.status==="published"?"bg-emerald-400/10 text-emerald-300":quiz.status==="archived"?"bg-slate-400/10 text-slate-400":"bg-amber-300/10 text-amber-200"}`}>{quiz.status==="published"?t.published:quiz.status==="archived"?t.archived:t.draft}</span><span className="text-xs text-slate-500">{quiz.shared_permission? t.sharedBadge:t.owner}</span></div><h3 className="truncate text-lg font-bold">{quiz.title}</h3><p className="mt-2 line-clamp-2 min-h-10 text-sm leading-5 text-slate-400">{quiz.description||"—"}</p><div className="mt-5 flex items-center gap-2 text-xs text-slate-500"><Clock3 size={13}/>{new Date(quiz.updated_at).toLocaleDateString(language)}</div></div>
-              <div className="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-4 sm:mt-4 sm:justify-end sm:border-0 sm:pt-0"><button disabled title="Quiz editor is intentionally out of scope for this phase" className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-40"><Pencil size={14}/>{t.edit}</button><div className="ms-2 flex gap-1"><button title={t.duplicate} onClick={()=>duplicateQuiz(quiz)} className="rounded-xl p-2.5 text-slate-400 hover:bg-white/10 hover:text-white"><Copy size={16}/></button>{!quiz.shared_permission&&<button title={t.delete} onClick={()=>moveToTrash(quiz)} className="rounded-xl p-2.5 text-slate-400 hover:bg-rose-500/10 hover:text-rose-300"><Trash2 size={16}/></button>}</div></div>
-            </article>)}
-          </div>}
-      </section>
-      <footer className="flex flex-col items-center justify-between gap-2 px-2 py-7 text-xs text-slate-600 sm:flex-row"><span>© {new Date().getFullYear()} MegaClick Quiz</span><span>Made for creators <Sparkles className="inline" size={12}/></span></footer>
-    </div>
-    {modal&&<div className="fixed inset-0 z-50 grid place-items-center bg-black/75 p-4 backdrop-blur-sm" onMouseDown={e=>{if(e.target===e.currentTarget)setModal(false)}}><section role="dialog" aria-modal="true" aria-labelledby="new-quiz-title" className="w-full max-w-lg rounded-3xl border border-white/10 bg-[#121625] p-6 shadow-2xl shadow-black/60 sm:p-8"><div className="mb-6 flex items-start justify-between"><div><div className="mb-2 text-xs font-bold tracking-[.18em] text-violet-300">NEW CREATION</div><h2 id="new-quiz-title" className="text-2xl font-black">{t.create}</h2></div><button onClick={()=>setModal(false)} aria-label="Close" className="rounded-xl p-2 text-slate-400 hover:bg-white/10"><X size={19}/></button></div><label className="mb-2 block text-sm font-semibold">{t.nameLabel}</label><input autoFocus maxLength={120} value={title} onChange={e=>setTitle(e.target.value)} className="mb-5 w-full rounded-xl border border-white/10 bg-black/25 px-4 py-3.5 outline-none focus:border-violet-400" placeholder={t.nameLabel}/><label className="mb-2 block text-sm font-semibold">{t.description}</label><textarea maxLength={1000} rows={3} value={description} onChange={e=>setDescription(e.target.value)} className="w-full resize-none rounded-xl border border-white/10 bg-black/25 px-4 py-3.5 outline-none focus:border-violet-400" placeholder={t.description}/>{error&&<p role="alert" className="mt-3 text-sm text-rose-300">{error}</p>}<div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"><button onClick={()=>setModal(false)} className="rounded-xl border border-white/10 px-5 py-3 font-semibold text-slate-300 hover:bg-white/5">{t.cancel}</button><button disabled={!title.trim()||busy} onClick={createQuiz} className="rounded-xl bg-gradient-to-r from-violet-600 to-indigo-500 px-6 py-3 font-bold disabled:opacity-50">{busy?t.saving:t.createNow}</button></div></section></div>}
-  </main>;
+      )}
+    </main>
+  );
 }
