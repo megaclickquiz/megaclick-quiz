@@ -35,7 +35,6 @@ function readableError(error: unknown, fallback: string, messages: ReturnType<ty
 
   const message = error.message.toLowerCase();
   if (message.includes("invalid login credentials")) return messages.invalidCredentials;
-  if (message.includes("user already registered")) return messages.alreadyRegistered;
   if (message.includes("email not confirmed")) return messages.emailUnconfirmed;
   if (
     message.includes("provider") &&
