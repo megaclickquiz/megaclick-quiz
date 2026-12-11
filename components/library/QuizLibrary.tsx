@@ -7,7 +7,7 @@ import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import {
   Search, Plus, LayoutGrid, List, Settings2, Copy, Trash2,
-  Clock3, X, ArrowUpDown, BookOpen, RotateCcw, Archive,
+  Clock3, X, ArrowUpDown, BookOpen, UserRound, RotateCcw, Archive,
   ChevronDown, FolderOpen, LoaderCircle, Trash, ArrowUpRight,
 } from "lucide-react";
 import SignOutButton from "@/components/SignOutButton";
@@ -29,7 +29,7 @@ type Quiz = {
   shared_permission?: "viewer" | "editor";
 };
 
-type Tab = "all" | "shared" | "trash";
+type Tab = "all" | "mine" | "shared" | "trash";
 type View = "grid" | "list";
 
 export default function QuizLibrary({
@@ -93,7 +93,7 @@ export default function QuizLibrary({
   );
   const source = query.trim()
     ? (searchRows ?? [])
-    : tab === "shared" ? shared : tab === "trash" ? trash : all;
+    : tab === "shared" ? shared : tab === "trash" ? trash : tab === "mine" ? owned : all;
   const filtered = useMemo(() => [...source].sort((a, b) => {
     if (sort === "name") return a.title.localeCompare(b.title, language);
     if (sort === "oldest") return Date.parse(a.updated_at) - Date.parse(b.updated_at);
@@ -106,7 +106,9 @@ export default function QuizLibrary({
       ? hasMoreShared
       : tab === "trash"
         ? hasMoreTrash
-        : hasMoreOwned || hasMoreShared;
+        : tab === "mine"
+          ? hasMoreOwned
+          : hasMoreOwned || hasMoreShared;
 
   useEffect(() => {
     const term = query.trim();
@@ -210,7 +212,7 @@ export default function QuizLibrary({
       } else {
         const requests: Promise<void>[] = [];
 
-        if (tab === "all" && hasMoreOwned) {
+        if ((tab === "all" || tab === "mine") && hasMoreOwned) {
           requests.push((async () => {
             const { data, error: fetchError } = await client
               .from("quizzes")
@@ -227,7 +229,7 @@ export default function QuizLibrary({
           })());
         }
 
-        if (hasMoreShared) {
+        if ((tab === "all" || tab === "shared") && hasMoreShared) {
           requests.push((async () => {
             const { data: shareRows, error: sharesError } = await client
               .from("quiz_shares")
@@ -572,6 +574,9 @@ export default function QuizLibrary({
             <div className="flex flex-wrap gap-1.5 rounded-xl border border-[#293a50] bg-[#0c1726] p-1" role="tablist" aria-label={t.title}>
               <button type="button" role="tab" aria-selected={tab === "all"} onClick={() => setTab("all")} className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-bold transition sm:px-4 ${tab === "all" ? "border border-[#435a78] bg-[#22344b] text-[#f3f6fb]" : "border border-transparent text-[#96a6ba] hover:bg-[#1a293b] hover:text-[#e8eef6]"}`}>
                 <FolderOpen size={15}/>{t.all}<span className="rounded-md bg-white/[0.08] px-1.5 py-0.5 text-[11px] tabular-nums">{counts.owned + counts.shared}</span>
+              </button>
+              <button type="button" role="tab" aria-selected={tab === "mine"} onClick={() => setTab("mine")} className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-bold transition sm:px-4 ${tab === "mine" ? "border border-[#435a78] bg-[#22344b] text-[#f3f6fb]" : "border border-transparent text-[#96a6ba] hover:bg-[#1a293b] hover:text-[#e8eef6]"}`}>
+                <UserRound size={15}/>{t.mine}<span className="rounded-md bg-white/[0.08] px-1.5 py-0.5 text-[11px] tabular-nums">{counts.owned}</span>
               </button>
               <button type="button" role="tab" aria-selected={tab === "shared"} onClick={() => setTab("shared")} className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-bold transition sm:px-4 ${tab === "shared" ? "border border-[#435a78] bg-[#22344b] text-[#f3f6fb]" : "border border-transparent text-[#96a6ba] hover:bg-[#1a293b] hover:text-[#e8eef6]"}`}>
                 <Archive size={15}/>{t.shared}<span className="rounded-md bg-white/[0.08] px-1.5 py-0.5 text-[11px] tabular-nums">{counts.shared}</span>
