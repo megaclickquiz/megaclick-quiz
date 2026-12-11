@@ -69,7 +69,7 @@ export default function QuizLibrary({
   const [busy, setBusy] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [notice, setNotice] = useState("");
-  const [error, setError] = useState("");
+  const [error, setError] = useState(initialError ? t.actionError : "");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [accountEmail, setAccountEmail] = useState("");
   const dialogRef = useRef<HTMLElement>(null);
@@ -620,7 +620,7 @@ export default function QuizLibrary({
             <form onSubmit={createQuiz} className="p-6 sm:p-8">
               <div className="mb-5">
                 <label htmlFor={`${dialogId}-quiz-name`} className="mb-2.5 flex items-center justify-between text-sm font-bold text-white">
-                  <span>{t.name}</span><span className="text-[11px] font-medium text-slate-500">0 / 120</span>
+                  <span>{t.name}</span><span className="text-[11px] font-medium text-slate-500">{quizTitle.length} / 120</span>
                 </label>
                 <input
                   ref={titleInputRef}
