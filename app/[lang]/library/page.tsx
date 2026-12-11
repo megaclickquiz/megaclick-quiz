@@ -21,7 +21,7 @@ export default async function LibraryPage(props: { params: Promise<{ lang: strin
 
   const [ownedResult, sharesResult] = await Promise.all([
     supabase.from("quizzes")
-      .select("id,title,description,status,created_at,updated_at,owner_id")
+      .select("id,title,description,status,content,created_at,updated_at,owner_id")
       .eq("owner_id", userId)
       .is("deleted_at", null)
       .order("updated_at", { ascending: false })
