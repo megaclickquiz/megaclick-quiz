@@ -41,6 +41,7 @@ export default function QuizLibrary({
   initialSharedOffset,
   setupRequired,
   initialError,
+  initialCounts,
 }: {
   language: string;
   initialOwned: Quiz[];
@@ -50,6 +51,7 @@ export default function QuizLibrary({
   initialSharedOffset: number;
   setupRequired: boolean;
   initialError: boolean;
+  initialCounts: { owned: number; shared: number; trash: number };
 }) {
   const t = getLibraryLabels(language);
   const router = useRouter();
@@ -74,6 +76,7 @@ export default function QuizLibrary({
   const [error, setError] = useState(initialError ? t.actionError : "");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [accountEmail, setAccountEmail] = useState("");
+  const [counts, setCounts] = useState(initialCounts);
   const dialogRef = useRef<HTMLElement>(null);
   const titleInputRef = useRef<HTMLInputElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
@@ -278,6 +281,7 @@ export default function QuizLibrary({
         .single();
       if (insertError || !data) throw insertError ?? new Error("create_failed");
       setOwned((current) => [data as Quiz, ...current]);
+      setCounts((current) => ({ ...current, owned: current.owned + 1 }));
       setHasMoreOwned(true);
       setModalOpen(false);
       setQuizTitle("");
@@ -316,6 +320,7 @@ export default function QuizLibrary({
         .single();
       if (copyError || !data) throw copyError ?? new Error("copy_failed");
       setOwned((current) => [data as Quiz, ...current]);
+      setCounts((current) => ({ ...current, owned: current.owned + 1 }));
       setNotice(t.createSuccess);
     } catch {
       setError(t.actionError);
@@ -335,6 +340,7 @@ export default function QuizLibrary({
     }
     setOwned((current) => current.filter((item) => item.id !== quiz.id));
     setTrash((current) => [{ ...quiz, deleted_at: new Date().toISOString() }, ...current]);
+    setCounts((current) => ({ ...current, owned: Math.max(0, current.owned - 1), trash: current.trash + 1 }));
     setHasMoreTrash(true);
     setNotice(t.trashSuccess);
   }
@@ -351,6 +357,7 @@ export default function QuizLibrary({
     }
     setTrash((current) => current.filter((item) => item.id !== quiz.id));
     setOwned((current) => [{ ...quiz, deleted_at: null, updated_at: new Date().toISOString() }, ...current]);
+    setCounts((current) => ({ ...current, owned: current.owned + 1, trash: Math.max(0, current.trash - 1) }));
     setNotice(t.restoreSuccess);
   }
 
@@ -366,6 +373,7 @@ export default function QuizLibrary({
       return;
     }
     setTrash((current) => current.filter((item) => item.id !== quiz.id));
+    setCounts((current) => ({ ...current, trash: Math.max(0, current.trash - 1) }));
   }
 
   const titleId = `${dialogId}-title`;
@@ -433,7 +441,7 @@ export default function QuizLibrary({
             <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
               <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.055] px-4 py-3 backdrop-blur">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-amber-300 to-orange-400 text-[#3c1a0b] shadow-lg shadow-orange-950/25"><PartyPopper size={20}/></span>
-                <div><p className="text-xl font-black tabular-nums">{all.length}</p><p className="text-[11px] font-medium text-slate-400">{t.all}</p></div>
+                <div><p className="text-xl font-black tabular-nums">{counts.owned + counts.shared}</p><p className="text-[11px] font-medium text-slate-400">{t.all}</p></div>
               </div>
               <button
                 type="button"
@@ -468,13 +476,13 @@ export default function QuizLibrary({
           <div className="flex flex-col gap-4 border-b border-white/[0.075] pb-5 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex flex-wrap gap-1.5 rounded-2xl bg-black/25 p-1.5" role="tablist" aria-label={t.title}>
               <button type="button" role="tab" aria-selected={tab === "all"} onClick={() => setTab("all")} className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-bold transition sm:px-4 ${tab === "all" ? "bg-gradient-to-r from-violet-500/25 to-fuchsia-500/15 text-white shadow-inner shadow-white/[0.04]" : "text-slate-400 hover:text-white"}`}>
-                <FolderOpen size={15}/>{t.all}<span className="rounded-md bg-white/[0.08] px-1.5 py-0.5 text-[11px] tabular-nums">{all.length}</span>
+                <FolderOpen size={15}/>{t.all}<span className="rounded-md bg-white/[0.08] px-1.5 py-0.5 text-[11px] tabular-nums">{counts.owned + counts.shared}</span>
               </button>
               <button type="button" role="tab" aria-selected={tab === "shared"} onClick={() => setTab("shared")} className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-bold transition sm:px-4 ${tab === "shared" ? "bg-gradient-to-r from-cyan-400/20 to-blue-500/15 text-white shadow-inner shadow-white/[0.04]" : "text-slate-400 hover:text-white"}`}>
-                <Archive size={15}/>{t.shared}<span className="rounded-md bg-white/[0.08] px-1.5 py-0.5 text-[11px] tabular-nums">{shared.length}</span>
+                <Archive size={15}/>{t.shared}<span className="rounded-md bg-white/[0.08] px-1.5 py-0.5 text-[11px] tabular-nums">{counts.shared}</span>
               </button>
               <button type="button" role="tab" aria-selected={tab === "trash"} onClick={() => setTab("trash")} className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-bold transition sm:px-4 ${tab === "trash" ? "bg-gradient-to-r from-rose-400/20 to-orange-400/15 text-white shadow-inner shadow-white/[0.04]" : "text-slate-400 hover:text-white"}`}>
-                <Trash size={15}/>{t.trash}<span className="rounded-md bg-white/[0.08] px-1.5 py-0.5 text-[11px] tabular-nums">{trash.length}</span>
+                <Trash size={15}/>{t.trash}<span className="rounded-md bg-white/[0.08] px-1.5 py-0.5 text-[11px] tabular-nums">{counts.trash}</span>
               </button>
             </div>
 
