@@ -53,7 +53,7 @@ export default async function LibraryPage(props: { params: Promise<{ lang: strin
       .order("id", { ascending: false })
       .limit(PAGE_SIZE + 1),
     supabase.from("quizzes")
-      .select(QUIZ_FIELDS)
+      .select(QUIZ_FIELDS, { count: "exact" })
       .eq("owner_id", userId)
       .not("deleted_at", "is", null)
       .order("deleted_at", { ascending: false })
