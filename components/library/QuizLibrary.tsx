@@ -67,6 +67,10 @@ export default function QuizLibrary({
   const [view, setView] = useState<View>("grid");
   const [sort, setSort] = useState("recent");
   const [query, setQuery] = useState("");
+  const [searchRows, setSearchRows] = useState<Quiz[] | null>(null);
+  const [searchOffset, setSearchOffset] = useState(0);
+  const [hasMoreSearch, setHasMoreSearch] = useState(false);
+  const [searchLoading, setSearchLoading] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [quizTitle, setQuizTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -86,24 +90,76 @@ export default function QuizLibrary({
     () => [...owned, ...shared.filter((item) => !owned.some((own) => own.id === item.id))],
     [owned, shared],
   );
-  const source = tab === "shared" ? shared : tab === "trash" ? trash : all;
-  const filtered = useMemo(() => {
-    const needle = query.trim().toLocaleLowerCase(language);
-    const rows = source.filter((item) =>
-      `${item.title} ${item.description}`.toLocaleLowerCase(language).includes(needle)
-    );
-    return [...rows].sort((a, b) => {
-      if (sort === "name") return a.title.localeCompare(b.title, language);
-      if (sort === "oldest") return Date.parse(a.updated_at) - Date.parse(b.updated_at);
-      return Date.parse(b.updated_at) - Date.parse(a.updated_at);
-    });
-  }, [source, query, sort, language]);
+  const source = query.trim()
+    ? (searchRows ?? [])
+    : tab === "shared" ? shared : tab === "trash" ? trash : all;
+  const filtered = useMemo(() => [...source].sort((a, b) => {
+    if (sort === "name") return a.title.localeCompare(b.title, language);
+    if (sort === "oldest") return Date.parse(a.updated_at) - Date.parse(b.updated_at);
+    return Date.parse(b.updated_at) - Date.parse(a.updated_at);
+  }), [source, sort, language]);
 
-  const canLoadMore = tab === "shared"
-    ? hasMoreShared
-    : tab === "trash"
-      ? hasMoreTrash
-      : hasMoreOwned || hasMoreShared;
+  const canLoadMore = query.trim()
+    ? hasMoreSearch
+    : tab === "shared"
+      ? hasMoreShared
+      : tab === "trash"
+        ? hasMoreTrash
+        : hasMoreOwned || hasMoreShared;
+
+  useEffect(() => {
+    const term = query.trim();
+    if (!term) {
+      setSearchRows(null);
+      setSearchOffset(0);
+      setHasMoreSearch(false);
+      setSearchLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setSearchRows([]);
+    setSearchOffset(0);
+    setHasMoreSearch(false);
+    setSearchLoading(true);
+    setError("");
+
+    const timer = window.setTimeout(async () => {
+      try {
+        const client = getAuthClient();
+        const { data: authData, error: authError } = await client.auth.getUser();
+        if (authError || !authData.user) throw new Error("unauthorized");
+
+        const { data, error: searchError } = await client.rpc("search_library_quizzes", {
+          p_query: term,
+          p_tab: tab,
+          p_sort: sort,
+          p_limit: PAGE_SIZE + 1,
+          p_offset: 0,
+        });
+        if (searchError) throw searchError;
+        const rows = (data ?? []) as Quiz[];
+        if (!cancelled) {
+          setSearchRows(rows.slice(0, PAGE_SIZE));
+          setSearchOffset(Math.min(rows.length, PAGE_SIZE));
+          setHasMoreSearch(rows.length > PAGE_SIZE);
+        }
+      } catch {
+        if (!cancelled) {
+          setSearchRows([]);
+          setHasMoreSearch(false);
+          setError(t.actionError);
+        }
+      } finally {
+        if (!cancelled) setSearchLoading(false);
+      }
+    }, 250);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [query, tab, sort, t.actionError]);
 
   const loadMore = useCallback(async () => {
     if (loadingMore || !canLoadMore || setupRequired) return;
@@ -115,6 +171,26 @@ export default function QuizLibrary({
       const { data: authData, error: authError } = await client.auth.getUser();
       if (authError || !authData.user) throw new Error("unauthorized");
       const userId = authData.user.id;
+
+      if (query.trim()) {
+        const { data, error: searchError } = await client.rpc("search_library_quizzes", {
+          p_query: query.trim(),
+          p_tab: tab,
+          p_sort: sort,
+          p_limit: PAGE_SIZE + 1,
+          p_offset: searchOffset,
+        });
+        if (searchError) throw searchError;
+        const rows = (data ?? []) as Quiz[];
+        const page = rows.slice(0, PAGE_SIZE);
+        setSearchRows((current) => [
+          ...(current ?? []),
+          ...page.filter((row) => !(current ?? []).some((item) => item.id === row.id)),
+        ]);
+        setSearchOffset((current) => current + page.length);
+        setHasMoreSearch(rows.length > PAGE_SIZE);
+        return;
+      }
 
       if (tab === "trash") {
         if (!hasMoreTrash) return;
@@ -188,8 +264,9 @@ export default function QuizLibrary({
       setLoadingMore(false);
     }
   }, [
-    loadingMore, canLoadMore, setupRequired, tab, hasMoreTrash, hasMoreOwned,
-    hasMoreShared, trash.length, owned.length, sharedOffset, t.actionError,
+    loadingMore, canLoadMore, setupRequired, tab, query, sort, searchOffset,
+    hasMoreTrash, hasMoreOwned, hasMoreShared, trash.length, owned.length,
+    sharedOffset, t.actionError,
   ]);
 
   useEffect(() => {
@@ -330,16 +407,19 @@ export default function QuizLibrary({
   async function moveToTrash(quiz: Quiz) {
     if (quiz.shared_permission) return;
     setError("");
-    const { error: updateError } = await getAuthClient()
+    const deletedAt = new Date().toISOString();
+    const { data: updated, error: updateError } = await getAuthClient()
       .from("quizzes")
-      .update({ deleted_at: new Date().toISOString() })
-      .eq("id", quiz.id);
-    if (updateError) {
+      .update({ deleted_at: deletedAt })
+      .eq("id", quiz.id)
+      .select("id")
+      .maybeSingle();
+    if (updateError || !updated) {
       setError(t.actionError);
       return;
     }
     setOwned((current) => current.filter((item) => item.id !== quiz.id));
-    setTrash((current) => [{ ...quiz, deleted_at: new Date().toISOString() }, ...current]);
+    setTrash((current) => [{ ...quiz, deleted_at: deletedAt, updated_at: deletedAt }, ...current]);
     setCounts((current) => ({ ...current, owned: Math.max(0, current.owned - 1), trash: current.trash + 1 }));
     setHasMoreTrash(true);
     setNotice(t.trashSuccess);
@@ -347,11 +427,13 @@ export default function QuizLibrary({
 
   async function restoreQuiz(quiz: Quiz) {
     setError("");
-    const { error: restoreError } = await getAuthClient()
+    const { data: restored, error: restoreError } = await getAuthClient()
       .from("quizzes")
       .update({ deleted_at: null })
-      .eq("id", quiz.id);
-    if (restoreError) {
+      .eq("id", quiz.id)
+      .select("id")
+      .maybeSingle();
+    if (restoreError || !restored) {
       setError(t.actionError);
       return;
     }
@@ -364,11 +446,13 @@ export default function QuizLibrary({
   async function deleteForever(quiz: Quiz) {
     if (!window.confirm(t.confirmDelete)) return;
     setError("");
-    const { error: deleteError } = await getAuthClient()
+    const { data: deleted, error: deleteError } = await getAuthClient()
       .from("quizzes")
       .delete()
-      .eq("id", quiz.id);
-    if (deleteError) {
+      .eq("id", quiz.id)
+      .select("id")
+      .maybeSingle();
+    if (deleteError || !deleted) {
       setError(t.actionError);
       return;
     }
@@ -513,7 +597,11 @@ export default function QuizLibrary({
             </div>
           </div>
 
-          {filtered.length === 0 ? (
+          {searchLoading ? (
+            <div className="grid min-h-[300px] place-items-center text-sm font-medium text-[#9eacc0]" role="status">
+              <span className="inline-flex items-center gap-2"><LoaderCircle size={17} className="animate-spin"/>{t.loading}</span>
+            </div>
+          ) : filtered.length === 0 ? (
             <div className="grid min-h-[360px] place-items-center px-5 py-12 text-center">
               <div className="max-w-md">
                 <div className="mx-auto mb-6 grid h-20 w-20 place-items-center rounded-2xl border border-[#354a64] bg-[#1b2b41] text-[#a8bdd7]">
