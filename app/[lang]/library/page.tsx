@@ -40,14 +40,14 @@ export default async function LibraryPage(props: { params: Promise<{ lang: strin
 
   const [ownedResult, sharesResult, trashResult] = await Promise.all([
     supabase.from("quizzes")
-      .select(QUIZ_FIELDS)
+      .select(QUIZ_FIELDS, { count: "exact" })
       .eq("owner_id", userId)
       .is("deleted_at", null)
       .order("updated_at", { ascending: false })
       .order("id", { ascending: false })
       .limit(PAGE_SIZE + 1),
     supabase.from("quiz_shares")
-      .select("id,quiz_id,permission,created_at")
+      .select("id,quiz_id,permission,created_at", { count: "exact" })
       .eq("shared_with", userId)
       .order("created_at", { ascending: false })
       .order("id", { ascending: false })
@@ -94,6 +94,7 @@ export default async function LibraryPage(props: { params: Promise<{ lang: strin
         trash: (trashResult.data?.length ?? 0) > PAGE_SIZE,
       }}
       initialSharedOffset={Math.min(shareRows.length, PAGE_SIZE)}
+      initialCounts={{ owned: ownedResult.count ?? ownedResult.data?.length ?? 0, shared: sharesResult.count ?? shareRows.length, trash: trashResult.count ?? trashResult.data?.length ?? 0 }}
       setupRequired={setupRequired}
       initialError={initialError}
     />
