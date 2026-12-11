@@ -3,12 +3,12 @@
 import {
   useCallback, useEffect, useId, useMemo, useRef, useState,
 } from "react";
+import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import {
-  Search, Plus, LayoutGrid, List, Settings2, Pencil, Copy, Trash2,
+  Search, Plus, LayoutGrid, List, Settings2, Copy, Trash2,
   Clock3, Sparkles, X, ArrowUpDown, BookOpen, RotateCcw, Archive,
-  ChevronDown, Check, MoreHorizontal, WandSparkles, FolderOpen,
-  ShieldCheck, LoaderCircle, PartyPopper, Trash, ArrowUpRight,
+  ChevronDown, WandSparkles, FolderOpen, LoaderCircle, PartyPopper, Trash, ArrowUpRight,
 } from "lucide-react";
 import SignOutButton from "@/components/SignOutButton";
 import { getAuthClient } from "@/lib/supabase/auth-client";
@@ -40,6 +40,7 @@ export default function QuizLibrary({
   initialHasMore,
   initialSharedOffset,
   setupRequired,
+  initialError,
 }: {
   language: string;
   initialOwned: Quiz[];
@@ -48,6 +49,7 @@ export default function QuizLibrary({
   initialHasMore: { owned: boolean; shared: boolean; trash: boolean };
   initialSharedOffset: number;
   setupRequired: boolean;
+  initialError: boolean;
 }) {
   const t = getLibraryLabels(language);
   const router = useRouter();
