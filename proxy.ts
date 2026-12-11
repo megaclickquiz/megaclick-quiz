@@ -42,6 +42,20 @@ function isAccountPath(segments: string[]) {
   );
 }
 
+function applyAccountSecurityHeaders(response: NextResponse) {
+  response.headers.set("X-Content-Type-Options", "nosniff");
+  response.headers.set("X-Frame-Options", "DENY");
+  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  response.headers.set("Cache-Control", "private, no-store, max-age=0");
+
+  if (process.env.NODE_ENV === "production") {
+    response.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  }
+
+  return response;
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const segments = pathname.split("/").filter(Boolean);
@@ -54,7 +68,7 @@ export async function proxy(request: NextRequest) {
     if (isProtectedSystemPath(segments) || isAccountPath(segments)) {
       const { response, claims } = await refreshSupabaseSession(request, requestHeaders);
       response.cookies.set("megaclick-language", first, LANGUAGE_COOKIE);
-      response.headers.set("Cache-Control", "private, no-store, max-age=0");
+      applyAccountSecurityHeaders(response);
 
       if (isProtectedSystemPath(segments) && !claims?.sub) {
         const loginUrl = request.nextUrl.clone();
@@ -67,7 +81,7 @@ export async function proxy(request: NextRequest) {
           redirectResponse.cookies.set(cookie);
         });
         redirectResponse.cookies.set("megaclick-language", first, LANGUAGE_COOKIE);
-        redirectResponse.headers.set("Cache-Control", "private, no-store, max-age=0");
+        applyAccountSecurityHeaders(redirectResponse);
         return redirectResponse;
       }
 
