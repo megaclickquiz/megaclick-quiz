@@ -721,3 +721,407 @@ main:has([role="tablist"]) :is(button, a, input, textarea, select):focus-visible
     transition-duration: .01ms !important;
   }
 }
+
+
+/* -------------------------------------------------------------------------- */
+/* Dark theme — same premium design language, tuned for the MegaClick home.   */
+/* -------------------------------------------------------------------------- */
+main[data-theme="dark"]:has([role="tablist"]) {
+  color-scheme: dark;
+  --mc-ink: #eef3fb;
+  --mc-muted: #aab8cc;
+  --mc-subtle: #8292aa;
+  --mc-line: #2a3b53;
+  --mc-surface: #142238;
+  --mc-canvas: #0a1220;
+  --mc-indigo: #858cf3;
+  --mc-indigo-deep: #6f79e5;
+  --mc-teal: #48b8b0;
+  --mc-coral: #efa18d;
+  background:
+    radial-gradient(ellipse at 50% -15%, rgba(83, 102, 162, .14), transparent 48%),
+    #0a1220 !important;
+  color: #eef3fb !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) > div.fixed {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(111, 118, 232, .12), transparent 34%),
+    radial-gradient(ellipse at 88% 12%, rgba(42, 177, 170, .09), transparent 31%),
+    linear-gradient(180deg, #0b1423 0%, #0a1220 58%, #0a1220 100%) !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) header {
+  border-color: #26384f !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) header > a > span:last-child {
+  color: #edf3fb !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) header > a > span:last-child span {
+  color: #91a2bb !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) header button {
+  border-color: #30435e !important;
+  background: rgba(20, 35, 56, .82) !important;
+  color: #c5d1e2 !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .18);
+}
+
+main[data-theme="dark"]:has([role="tablist"]) header button:hover {
+  border-color: #526b91 !important;
+  background: #1c2e48 !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .24);
+}
+
+main[data-theme="dark"]:has([role="tablist"]) header [role="dialog"] {
+  border-color: #354b68 !important;
+  background: rgba(19, 31, 49, .98) !important;
+  color: #edf3fb !important;
+  box-shadow: 0 24px 65px rgba(0, 0, 0, .48) !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) header [role="dialog"] p,
+main[data-theme="dark"]:has([role="tablist"]) header [role="dialog"] p:first-child {
+  color: #c0cde0 !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) header [role="dialog"] button {
+  border-color: #3b506d !important;
+  color: #d9e2ef !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) > div.relative > section:first-of-type {
+  border-color: #2d415d !important;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(100, 111, 226, .18), transparent 25%),
+    radial-gradient(circle at 72% 100%, rgba(38, 174, 165, .13), transparent 30%),
+    linear-gradient(112deg, #142238 0%, #17263d 53%, #142b34 100%) !important;
+  box-shadow: 0 18px 52px rgba(0, 0, 0, .22), 0 2px 7px rgba(0, 0, 0, .14) !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) > div.relative > section:first-of-type::before {
+  border-color: rgba(135, 143, 246, .15);
+  box-shadow: 0 0 0 28px rgba(135, 143, 246, .035), 0 0 0 58px rgba(72, 184, 176, .035);
+}
+
+main[data-theme="dark"]:has([role="tablist"]) > div.relative > section:first-of-type [class*="tracking"] {
+  color: #a9b5ff !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) > div.relative > section:first-of-type h1 {
+  color: #f3f6fc !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) > div.relative > section:first-of-type p {
+  color: #b4c1d4 !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) > div.relative > section:first-of-type div:has(> span > svg) {
+  border-color: #354a67 !important;
+  background: rgba(22, 39, 61, .86) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .16);
+}
+
+main[data-theme="dark"]:has([role="tablist"]) > div.relative > section:first-of-type div:has(> span > svg) > span {
+  background: linear-gradient(145deg, #303963, #1c484b) !important;
+  color: #c1caff !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) > div.relative > section:first-of-type div:has(> span > svg) p:first-child {
+  color: #f0f4fb !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) > div.relative > section:first-of-type div:has(> span > svg) p:last-child {
+  color: #a5b4c9 !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) [role="alert"] {
+  border-color: rgba(247, 153, 163, .28) !important;
+  background: #38232e !important;
+  color: #f0c3ca !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) [role="status"] {
+  color: #b9c6d8;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) > div.relative > section:has([role="tablist"]) {
+  border-color: #2a3c54 !important;
+  background: rgba(17, 29, 46, .96) !important;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, .23), 0 2px 8px rgba(0, 0, 0, .13) !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) [role="tablist"] {
+  border-color: #2a3d57 !important;
+  background: #0c1727 !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) [role="tab"][aria-selected="false"] {
+  color: #9eafc5 !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) [role="tab"][aria-selected="false"]:hover {
+  color: #e4ebf6 !important;
+  background: #1a2a40 !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) [role="tab"][aria-selected="true"] {
+  border-color: #415675 !important;
+  background: linear-gradient(135deg, #263b58, #223c4a) !important;
+  color: #f2f6fc !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .22) !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) [role="tab"] span {
+  background: rgba(255, 255, 255, .09) !important;
+  color: #bfccdc !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) label:has(> input),
+main[data-theme="dark"]:has([role="tablist"]) label:has(> select) {
+  color: #c2cfe0 !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) input:not([type="checkbox"]),
+main[data-theme="dark"]:has([role="tablist"]) select,
+main[data-theme="dark"]:has([role="tablist"]) textarea {
+  border-color: #344963 !important;
+  background: #0d1929 !important;
+  color: #edf3fb !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .18);
+}
+
+main[data-theme="dark"]:has([role="tablist"]) input:not([type="checkbox"])::placeholder,
+main[data-theme="dark"]:has([role="tablist"]) textarea::placeholder {
+  color: #8293aa !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) input:not([type="checkbox"]):focus,
+main[data-theme="dark"]:has([role="tablist"]) select:focus,
+main[data-theme="dark"]:has([role="tablist"]) textarea:focus {
+  border-color: #858cf3 !important;
+  background: #101f32 !important;
+  box-shadow: 0 0 0 4px rgba(133, 140, 243, .16) !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section:has([role="tablist"]) > div:first-child {
+  border-color: #293b52 !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section:has([role="tablist"]) > div:first-child > div:last-child > div[aria-label] {
+  border-color: #334962 !important;
+  background: #0e1a2b !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .2);
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section:has([role="tablist"]) button[aria-pressed="true"] {
+  background: #303b70 !important;
+  color: #c7ccff !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section:has([role="tablist"]) button[aria-pressed="false"] {
+  color: #90a1b8 !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) article {
+  border-color: #2b3e57 !important;
+  background: linear-gradient(145deg, #16263c 0%, #132238 100%) !important;
+  box-shadow: 0 7px 20px rgba(0, 0, 0, .19), 0 1px 3px rgba(0, 0, 0, .12) !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) article:hover {
+  border-color: #526887 !important;
+  background: linear-gradient(145deg, #1a2d46 0%, #172941 100%) !important;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, .3), 0 3px 9px rgba(0, 0, 0, .16) !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) article h3 {
+  color: #f0f4fb !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) article p {
+  color: #a9b8cc !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) article > div:first-child > div:first-child > span:first-child {
+  border-color: #3b4e67 !important;
+  background: #24364d !important;
+  color: #c0cede !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) article > div:first-child > div:first-child > span:first-child:has(span.bg-\[\\#83bfa9\\]) {
+  border-color: #315f58 !important;
+  background: #1b403b !important;
+  color: #a0e0c6 !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) article > div:first-child > div:last-child {
+  color: #8799b0 !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) article > div:last-child {
+  border-color: #2a3c53 !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) article button:first-child {
+  border-color: #3a4f6b !important;
+  background: #1b2d44 !important;
+  color: #cfdaea !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) article button:first-child:hover {
+  border-color: #647ba1 !important;
+  background: #29395f !important;
+  color: #dce0ff !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) article button[title],
+main[data-theme="dark"]:has([role="tablist"]) article button[aria-label] {
+  color: #94a5bc !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) article button[title]:hover,
+main[data-theme="dark"]:has([role="tablist"]) article button[aria-label]:hover {
+  background: rgba(239, 125, 119, .13) !important;
+  color: #f0a39a !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section:has([role="tablist"]) > div:has(> div[aria-live]) > div {
+  color: #8fa0b7 !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section:has([role="tablist"]) > div:has(> div[aria-live]) button {
+  border-color: #354a65 !important;
+  background: #15263d !important;
+  color: #c1cede !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section:has([role="tablist"]) > div:has(> div[aria-live]) button:hover {
+  border-color: #536c8e !important;
+  background: #203650 !important;
+  color: #eef3fb !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) > div.relative > footer {
+  color: #8496ae !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) > div.relative > footer span:last-child {
+  color: #9da6ff !important;
+}
+
+/* Empty states and notices */
+main[data-theme="dark"]:has([role="tablist"]) section:has([role="tablist"]) h2 {
+  color: #eaf0fa !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section:has([role="tablist"]) p {
+  color: #a6b6ca;
+}
+
+/* Create dialog */
+main[data-theme="dark"]:has([role="tablist"]) .fixed:has(> section[role="dialog"]) {
+  background: rgba(3, 8, 16, .78) !important;
+  backdrop-filter: blur(18px) saturate(130%) !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section[role="dialog"] {
+  border-color: #3a4d68 !important;
+  background: #111e30 !important;
+  color: #eef3fb !important;
+  box-shadow: 0 34px 100px rgba(0, 0, 0, .62), 0 8px 24px rgba(0, 0, 0, .26) !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section[role="dialog"] > div:first-child {
+  border-color: #354963 !important;
+  background:
+    radial-gradient(circle at 93% 8%, rgba(114, 117, 239, .18), transparent 29%),
+    radial-gradient(circle at 76% 100%, rgba(39, 173, 164, .13), transparent 32%),
+    linear-gradient(120deg, #1a2a43 0%, #1a2c43 48%, #16333a 100%) !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section[role="dialog"] > div:first-child [class*="tracking"] {
+  color: #b1b7ff !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section[role="dialog"] h2 {
+  color: #f2f5fb !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section[role="dialog"] p {
+  color: #adbed2 !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section[role="dialog"] > div:first-child button {
+  border-color: #455c79 !important;
+  background: rgba(24, 43, 66, .86) !important;
+  color: #d2deed !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section[role="dialog"] form {
+  background: #111e30 !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section[role="dialog"] form label {
+  color: #d2deed !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section[role="dialog"] form label span:last-child {
+  color: #879ab3 !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section[role="dialog"] form input,
+main[data-theme="dark"]:has([role="tablist"]) section[role="dialog"] form textarea {
+  border-color: #3a506b !important;
+  background: #0b1727 !important;
+  color: #edf3fb !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section[role="dialog"] form input::placeholder,
+main[data-theme="dark"]:has([role="tablist"]) section[role="dialog"] form textarea::placeholder {
+  color: #8192a9 !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section[role="dialog"] form input:focus,
+main[data-theme="dark"]:has([role="tablist"]) section[role="dialog"] form textarea:focus {
+  border-color: #858cf3 !important;
+  background: #102039 !important;
+  box-shadow: 0 0 0 4px rgba(133, 140, 243, .16) !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section[role="dialog"] form > div:last-child {
+  border-color: #2c405a !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section[role="dialog"] form > div:last-child > button:first-child {
+  color: #adbed2 !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section[role="dialog"] form > div:last-child > button:first-child:hover {
+  background: #1b2c44 !important;
+  color: #f1f5fb !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) section[role="dialog"] form > div:last-child > button:last-child {
+  border-color: #626cda !important;
+  background: linear-gradient(105deg, #5e68df 0%, #6075d8 58%, #2f969b 100%) !important;
+  color: #fff !important;
+}
+
+main[data-theme="dark"]:has([role="tablist"]) :is(button, a, input, textarea, select):focus-visible {
+  outline-color: rgba(151, 160, 255, .68) !important;
+}
+
+/* Respect both selected theme values without affecting the rest of the site. */
+main[data-theme="light"]:has([role="tablist"]) {
+  color-scheme: light;
+}
+
+@media (max-width: 767px) {
+  main[data-theme="dark"]:has([role="tablist"]) > div.relative > section:first-of-type {
+    padding: 25px 22px !important;
+  }
+}
