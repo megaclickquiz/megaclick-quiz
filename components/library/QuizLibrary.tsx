@@ -100,7 +100,7 @@ function QuizArtwork({ variant = 0, hero = false }: { variant?: number; hero?: b
 
         <g transform="translate(75 105) rotate(-12)">
           <rect x="0" y="0" width="58" height="58" rx="12" fill={colors.tile} stroke={colors.left} strokeWidth="2" />
-          <rect x="5" y="5" width="48" height="48" rx="9" fill="url(#" + id + "-tile)" opacity=".18" />
+          <rect x="5" y="5" width="48" height="48" rx="9" fill={"url(#" + id + "-tile)"} opacity=".18" />
           <text x="29" y="40" textAnchor="middle" fontSize="34" fontWeight="800" fill="#c9faff">?</text>
         </g>
         <g transform="translate(389 83) rotate(10)">
