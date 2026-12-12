@@ -20,8 +20,14 @@ function safeNextUrl(request: NextRequest, language: string): URL {
 }
 
 function failureUrl(request: NextRequest, language: string): URL {
+  const next = request.nextUrl.searchParams.get("next");
+  if (next === `/${language}/reset-password`) {
+    return new URL(`/${language}/reset-password`, request.url);
+  }
   return new URL(`/${language}/login?auth_error=callback`, request.url);
 }
+
+export const dynamic = "force-dynamic";
 
 function redirectNoStore(destination: URL) {
   const response = NextResponse.redirect(destination, 303);
