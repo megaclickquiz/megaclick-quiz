@@ -44,6 +44,7 @@ export type AuthTranslation = {
   emailUnconfirmed: string;
   loading: string;
   captchaRequired: string;
+  emailRateLimited: string;
   backToSite: string;
   signOut: string;
   signOutError: string;
@@ -93,6 +94,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "כבר קיים חשבון עם כתובת האימייל הזו.",
     emailUnconfirmed: "יש לאמת את כתובת האימייל לפני ההתחברות.",
     captchaRequired: "יש להשלים את בדיקת האבטחה כדי להמשיך.",
+    emailRateLimited: "נשלחו יותר מדי הודעות בזמן קצר. יש להמתין מעט ולנסות שוב.",
 
     loading: "רק רגע...",
     backToSite: "חזרה לאתר",
@@ -142,6 +144,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "An account with this email already exists.",
     emailUnconfirmed: "Please verify your email address before signing in.",
     captchaRequired: "Please complete the security check to continue.",
+    emailRateLimited: "Too many emails were requested. Please wait a moment and try again.",
 
     loading: "Please wait...",
     backToSite: "Back to website",
@@ -191,6 +194,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "Ya existe una cuenta con este correo electrónico.",
     emailUnconfirmed: "Verifica tu correo electrónico antes de iniciar sesión.",
     captchaRequired: "Completa la verificación de seguridad para continuar.",
+    emailRateLimited: "Se solicitaron demasiados correos. Espera un momento e inténtalo de nuevo.",
 
     loading: "Un momento...",
     backToSite: "Volver al sitio web",
@@ -240,6 +244,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "Un compte existe déjà avec cette adresse e-mail.",
     emailUnconfirmed: "Veuillez vérifier votre adresse e-mail avant de vous connecter.",
     captchaRequired: "Veuillez terminer la vérification de sécurité pour continuer.",
+    emailRateLimited: "Trop d’e-mails ont été demandés. Patientez un instant puis réessayez.",
 
     loading: "Veuillez patienter...",
     backToSite: "Retour au site",
@@ -289,6 +294,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "Für diese E-Mail-Adresse gibt es bereits ein Konto.",
     emailUnconfirmed: "Bitte bestätige deine E-Mail-Adresse vor der Anmeldung.",
     captchaRequired: "Bitte schließe die Sicherheitsprüfung ab, um fortzufahren.",
+    emailRateLimited: "Es wurden zu viele E-Mails angefordert. Bitte warten Sie kurz und versuchen Sie es erneut.",
 
     loading: "Einen Moment...",
     backToSite: "Zurück zur Website",
@@ -338,6 +344,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "يوجد حساب بالفعل باستخدام هذا البريد الإلكتروني.",
     emailUnconfirmed: "يرجى تأكيد عنوان بريدك الإلكتروني قبل تسجيل الدخول.",
     captchaRequired: "يرجى إكمال التحقق الأمني للمتابعة.",
+    emailRateLimited: "تم طلب عدد كبير جدًا من رسائل البريد. يُرجى الانتظار قليلًا ثم المحاولة مجددًا.",
 
     loading: "يرجى الانتظار...",
     backToSite: "العودة إلى الموقع",
@@ -387,6 +394,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "此电子邮箱已注册账户。",
     emailUnconfirmed: "请先验证电子邮箱，然后再登录。",
     captchaRequired: "请完成安全验证后继续。",
+    emailRateLimited: "请求的邮件次数过多。请稍等片刻后重试。",
 
     loading: "请稍候...",
     backToSite: "返回网站",
@@ -436,6 +444,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "このメールアドレスはすでに登録されています。",
     emailUnconfirmed: "ログインする前にメールアドレスを認証してください。",
     captchaRequired: "続行するにはセキュリティ確認を完了してください。",
+    emailRateLimited: "メールのリクエストが多すぎます。少し待ってからもう一度お試しください。",
 
     loading: "お待ちください...",
     backToSite: "サイトに戻る",
@@ -485,6 +494,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "이 이메일 주소로 이미 계정이 있습니다.",
     emailUnconfirmed: "로그인하기 전에 이메일 주소를 인증해 주세요.",
     captchaRequired: "계속하려면 보안 확인을 완료해 주세요.",
+    emailRateLimited: "이메일 요청이 너무 많습니다. 잠시 기다린 후 다시 시도하세요.",
 
     loading: "잠시만 기다려 주세요...",
     backToSite: "웹사이트로 돌아가기",
@@ -534,6 +544,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "Já existe uma conta com este e-mail.",
     emailUnconfirmed: "Confirme seu endereço de e-mail antes de entrar.",
     captchaRequired: "Conclua a verificação de segurança para continuar.",
+    emailRateLimited: "Foram solicitados muitos e-mails. Aguarde um momento e tente novamente.",
 
     loading: "Aguarde...",
     backToSite: "Voltar ao site",
@@ -583,6 +594,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "Esiste già un account con questo indirizzo e-mail.",
     emailUnconfirmed: "Verifica il tuo indirizzo e-mail prima di accedere.",
     captchaRequired: "Completa il controllo di sicurezza per continuare.",
+    emailRateLimited: "Sono state richieste troppe email. Attendi un momento e riprova.",
 
     loading: "Attendi...",
     backToSite: "Torna al sito",
@@ -632,6 +644,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "Аккаунт с таким адресом электронной почты уже существует.",
     emailUnconfirmed: "Подтвердите адрес электронной почты перед входом.",
     captchaRequired: "Для продолжения пройдите проверку безопасности.",
+    emailRateLimited: "Запрошено слишком много писем. Подождите немного и попробуйте снова.",
 
     loading: "Пожалуйста, подождите...",
     backToSite: "Вернуться на сайт",
@@ -681,6 +694,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "इस ईमेल पते से पहले ही खाता मौजूद है।",
     emailUnconfirmed: "साइन इन करने से पहले अपने ईमेल पते की पुष्टि करें।",
     captchaRequired: "जारी रखने के लिए कृपया सुरक्षा जांच पूरी करें।",
+    emailRateLimited: "बहुत अधिक ईमेल अनुरोध किए गए हैं। कृपया थोड़ी देर प्रतीक्षा करें और फिर प्रयास करें।",
 
     loading: "कृपया प्रतीक्षा करें...",
     backToSite: "वेबसाइट पर वापस जाएं",
@@ -730,6 +744,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "Bu e-posta adresiyle zaten bir hesap var.",
     emailUnconfirmed: "Giriş yapmadan önce e-posta adresinizi doğrulayın.",
     captchaRequired: "Devam etmek için lütfen güvenlik kontrolünü tamamlayın.",
+    emailRateLimited: "Çok fazla e-posta isteği gönderildi. Lütfen biraz bekleyip tekrar deneyin.",
 
     loading: "Lütfen bekleyin...",
     backToSite: "Siteye geri dön",
@@ -779,6 +794,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "Er bestaat al een account met dit e-mailadres.",
     emailUnconfirmed: "Verifieer je e-mailadres voordat je inlogt.",
     captchaRequired: "Voltooi de beveiligingscontrole om door te gaan.",
+    emailRateLimited: "Er zijn te veel e-mails aangevraagd. Wacht even en probeer het opnieuw.",
 
     loading: "Even geduld...",
     backToSite: "Terug naar de website",
@@ -828,6 +844,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "Konto z tym adresem e-mail już istnieje.",
     emailUnconfirmed: "Potwierdź adres e-mail przed zalogowaniem.",
     captchaRequired: "Aby kontynuować, ukończ weryfikację bezpieczeństwa.",
+    emailRateLimited: "Wysłano zbyt wiele żądań e-mail. Poczekaj chwilę i spróbuj ponownie.",
 
     loading: "Proszę czekać...",
     backToSite: "Wróć do strony",
@@ -877,6 +894,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "Det finns redan ett konto med den här e-postadressen.",
     emailUnconfirmed: "Verifiera din e-postadress innan du loggar in.",
     captchaRequired: "Slutför säkerhetskontrollen för att fortsätta.",
+    emailRateLimited: "För många e-postmeddelanden har begärts. Vänta en stund och försök igen.",
 
     loading: "Vänta lite...",
     backToSite: "Tillbaka till webbplatsen",
@@ -926,6 +944,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "Der findes allerede en konto med denne e-mailadresse.",
     emailUnconfirmed: "Bekræft din e-mailadresse, før du logger ind.",
     captchaRequired: "Gennemfør sikkerhedskontrollen for at fortsætte.",
+    emailRateLimited: "Der er anmodet om for mange e-mails. Vent et øjeblik, og prøv igen.",
 
     loading: "Vent venligst...",
     backToSite: "Tilbage til hjemmesiden",
@@ -975,6 +994,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "Det finnes allerede en konto med denne e-postadressen.",
     emailUnconfirmed: "Bekreft e-postadressen før du logger inn.",
     captchaRequired: "Fullfør sikkerhetssjekken for å fortsette.",
+    emailRateLimited: "Det er bedt om for mange e-poster. Vent litt og prøv igjen.",
 
     loading: "Vennligst vent...",
     backToSite: "Tilbake til nettstedet",
@@ -1024,6 +1044,7 @@ export const authTranslations: Record<SupportedLanguage, AuthTranslation> = {
     alreadyRegistered: "มีบัญชีที่ใช้อีเมลนี้อยู่แล้ว",
     emailUnconfirmed: "โปรดยืนยันอีเมลก่อนเข้าสู่ระบบ",
     captchaRequired: "โปรดทำการตรวจสอบความปลอดภัยให้เสร็จสิ้นเพื่อดำเนินการต่อ",
+    emailRateLimited: "มีการขออีเมลมากเกินไป โปรดรอสักครู่แล้วลองอีกครั้ง",
 
     loading: "โปรดรอสักครู่...",
     backToSite: "กลับไปยังเว็บไซต์",
