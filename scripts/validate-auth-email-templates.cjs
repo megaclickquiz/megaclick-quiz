@@ -44,7 +44,7 @@ for (const file of templates) {
 
 if (failures.length) {
   console.error("Auth email template validation failed:");
-  console.error(failures.join("\\n"));
+  console.error(failures.join("\n"));
   process.exit(1);
 }
 
