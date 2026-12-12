@@ -23,119 +23,132 @@
   </style>
 </head>
 <body>
-  <div class="page">
-    <div class="card">
-      <div class="top"></div>
-      <div class="content">
-        <div class="brand">MEGACLICK <span style="color:#4eb7ad">/ QUIZ</span></div>
-        <div style="display:none;max-height:0;overflow:hidden;opacity:0">Verify your email address to activate your MegaClick account.</div>
-        {{ if eq .Data.preferred_language "he" }}
-    <h1>rtl</h1>
-    <p>ברוכים הבאים ל-MegaClick</p>
-    <a class="button" href="{{ .ConfirmationURL }}">כדי להפעיל את החשבון, יש לאמת את כתובת האימייל שלך.</a>
-    <p class="muted">אימות כתובת האימייל</p>
+  <div class="page"><div class="card"><div class="top"></div><div class="content">
+    <div class="brand">MEGACLICK <span style="color:#4eb7ad">/ QUIZ</span></div>
+    {{ if eq .Data.preferred_language "he" }}
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">כדי להפעיל את החשבון, יש לאמת את כתובת האימייל שלך.</div>
+        <h1>ברוכים הבאים ל-MegaClick</h1>
+        <p>כדי להפעיל את החשבון, יש לאמת את כתובת האימייל שלך.</p>
+        <a class="button" href="{{ .ConfirmationURL }}">אימות כתובת האימייל</a>
+        <p class="muted">אם לא יצרת חשבון MegaClick, אפשר להתעלם מההודעה הזאת.</p>
 {{ else if eq .Data.preferred_language "en" }}
-    <h1>ltr</h1>
-    <p>Welcome to MegaClick</p>
-    <a class="button" href="{{ .ConfirmationURL }}">Verify your email address to activate your account.</a>
-    <p class="muted">Verify email address</p>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">Verify your email address to activate your account.</div>
+        <h1>Welcome to MegaClick</h1>
+        <p>Verify your email address to activate your account.</p>
+        <a class="button" href="{{ .ConfirmationURL }}">Verify email address</a>
+        <p class="muted">If you did not create a MegaClick account, you can ignore this message.</p>
 {{ else if eq .Data.preferred_language "es" }}
-    <h1>ltr</h1>
-    <p>Te damos la bienvenida a MegaClick</p>
-    <a class="button" href="{{ .ConfirmationURL }}">Verifica tu dirección de correo electrónico para activar tu cuenta.</a>
-    <p class="muted">Verificar correo electrónico</p>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">Verifica tu dirección de correo electrónico para activar tu cuenta.</div>
+        <h1>Te damos la bienvenida a MegaClick</h1>
+        <p>Verifica tu dirección de correo electrónico para activar tu cuenta.</p>
+        <a class="button" href="{{ .ConfirmationURL }}">Verificar correo electrónico</a>
+        <p class="muted">Si no creaste una cuenta de MegaClick, puedes ignorar este mensaje.</p>
 {{ else if eq .Data.preferred_language "fr" }}
-    <h1>ltr</h1>
-    <p>Bienvenue sur MegaClick</p>
-    <a class="button" href="{{ .ConfirmationURL }}">Vérifiez votre adresse e-mail pour activer votre compte.</a>
-    <p class="muted">Vérifier mon adresse e-mail</p>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">Vérifiez votre adresse e-mail pour activer votre compte.</div>
+        <h1>Bienvenue sur MegaClick</h1>
+        <p>Vérifiez votre adresse e-mail pour activer votre compte.</p>
+        <a class="button" href="{{ .ConfirmationURL }}">Vérifier mon adresse e-mail</a>
+        <p class="muted">Si vous n’avez pas créé de compte MegaClick, vous pouvez ignorer ce message.</p>
 {{ else if eq .Data.preferred_language "de" }}
-    <h1>ltr</h1>
-    <p>Willkommen bei MegaClick</p>
-    <a class="button" href="{{ .ConfirmationURL }}">Bestätigen Sie Ihre E-Mail-Adresse, um Ihr Konto zu aktivieren.</a>
-    <p class="muted">E-Mail-Adresse bestätigen</p>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">Bestätigen Sie Ihre E-Mail-Adresse, um Ihr Konto zu aktivieren.</div>
+        <h1>Willkommen bei MegaClick</h1>
+        <p>Bestätigen Sie Ihre E-Mail-Adresse, um Ihr Konto zu aktivieren.</p>
+        <a class="button" href="{{ .ConfirmationURL }}">E-Mail-Adresse bestätigen</a>
+        <p class="muted">Wenn Sie kein MegaClick-Konto erstellt haben, können Sie diese Nachricht ignorieren.</p>
 {{ else if eq .Data.preferred_language "ar" }}
-    <h1>rtl</h1>
-    <p>مرحبًا بك في MegaClick</p>
-    <a class="button" href="{{ .ConfirmationURL }}">يرجى التحقق من عنوان بريدك الإلكتروني لتفعيل حسابك.</a>
-    <p class="muted">التحقق من البريد الإلكتروني</p>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">يرجى التحقق من عنوان بريدك الإلكتروني لتفعيل حسابك.</div>
+        <h1>مرحبًا بك في MegaClick</h1>
+        <p>يرجى التحقق من عنوان بريدك الإلكتروني لتفعيل حسابك.</p>
+        <a class="button" href="{{ .ConfirmationURL }}">التحقق من البريد الإلكتروني</a>
+        <p class="muted">إذا لم تنشئ حسابًا في MegaClick، يمكنك تجاهل هذه الرسالة.</p>
 {{ else if eq .Data.preferred_language "zh" }}
-    <h1>ltr</h1>
-    <p>欢迎使用 MegaClick</p>
-    <a class="button" href="{{ .ConfirmationURL }}">请验证你的电子邮件地址以激活账户。</a>
-    <p class="muted">验证电子邮件地址</p>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">请验证你的电子邮件地址以激活账户。</div>
+        <h1>欢迎使用 MegaClick</h1>
+        <p>请验证你的电子邮件地址以激活账户。</p>
+        <a class="button" href="{{ .ConfirmationURL }}">验证电子邮件地址</a>
+        <p class="muted">如果你没有创建 MegaClick 账户，可以忽略此邮件。</p>
 {{ else if eq .Data.preferred_language "ja" }}
-    <h1>ltr</h1>
-    <p>MegaClickへようこそ</p>
-    <a class="button" href="{{ .ConfirmationURL }}">アカウントを有効にするには、メールアドレスを確認してください。</a>
-    <p class="muted">メールアドレスを確認</p>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">アカウントを有効にするには、メールアドレスを確認してください。</div>
+        <h1>MegaClickへようこそ</h1>
+        <p>アカウントを有効にするには、メールアドレスを確認してください。</p>
+        <a class="button" href="{{ .ConfirmationURL }}">メールアドレスを確認</a>
+        <p class="muted">MegaClickアカウントを作成していない場合は、このメールを無視してください。</p>
 {{ else if eq .Data.preferred_language "ko" }}
-    <h1>ltr</h1>
-    <p>MegaClick에 오신 것을 환영합니다</p>
-    <a class="button" href="{{ .ConfirmationURL }}">계정을 활성화하려면 이메일 주소를 인증하세요.</a>
-    <p class="muted">이메일 주소 인증</p>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">계정을 활성화하려면 이메일 주소를 인증하세요.</div>
+        <h1>MegaClick에 오신 것을 환영합니다</h1>
+        <p>계정을 활성화하려면 이메일 주소를 인증하세요.</p>
+        <a class="button" href="{{ .ConfirmationURL }}">이메일 주소 인증</a>
+        <p class="muted">MegaClick 계정을 만들지 않았다면 이 이메일을 무시하셔도 됩니다.</p>
 {{ else if eq .Data.preferred_language "pt" }}
-    <h1>ltr</h1>
-    <p>Boas-vindas à MegaClick</p>
-    <a class="button" href="{{ .ConfirmationURL }}">Verifique seu endereço de e-mail para ativar sua conta.</a>
-    <p class="muted">Verificar e-mail</p>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">Verifique seu endereço de e-mail para ativar sua conta.</div>
+        <h1>Boas-vindas à MegaClick</h1>
+        <p>Verifique seu endereço de e-mail para ativar sua conta.</p>
+        <a class="button" href="{{ .ConfirmationURL }}">Verificar e-mail</a>
+        <p class="muted">Se você não criou uma conta MegaClick, pode ignorar esta mensagem.</p>
 {{ else if eq .Data.preferred_language "it" }}
-    <h1>ltr</h1>
-    <p>Benvenuto su MegaClick</p>
-    <a class="button" href="{{ .ConfirmationURL }}">Verifica il tuo indirizzo e-mail per attivare il tuo account.</a>
-    <p class="muted">Verifica indirizzo e-mail</p>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">Verifica il tuo indirizzo e-mail per attivare il tuo account.</div>
+        <h1>Benvenuto su MegaClick</h1>
+        <p>Verifica il tuo indirizzo e-mail per attivare il tuo account.</p>
+        <a class="button" href="{{ .ConfirmationURL }}">Verifica indirizzo e-mail</a>
+        <p class="muted">Se non hai creato un account MegaClick, puoi ignorare questo messaggio.</p>
 {{ else if eq .Data.preferred_language "ru" }}
-    <h1>ltr</h1>
-    <p>Добро пожаловать в MegaClick</p>
-    <a class="button" href="{{ .ConfirmationURL }}">Подтвердите адрес электронной почты, чтобы активировать аккаунт.</a>
-    <p class="muted">Подтвердить адрес эл. почты</p>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">Подтвердите адрес электронной почты, чтобы активировать аккаунт.</div>
+        <h1>Добро пожаловать в MegaClick</h1>
+        <p>Подтвердите адрес электронной почты, чтобы активировать аккаунт.</p>
+        <a class="button" href="{{ .ConfirmationURL }}">Подтвердить адрес эл. почты</a>
+        <p class="muted">Если вы не создавали аккаунт MegaClick, просто проигнорируйте это письмо.</p>
 {{ else if eq .Data.preferred_language "hi" }}
-    <h1>ltr</h1>
-    <p>MegaClick में आपका स्वागत है</p>
-    <a class="button" href="{{ .ConfirmationURL }}">अपना खाता सक्रिय करने के लिए कृपया अपना ईमेल पता सत्यापित करें।</a>
-    <p class="muted">ईमेल पता सत्यापित करें</p>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">अपना खाता सक्रिय करने के लिए कृपया अपना ईमेल पता सत्यापित करें।</div>
+        <h1>MegaClick में आपका स्वागत है</h1>
+        <p>अपना खाता सक्रिय करने के लिए कृपया अपना ईमेल पता सत्यापित करें।</p>
+        <a class="button" href="{{ .ConfirmationURL }}">ईमेल पता सत्यापित करें</a>
+        <p class="muted">यदि आपने MegaClick खाता नहीं बनाया है, तो इस ईमेल को अनदेखा कर सकते हैं।</p>
 {{ else if eq .Data.preferred_language "tr" }}
-    <h1>ltr</h1>
-    <p>MegaClick'e hoş geldiniz</p>
-    <a class="button" href="{{ .ConfirmationURL }}">Hesabınızı etkinleştirmek için e-posta adresinizi doğrulayın.</a>
-    <p class="muted">E-posta adresini doğrula</p>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">Hesabınızı etkinleştirmek için e-posta adresinizi doğrulayın.</div>
+        <h1>MegaClick'e hoş geldiniz</h1>
+        <p>Hesabınızı etkinleştirmek için e-posta adresinizi doğrulayın.</p>
+        <a class="button" href="{{ .ConfirmationURL }}">E-posta adresini doğrula</a>
+        <p class="muted">Bir MegaClick hesabı oluşturmadıysanız bu e-postayı yok sayabilirsiniz.</p>
 {{ else if eq .Data.preferred_language "nl" }}
-    <h1>ltr</h1>
-    <p>Welkom bij MegaClick</p>
-    <a class="button" href="{{ .ConfirmationURL }}">Verifieer je e-mailadres om je account te activeren.</a>
-    <p class="muted">E-mailadres verifiëren</p>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">Verifieer je e-mailadres om je account te activeren.</div>
+        <h1>Welkom bij MegaClick</h1>
+        <p>Verifieer je e-mailadres om je account te activeren.</p>
+        <a class="button" href="{{ .ConfirmationURL }}">E-mailadres verifiëren</a>
+        <p class="muted">Heb je geen MegaClick-account aangemaakt? Dan kun je dit bericht negeren.</p>
 {{ else if eq .Data.preferred_language "pl" }}
-    <h1>ltr</h1>
-    <p>Witamy w MegaClick</p>
-    <a class="button" href="{{ .ConfirmationURL }}">Zweryfikuj swój adres e-mail, aby aktywować konto.</a>
-    <p class="muted">Zweryfikuj adres e-mail</p>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">Zweryfikuj swój adres e-mail, aby aktywować konto.</div>
+        <h1>Witamy w MegaClick</h1>
+        <p>Zweryfikuj swój adres e-mail, aby aktywować konto.</p>
+        <a class="button" href="{{ .ConfirmationURL }}">Zweryfikuj adres e-mail</a>
+        <p class="muted">Jeśli nie tworzono konta MegaClick, możesz zignorować tę wiadomość.</p>
 {{ else if eq .Data.preferred_language "sv" }}
-    <h1>ltr</h1>
-    <p>Välkommen till MegaClick</p>
-    <a class="button" href="{{ .ConfirmationURL }}">Verifiera din e-postadress för att aktivera ditt konto.</a>
-    <p class="muted">Verifiera e-postadress</p>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">Verifiera din e-postadress för att aktivera ditt konto.</div>
+        <h1>Välkommen till MegaClick</h1>
+        <p>Verifiera din e-postadress för att aktivera ditt konto.</p>
+        <a class="button" href="{{ .ConfirmationURL }}">Verifiera e-postadress</a>
+        <p class="muted">Om du inte skapade ett MegaClick-konto kan du ignorera det här meddelandet.</p>
 {{ else if eq .Data.preferred_language "da" }}
-    <h1>ltr</h1>
-    <p>Velkommen til MegaClick</p>
-    <a class="button" href="{{ .ConfirmationURL }}">Bekræft din e-mailadresse for at aktivere din konto.</a>
-    <p class="muted">Bekræft e-mailadresse</p>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">Bekræft din e-mailadresse for at aktivere din konto.</div>
+        <h1>Velkommen til MegaClick</h1>
+        <p>Bekræft din e-mailadresse for at aktivere din konto.</p>
+        <a class="button" href="{{ .ConfirmationURL }}">Bekræft e-mailadresse</a>
+        <p class="muted">Hvis du ikke har oprettet en MegaClick-konto, kan du ignorere denne besked.</p>
 {{ else if eq .Data.preferred_language "no" }}
-    <h1>ltr</h1>
-    <p>Velkommen til MegaClick</p>
-    <a class="button" href="{{ .ConfirmationURL }}">Bekreft e-postadressen din for å aktivere kontoen.</a>
-    <p class="muted">Bekreft e-postadresse</p>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">Bekreft e-postadressen din for å aktivere kontoen.</div>
+        <h1>Velkommen til MegaClick</h1>
+        <p>Bekreft e-postadressen din for å aktivere kontoen.</p>
+        <a class="button" href="{{ .ConfirmationURL }}">Bekreft e-postadresse</a>
+        <p class="muted">Hvis du ikke opprettet en MegaClick-konto, kan du ignorere denne meldingen.</p>
 {{ else if eq .Data.preferred_language "th" }}
-    <h1>ltr</h1>
-    <p>ยินดีต้อนรับสู่ MegaClick</p>
-    <a class="button" href="{{ .ConfirmationURL }}">โปรดยืนยันที่อยู่อีเมลเพื่อเปิดใช้งานบัญชีของคุณ</a>
-    <p class="muted">ยืนยันที่อยู่อีเมล</p>
-        {{ else }}
-        <h1>Welcome to MegaClick</h1><p>Verify your email address to activate your account.</p><a class="button" href="{{ .ConfirmationURL }}">Verify email address</a><p class="muted">If you did not create a MegaClick account, you can ignore this message.</p>
-        {{ end }}
-        <p class="fallback">If the button does not open, copy this link into your browser:<br><a href="{{ .ConfirmationURL }}">{{ .ConfirmationURL }}</a></p>
-      </div>
-    </div>
-    <div class="footer">MegaClick Quiz · <a href="{{ .SiteURL }}">megaclick-quiz.vercel.app</a><br>This is an account security email. It is not a marketing message.</div>
-  </div>
-</body>
-</html>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">โปรดยืนยันที่อยู่อีเมลเพื่อเปิดใช้งานบัญชีของคุณ</div>
+        <h1>ยินดีต้อนรับสู่ MegaClick</h1>
+        <p>โปรดยืนยันที่อยู่อีเมลเพื่อเปิดใช้งานบัญชีของคุณ</p>
+        <a class="button" href="{{ .ConfirmationURL }}">ยืนยันที่อยู่อีเมล</a>
+        <p class="muted">หากคุณไม่ได้สร้างบัญชี MegaClick คุณสามารถละเว้นอีเมลนี้ได้</p>
+    {{ else }}
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0">Verify your email address to activate your account.</div><h1>Welcome to MegaClick</h1><p>Verify your email address to activate your account.</p><a class="button" href="{{ .ConfirmationURL }}">Verify email address</a><p class="muted">If you did not create a MegaClick account, you can ignore this message.</p>
+    {{ end }}
+    <p class="fallback"><a href="{{ .ConfirmationURL }}">{{ .ConfirmationURL }}</a></p>
+  </div></div>
+  <div class="footer">MegaClick Quiz · <a href="{{ .SiteURL }}">megaclick-quiz.vercel.app</a></div></div>
+</body></html>
