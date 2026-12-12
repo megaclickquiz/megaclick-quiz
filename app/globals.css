@@ -858,7 +858,7 @@ section {
 .mc-quiz-meta span { display: inline-flex; align-items: center; gap: 5px; }
 .mc-meta-separator { width: 3px; height: 3px; border-radius: 50%; background: var(--mc-subtle); opacity: .7; }
 
-.mc-quiz-actions { display: flex; align-items: center; gap: 7px; padding: 0 16px 15px; }
+.mc-quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 0 16px 15px; }
 .mc-action-button,
 .mc-action-icon {
   display: inline-flex;
