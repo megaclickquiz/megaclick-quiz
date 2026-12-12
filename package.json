@@ -8,9 +8,10 @@
     "start": "next start",
     "lint": "eslint .",
     "translate": "tsx scripts/translate.ts",
-    "prebuild": "npm run validate:translations && npm run validate:seo",
+    "prebuild": "npm run validate:translations && npm run validate:seo && npm run validate:auth-email",
     "validate:seo": "node scripts/validate-seo.cjs",
-    "validate:translations": "node scripts/validate-translations.cjs"
+    "validate:translations": "node scripts/validate-translations.cjs",
+    "validate:auth-email": "node scripts/validate-auth-email-templates.cjs"
   },
   "dependencies": {
     "@google/genai": "^2.16.0",
