@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import {
   Search, Plus, LayoutGrid, List, Settings2, Copy, Trash2,
   Clock3, X, ArrowUpDown, BookOpen, UserRound, RotateCcw, Archive,
-  ChevronDown, FolderOpen, LoaderCircle, Trash, ArrowUpRight,
+  ChevronDown, FolderOpen, LoaderCircle, Trash, ArrowUpRight, Sun, Moon,
 } from "lucide-react";
 import SignOutButton from "@/components/SignOutButton";
 import { getAuthClient } from "@/lib/supabase/auth-client";
@@ -79,6 +79,7 @@ export default function QuizLibrary({
   const [notice, setNotice] = useState("");
   const [error, setError] = useState(initialError ? t.actionError : "");
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [accountEmail, setAccountEmail] = useState("");
   const [counts, setCounts] = useState(initialCounts);
   const dialogRef = useRef<HTMLElement>(null);
@@ -86,6 +87,25 @@ export default function QuizLibrary({
   const sentinelRef = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<HTMLDivElement>(null);
   const modalOpenerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    try {
+      const savedTheme = window.localStorage.getItem("megaclick-library-theme");
+      if (savedTheme === "light") setTheme("light");
+    } catch {
+      // Keep the dark default when browser storage is unavailable.
+    }
+  }, []);
+
+  function toggleTheme() {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    try {
+      window.localStorage.setItem("megaclick-library-theme", nextTheme);
+    } catch {
+      // The current session still switches themes when storage is unavailable.
+    }
+  }
 
   const all = useMemo(
     () => [...owned, ...shared.filter((item) => !owned.some((own) => own.id === item.id))],
@@ -477,7 +497,7 @@ export default function QuizLibrary({
   const descriptionId = `${dialogId}-description`;
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#0b1220] text-[#edf2f8]">
+    <main data-theme={theme} className="relative min-h-screen overflow-hidden bg-[#0b1220] text-[#edf2f8]">
       <div
         className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,rgba(79,108,151,0.14),transparent_58%)]"
         aria-hidden="true"
@@ -493,6 +513,17 @@ export default function QuizLibrary({
           </a>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? t.themeLight : t.themeDark}
+              title={theme === "dark" ? t.themeLight : t.themeDark}
+              aria-pressed={theme === "light"}
+              className="inline-flex min-h-[43px] items-center gap-2 rounded-xl border border-[#30435a] bg-[#142338] px-3 py-2.5 text-sm font-semibold text-[#b8c6d8] transition-colors hover:border-[#4d6789] hover:bg-[#1b2d45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#91a8cf]"
+            >
+              {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+              <span className="hidden sm:inline">{theme === "dark" ? t.themeLight : t.themeDark}</span>
+            </button>
             <div className="relative" ref={settingsRef}>
               <button
                 type="button"
