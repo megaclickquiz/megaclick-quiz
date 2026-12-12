@@ -40,3 +40,684 @@ button {
 section {
   scroll-margin-top: 120px;
 }
+
+
+/* -------------------------------------------------------------------------- */
+/* MegaClick Quiz — Premium Library visual system                            */
+/* Scoped to the authenticated library only.                                 */
+/* -------------------------------------------------------------------------- */
+
+main:has([role="tablist"]) {
+  --mc-ink: #172235;
+  --mc-muted: #66748a;
+  --mc-subtle: #8793a5;
+  --mc-line: #e4e9f1;
+  --mc-surface: #ffffff;
+  --mc-canvas: #f5f7fb;
+  --mc-indigo: #5859d9;
+  --mc-indigo-deep: #4248b8;
+  --mc-teal: #159b9a;
+  --mc-coral: #ed876f;
+  min-height: 100vh;
+  background: var(--mc-canvas) !important;
+  color: var(--mc-ink) !important;
+  font-family: "Heebo", "Inter", "SF Pro Display", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  isolation: isolate;
+}
+
+main:has([role="tablist"]) > div.fixed {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(111, 118, 232, 0.10), transparent 34%),
+    radial-gradient(ellipse at 88% 12%, rgba(42, 177, 170, 0.075), transparent 31%),
+    linear-gradient(180deg, #f9faff 0%, #f5f7fb 58%, #f4f7fa 100%) !important;
+  opacity: 1 !important;
+}
+
+main:has([role="tablist"]) > div.relative {
+  max-width: 1540px;
+  padding-top: 24px;
+  padding-bottom: 44px;
+}
+
+main:has([role="tablist"]) header {
+  min-height: 68px;
+  margin-bottom: 30px;
+  border-color: #e5e9f0 !important;
+}
+
+main:has([role="tablist"]) header > a > span:first-child {
+  width: 44px;
+  height: 44px;
+  border: 0 !important;
+  border-radius: 15px !important;
+  background: linear-gradient(145deg, #5964dc 0%, #3f72bd 56%, #159e9b 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 18px rgba(76, 91, 190, 0.22);
+}
+
+main:has([role="tablist"]) header > a > span:last-child {
+  color: #172235 !important;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+main:has([role="tablist"]) header > a > span:last-child span {
+  color: #778397 !important;
+  font-weight: 550 !important;
+}
+
+main:has([role="tablist"]) header button {
+  min-height: 43px;
+  border: 1px solid #e1e6ee !important;
+  border-radius: 13px !important;
+  background: rgba(255,255,255,.86) !important;
+  color: #43516a !important;
+  box-shadow: 0 2px 7px rgba(28, 42, 64, .035);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+}
+
+main:has([role="tablist"]) header button:hover {
+  transform: translateY(-1px);
+  border-color: #cbd5e4 !important;
+  background: #fff !important;
+  box-shadow: 0 7px 18px rgba(28, 42, 64, .075);
+}
+
+main:has([role="tablist"]) header button:focus-visible {
+  outline: 3px solid rgba(88, 89, 217, .22) !important;
+  outline-offset: 2px;
+}
+
+main:has([role="tablist"]) header [role="dialog"] {
+  border: 1px solid #e3e8f0 !important;
+  border-radius: 18px !important;
+  background: rgba(255,255,255,.98) !important;
+  color: var(--mc-ink) !important;
+  box-shadow: 0 24px 65px rgba(24, 39, 64, .16) !important;
+}
+
+main:has([role="tablist"]) header [role="dialog"] p {
+  color: #647188 !important;
+}
+
+main:has([role="tablist"]) header [role="dialog"] p:first-child {
+  color: #19263b !important;
+}
+
+main:has([role="tablist"]) header [role="dialog"] button {
+  border-color: #e1e6ee !important;
+  color: #39475e !important;
+  box-shadow: none !important;
+}
+
+main:has([role="tablist"]) > div.relative > section:first-of-type {
+  position: relative;
+  min-height: 238px;
+  margin-bottom: 26px;
+  overflow: hidden;
+  border: 1px solid #e5e8f2 !important;
+  border-radius: 28px !important;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(95, 107, 220, .12), transparent 25%),
+    radial-gradient(circle at 72% 100%, rgba(38, 174, 165, .10), transparent 30%),
+    linear-gradient(112deg, #ffffff 0%, #fbfbff 53%, #f0f8f7 100%) !important;
+  padding: 38px 42px !important;
+  box-shadow: 0 15px 45px rgba(30, 47, 78, .055), 0 2px 7px rgba(30, 47, 78, .025) !important;
+}
+
+main:has([role="tablist"]) > div.relative > section:first-of-type::before {
+  content: "";
+  position: absolute;
+  top: -115px;
+  inset-inline-end: 8%;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(88, 89, 217, .10);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(88, 89, 217, .025), 0 0 0 58px rgba(21, 155, 154, .025);
+  pointer-events: none;
+}
+
+main:has([role="tablist"]) > div.relative > section:first-of-type > div:first-child {
+  width: 3px !important;
+  background: linear-gradient(180deg, #6868df, #42aaa4, #ee9a82) !important;
+  opacity: .8;
+}
+
+main:has([role="tablist"]) > div.relative > section:first-of-type > div:last-child {
+  position: relative;
+  z-index: 1;
+}
+
+main:has([role="tablist"]) > div.relative > section:first-of-type [class*="tracking"] {
+  color: #6672b6 !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .13em !important;
+}
+
+main:has([role="tablist"]) > div.relative > section:first-of-type h1 {
+  color: #172235 !important;
+  font-size: clamp(2.25rem, 4vw, 3.45rem) !important;
+  font-weight: 850 !important;
+  letter-spacing: -.055em !important;
+  line-height: 1.08 !important;
+}
+
+main:has([role="tablist"]) > div.relative > section:first-of-type p {
+  color: #66748a !important;
+  font-size: 15px !important;
+  line-height: 1.85 !important;
+}
+
+main:has([role="tablist"]) > div.relative > section:first-of-type button {
+  min-height: 54px;
+  border: 1px solid #4f59c9 !important;
+  border-radius: 15px !important;
+  background: linear-gradient(105deg, #555dd4 0%, #586dcf 55%, #318f9b 100%) !important;
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 750 !important;
+  letter-spacing: -.01em;
+  box-shadow: 0 10px 22px rgba(74, 88, 190, .20), inset 0 1px 0 rgba(255,255,255,.19) !important;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+main:has([role="tablist"]) > div.relative > section:first-of-type button:hover {
+  transform: translateY(-2px);
+  filter: saturate(1.08);
+  box-shadow: 0 14px 28px rgba(74, 88, 190, .25) !important;
+}
+
+main:has([role="tablist"]) > div.relative > section:first-of-type button > span {
+  background: rgba(255,255,255,.15) !important;
+  border: 1px solid rgba(255,255,255,.13);
+}
+
+main:has([role="tablist"]) > div.relative > section:first-of-type div:has(> span > svg) {
+  border-color: #e5e8f1 !important;
+  border-radius: 16px !important;
+  background: rgba(255,255,255,.82) !important;
+  box-shadow: 0 6px 18px rgba(39, 56, 88, .045);
+  backdrop-filter: blur(10px);
+}
+
+main:has([role="tablist"]) > div.relative > section:first-of-type div:has(> span > svg) > span {
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg, #eef0ff, #e7f6f3) !important;
+  color: #5665bb !important;
+}
+
+main:has([role="tablist"]) > div.relative > section:first-of-type div:has(> span > svg) p:first-child {
+  color: #1d2b41 !important;
+  font-size: 21px !important;
+  font-weight: 800 !important;
+}
+
+main:has([role="tablist"]) > div.relative > section:first-of-type div:has(> span > svg) p:last-child {
+  color: #7a879a !important;
+  font-size: 11px !important;
+}
+
+main:has([role="tablist"]) [role="alert"] {
+  border-radius: 16px !important;
+}
+
+main:has([role="tablist"]) [role="status"] {
+  letter-spacing: -.005em;
+}
+
+main:has([role="tablist"]) > div.relative > section:has([role="tablist"]) {
+  overflow: visible;
+  border: 1px solid #e5e9f0 !important;
+  border-radius: 24px !important;
+  background: rgba(255,255,255,.96) !important;
+  padding: 21px !important;
+  box-shadow: 0 14px 40px rgba(31, 47, 76, .055), 0 2px 7px rgba(31, 47, 76, .025) !important;
+}
+
+main:has([role="tablist"]) [role="tablist"] {
+  gap: 4px !important;
+  border: 1px solid #e9edf3 !important;
+  border-radius: 15px !important;
+  background: #f4f6fa !important;
+  padding: 5px !important;
+}
+
+main:has([role="tablist"]) [role="tab"][aria-selected="false"] {
+  color: #69778c !important;
+  border-color: transparent !important;
+  background: transparent !important;
+}
+
+main:has([role="tablist"]) [role="tab"][aria-selected="false"]:hover {
+  color: #26354b !important;
+  background: rgba(255,255,255,.72) !important;
+}
+
+main:has([role="tablist"]) [role="tab"][aria-selected="true"] {
+  color: #27365a !important;
+  border: 1px solid #e4e8f0 !important;
+  border-radius: 11px !important;
+  background: #fff !important;
+  box-shadow: 0 2px 7px rgba(22, 34, 56, .075) !important;
+}
+
+main:has([role="tablist"]) [role="tab"] span {
+  border-radius: 7px !important;
+  background: #edf0f6 !important;
+  color: #68758b !important;
+  font-weight: 800;
+}
+
+main:has([role="tablist"]) label:has(> input),
+main:has([role="tablist"]) label:has(> select) {
+  color: #43516a;
+}
+
+main:has([role="tablist"]) input:not([type="checkbox"]),
+main:has([role="tablist"]) select,
+main:has([role="tablist"]) textarea {
+  border: 1px solid #dfe5ee !important;
+  border-radius: 14px !important;
+  background: #fff !important;
+  color: #1d2b41 !important;
+  box-shadow: 0 1px 2px rgba(20, 35, 60, .025);
+}
+
+main:has([role="tablist"]) input:not([type="checkbox"])::placeholder,
+main:has([role="tablist"]) textarea::placeholder {
+  color: #9aa5b5 !important;
+}
+
+main:has([role="tablist"]) input:not([type="checkbox"]):focus,
+main:has([role="tablist"]) select:focus,
+main:has([role="tablist"]) textarea:focus {
+  border-color: #8185e8 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 4px rgba(88, 89, 217, .11) !important;
+}
+
+main:has([role="tablist"]) section:has([role="tablist"]) > div:first-child {
+  border-color: #edf0f5 !important;
+}
+
+main:has([role="tablist"]) section:has([role="tablist"]) > div:first-child > div:last-child > div[aria-label] {
+  border: 1px solid #e2e7ef !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+  box-shadow: 0 2px 6px rgba(31, 47, 76, .035);
+}
+
+main:has([role="tablist"]) section:has([role="tablist"]) button[aria-pressed="true"] {
+  border-radius: 9px !important;
+  background: #e9ebff !important;
+  color: #4f55c8 !important;
+}
+
+main:has([role="tablist"]) section:has([role="tablist"]) button[aria-pressed="false"] {
+  color: #8995a6 !important;
+}
+
+main:has([role="tablist"]) article {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e5e9f0 !important;
+  border-radius: 20px !important;
+  background: #fff !important;
+  padding: 21px !important;
+  box-shadow: 0 5px 16px rgba(31, 47, 76, .035), 0 1px 3px rgba(31, 47, 76, .025) !important;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+main:has([role="tablist"]) article::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #6b70df, #69b9b2);
+  opacity: .78;
+}
+
+main:has([role="tablist"]) article:nth-child(4n + 2)::before {
+  background: linear-gradient(180deg, #e69b83, #e7c17b);
+}
+
+main:has([role="tablist"]) article:nth-child(4n + 3)::before {
+  background: linear-gradient(180deg, #5d9cae, #8ab9c1);
+}
+
+main:has([role="tablist"]) article:nth-child(4n + 4)::before {
+  background: linear-gradient(180deg, #9b82c8, #b9a5dc);
+}
+
+main:has([role="tablist"]) article:hover {
+  transform: translateY(-3px);
+  border-color: #d3dbea !important;
+  background: #fff !important;
+  box-shadow: 0 16px 32px rgba(31, 47, 76, .085), 0 3px 8px rgba(31, 47, 76, .035) !important;
+}
+
+main:has([role="tablist"]) article h3 {
+  color: #19263b !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  letter-spacing: -.03em !important;
+}
+
+main:has([role="tablist"]) article p {
+  color: #718096 !important;
+  line-height: 1.65 !important;
+}
+
+main:has([role="tablist"]) article > div:first-child > div:first-child > span:first-child {
+  border: 1px solid #e6e8ef;
+  background: #f4f6fa !important;
+  color: #67758b !important;
+}
+
+main:has([role="tablist"]) article > div:first-child > div:first-child > span:first-child:has(span.bg-\[\#83bfa9\]) {
+  background: #eaf5ef !important;
+  color: #2f785d !important;
+  border-color: #d5ebdf;
+}
+
+main:has([role="tablist"]) article > div:first-child > div:first-child > span:last-child {
+  border: 1px solid #e8ebf1;
+  background: #f5f6fa !important;
+  color: #68758b !important;
+}
+
+main:has([role="tablist"]) article > div:first-child > div:last-child {
+  color: #8b97a8 !important;
+}
+
+main:has([role="tablist"]) article > div:last-child {
+  border-color: #edf0f5 !important;
+}
+
+main:has([role="tablist"]) article button {
+  border-radius: 11px !important;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+
+main:has([role="tablist"]) article button:hover {
+  transform: translateY(-1px);
+}
+
+main:has([role="tablist"]) article button:first-child {
+  border-color: #e0e5ee !important;
+  background: #f8f9fc !important;
+  color: #42516a !important;
+}
+
+main:has([role="tablist"]) article button:first-child:hover {
+  border-color: #cbd3e5 !important;
+  background: #eef0ff !important;
+  color: #4e54bf !important;
+}
+
+main:has([role="tablist"]) article button[title],
+main:has([role="tablist"]) article button[aria-label] {
+  color: #95a0b0 !important;
+}
+
+main:has([role="tablist"]) article button[title]:hover,
+main:has([role="tablist"]) article button[aria-label]:hover {
+  background: #fff1ef !important;
+  color: #d16d62 !important;
+}
+
+main:has([role="tablist"]) article button:focus-visible {
+  outline: 3px solid rgba(88, 89, 217, .20) !important;
+  outline-offset: 2px;
+}
+
+main:has([role="tablist"]) section:has([role="tablist"]) > div:has(> div[aria-live]) > div {
+  color: #8390a3 !important;
+}
+
+main:has([role="tablist"]) section:has([role="tablist"]) > div:has(> div[aria-live]) button {
+  border-color: #e1e6ee !important;
+  border-radius: 11px !important;
+  background: #fff !important;
+  color: #58677e !important;
+}
+
+main:has([role="tablist"]) section:has([role="tablist"]) > div:has(> div[aria-live]) button:hover {
+  border-color: #cbd4e4 !important;
+  background: #f7f8fc !important;
+  color: #34425b !important;
+}
+
+main:has([role="tablist"]) > div.relative > footer {
+  color: #8995a7 !important;
+}
+
+main:has([role="tablist"]) > div.relative > footer span:last-child {
+  color: #6876c5 !important;
+}
+
+/* Create dialog: restrained color, crisp surfaces, and a clear action hierarchy. */
+main:has([role="tablist"]) .fixed:has(> section[role="dialog"]) {
+  background: rgba(16, 25, 43, .58) !important;
+  backdrop-filter: blur(14px) saturate(125%) !important;
+  padding: 18px !important;
+}
+
+main:has([role="tablist"]) section[role="dialog"] {
+  max-width: 640px !important;
+  border: 1px solid rgba(255,255,255,.72) !important;
+  border-radius: 26px !important;
+  background: #fff !important;
+  box-shadow: 0 34px 100px rgba(9, 18, 36, .32), 0 8px 24px rgba(9, 18, 36, .13) !important;
+  color: #18253a !important;
+  animation: mc-dialog-in .24s cubic-bezier(.2,.75,.25,1) both;
+}
+
+main:has([role="tablist"]) section[role="dialog"] > div:first-child {
+  position: relative;
+  overflow: hidden;
+  border-color: #e8eaf3 !important;
+  background:
+    radial-gradient(circle at 93% 8%, rgba(90, 102, 220, .17), transparent 29%),
+    radial-gradient(circle at 76% 100%, rgba(39, 173, 164, .12), transparent 32%),
+    linear-gradient(120deg, #f2f3ff 0%, #f8f8ff 48%, #eef8f6 100%) !important;
+  padding: 30px 32px !important;
+}
+
+main:has([role="tablist"]) section[role="dialog"] > div:first-child::after {
+  content: "";
+  position: absolute;
+  width: 156px;
+  height: 156px;
+  inset-inline-end: 26px;
+  top: -82px;
+  border: 1px solid rgba(88, 89, 217, .18);
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px rgba(88, 89, 217, .035), 0 0 0 38px rgba(21, 155, 154, .035);
+  pointer-events: none;
+}
+
+main:has([role="tablist"]) section[role="dialog"] > div:first-child > div {
+  position: relative;
+  z-index: 1;
+}
+
+main:has([role="tablist"]) section[role="dialog"] > div:first-child [class*="tracking"] {
+  color: #5b62bd !important;
+  font-size: 10px !important;
+  font-weight: 850 !important;
+  letter-spacing: .14em !important;
+}
+
+main:has([role="tablist"]) section[role="dialog"] h2 {
+  color: #17243a !important;
+  font-size: clamp(1.65rem, 3vw, 2rem) !important;
+  font-weight: 850 !important;
+  letter-spacing: -.045em !important;
+}
+
+main:has([role="tablist"]) section[role="dialog"] p {
+  color: #66758c !important;
+}
+
+main:has([role="tablist"]) section[role="dialog"] > div:first-child button {
+  border: 1px solid #e0e5ef !important;
+  border-radius: 12px !important;
+  background: rgba(255,255,255,.75) !important;
+  color: #68758a !important;
+}
+
+main:has([role="tablist"]) section[role="dialog"] form {
+  padding: 28px 32px 30px !important;
+}
+
+main:has([role="tablist"]) section[role="dialog"] form label {
+  color: #27364d !important;
+  font-size: 13px !important;
+  font-weight: 750 !important;
+}
+
+main:has([role="tablist"]) section[role="dialog"] form label span:last-child {
+  color: #94a0b1 !important;
+  font-size: 11px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+main:has([role="tablist"]) section[role="dialog"] form input,
+main:has([role="tablist"]) section[role="dialog"] form textarea {
+  min-height: 54px;
+  border: 1px solid #dfe5ee !important;
+  border-radius: 14px !important;
+  background: #fbfcfe !important;
+  color: #1a2940 !important;
+  font-size: 14px !important;
+  box-shadow: inset 0 1px 2px rgba(20,35,60,.025);
+}
+
+main:has([role="tablist"]) section[role="dialog"] form textarea {
+  min-height: 116px;
+}
+
+main:has([role="tablist"]) section[role="dialog"] form input::placeholder,
+main:has([role="tablist"]) section[role="dialog"] form textarea::placeholder {
+  color: #a2acba !important;
+}
+
+main:has([role="tablist"]) section[role="dialog"] form input:focus,
+main:has([role="tablist"]) section[role="dialog"] form textarea:focus {
+  border-color: #777de0 !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 4px rgba(88,89,217,.10) !important;
+}
+
+main:has([role="tablist"]) section[role="dialog"] form > div:last-child {
+  border-color: #edf0f5 !important;
+  padding-top: 22px !important;
+}
+
+main:has([role="tablist"]) section[role="dialog"] form > div:last-child > button:first-child {
+  color: #68768b !important;
+  border-radius: 12px !important;
+}
+
+main:has([role="tablist"]) section[role="dialog"] form > div:last-child > button:first-child:hover {
+  background: #f2f4f8 !important;
+  color: #26354b !important;
+}
+
+main:has([role="tablist"]) section[role="dialog"] form > div:last-child > button:last-child {
+  min-height: 51px;
+  border: 1px solid #525bc6 !important;
+  border-radius: 13px !important;
+  background: linear-gradient(105deg, #555fd5 0%, #596cc8 58%, #308f98 100%) !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  box-shadow: 0 9px 20px rgba(80, 91, 195, .18) !important;
+}
+
+main:has([role="tablist"]) section[role="dialog"] form > div:last-child > button:last-child:hover {
+  filter: brightness(1.06) saturate(1.04);
+  box-shadow: 0 13px 26px rgba(80, 91, 195, .23) !important;
+}
+
+main:has([role="tablist"]) section[role="dialog"] form > div:last-child > button:last-child:disabled {
+  filter: grayscale(.18);
+  opacity: .5;
+  box-shadow: none !important;
+}
+
+main:has([role="tablist"]) :is(button, a, input, textarea, select):focus-visible {
+  outline-color: rgba(88, 89, 217, .55);
+}
+
+@keyframes mc-dialog-in {
+  from { opacity: 0; transform: translateY(12px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 767px) {
+  main:has([role="tablist"]) > div.relative {
+    padding-top: 12px;
+  }
+
+  main:has([role="tablist"]) header {
+    margin-bottom: 19px;
+    padding-bottom: 15px;
+  }
+
+  main:has([role="tablist"]) > div.relative > section:first-of-type {
+    min-height: auto;
+    padding: 25px 22px !important;
+    border-radius: 22px !important;
+  }
+
+  main:has([role="tablist"]) > div.relative > section:first-of-type h1 {
+    font-size: 2.15rem !important;
+  }
+
+  main:has([role="tablist"]) > div.relative > section:has([role="tablist"]) {
+    padding: 13px !important;
+    border-radius: 20px !important;
+  }
+
+  main:has([role="tablist"]) [role="tablist"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  main:has([role="tablist"]) [role="tab"] {
+    justify-content: center;
+    padding-inline: 9px !important;
+    font-size: 12px !important;
+  }
+
+  main:has([role="tablist"]) section[role="dialog"] {
+    border-radius: 22px !important;
+  }
+
+  main:has([role="tablist"]) section[role="dialog"] > div:first-child {
+    padding: 24px 22px !important;
+  }
+
+  main:has([role="tablist"]) section[role="dialog"] form {
+    padding: 22px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main:has([role="tablist"]) *,
+  main:has([role="tablist"]) *::before,
+  main:has([role="tablist"]) *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
