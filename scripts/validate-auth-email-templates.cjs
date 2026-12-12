@@ -26,13 +26,13 @@ for (const file of templates) {
     if (!source.includes(marker)) failures.push(`${name}: missing language ${language}`);
   }
 
-  const elseIfCount = (source.match(/\\{\\{ else if eq \.Data\.preferred_language/g) || []).length;
+  const elseIfCount = source.split("{{ else if eq .Data.preferred_language").length - 1;
   if (elseIfCount !== languages.length - 1) {
     failures.push(`${name}: expected ${languages.length - 1} localized branches, found ${elseIfCount}`);
   }
 
-  const templateStarts = (source.match(/\\{\\{ if /g) || []).length;
-  const templateEnds = (source.match(/\\{\\{ end \\}\\}/g) || []).length;
+  const templateStarts = source.split("{{ if ").length - 1;
+  const templateEnds = source.split("{{ end }}").length - 1;
   if (templateStarts !== 2 || templateEnds !== 2) {
     failures.push(`${name}: unexpected Go template block structure (${templateStarts} if / ${templateEnds} end)`);
   }
