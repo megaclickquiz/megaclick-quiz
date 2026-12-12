@@ -6,10 +6,10 @@ const keys = [
   "back","createNow","creating","draft","published","archived","owner","sharedBadge","updated","duplicate","moveTrash",
   "restore","deleteForever","confirmDelete","settings","settingsSoon","loading","loadMore","setupTitle","setupBody",
   "createSuccess","restoreSuccess","trashSuccess","actionError","trashEmptyTitle","trashEmptyBody","modalEyebrow",
-  "modalTitle","modalBody","copySuffix","saving","themeLight","themeDark"
+  "modalTitle","modalBody","copySuffix","saving"
 ] as const;
 
-export type LibraryLabels = Record<(typeof keys)[number], string>;
+export type LibraryLabels = Record<(typeof keys)[number], string> & { themeLight: string; themeDark: string };
 
 const themeLabels: Record<string, Pick<LibraryLabels, "themeLight" | "themeDark">> = {
   he: { themeLight: "מעבר לעיצוב בהיר", themeDark: "מעבר לעיצוב כהה" },
