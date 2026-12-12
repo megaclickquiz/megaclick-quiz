@@ -6,10 +6,33 @@ const keys = [
   "back","createNow","creating","draft","published","archived","owner","sharedBadge","updated","duplicate","moveTrash",
   "restore","deleteForever","confirmDelete","settings","settingsSoon","loading","loadMore","setupTitle","setupBody",
   "createSuccess","restoreSuccess","trashSuccess","actionError","trashEmptyTitle","trashEmptyBody","modalEyebrow",
-  "modalTitle","modalBody","copySuffix","saving"
+  "modalTitle","modalBody","copySuffix","saving","themeLight","themeDark"
 ] as const;
 
 export type LibraryLabels = Record<(typeof keys)[number], string>;
+
+const themeLabels: Record<string, Pick<LibraryLabels, "themeLight" | "themeDark">> = {
+  he: { themeLight: "מעבר לעיצוב בהיר", themeDark: "מעבר לעיצוב כהה" },
+  en: { themeLight: "Switch to light mode", themeDark: "Switch to dark mode" },
+  es: { themeLight: "Cambiar al modo claro", themeDark: "Cambiar al modo oscuro" },
+  fr: { themeLight: "Passer au mode clair", themeDark: "Passer au mode sombre" },
+  de: { themeLight: "Zum hellen Design wechseln", themeDark: "Zum dunklen Design wechseln" },
+  ar: { themeLight: "التبديل إلى الوضع الفاتح", themeDark: "التبديل إلى الوضع الداكن" },
+  zh: { themeLight: "切换到浅色模式", themeDark: "切换到深色模式" },
+  ja: { themeLight: "ライトモードに切り替え", themeDark: "ダークモードに切り替え" },
+  ko: { themeLight: "라이트 모드로 전환", themeDark: "다크 모드로 전환" },
+  pt: { themeLight: "Mudar para o modo claro", themeDark: "Mudar para o modo escuro" },
+  it: { themeLight: "Passa alla modalità chiara", themeDark: "Passa alla modalità scura" },
+  ru: { themeLight: "Переключить на светлую тему", themeDark: "Переключить на тёмную тему" },
+  hi: { themeLight: "लाइट मोड पर जाएं", themeDark: "डार्क मोड पर जाएं" },
+  tr: { themeLight: "Açık moda geç", themeDark: "Koyu moda geç" },
+  nl: { themeLight: "Overschakelen naar lichte modus", themeDark: "Overschakelen naar donkere modus" },
+  pl: { themeLight: "Przełącz na jasny motyw", themeDark: "Przełącz na ciemny motyw" },
+  sv: { themeLight: "Byt till ljust läge", themeDark: "Byt till mörkt läge" },
+  da: { themeLight: "Skift til lyst tema", themeDark: "Skift til mørkt tema" },
+  no: { themeLight: "Bytt til lys modus", themeDark: "Bytt til mørk modus" },
+  th: { themeLight: "เปลี่ยนเป็นโหมดสว่าง", themeDark: "เปลี่ยนเป็นโหมดมืด" },
+};
 
 const rows: Record<SupportedLanguage, string[]> = {
   he: [
@@ -96,5 +119,8 @@ const rows: Record<SupportedLanguage, string[]> = {
 
 export function getLibraryLabels(language: string): LibraryLabels {
   const values = rows[language as SupportedLanguage] ?? rows.en;
-  return Object.fromEntries(keys.map((key, index) => [key, values[index] ?? rows.en[index]])) as LibraryLabels;
+  return {
+    ...Object.fromEntries(keys.map((key, index) => [key, values[index] ?? rows.en[index]])),
+    ...(themeLabels[language] ?? themeLabels.en),
+  } as LibraryLabels;
 }
