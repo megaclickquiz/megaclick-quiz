@@ -1125,3 +1125,10 @@ main[data-theme="light"]:has([role="tablist"]) {
     padding: 25px 22px !important;
   }
 }
+
+/* Published status keeps its calm teal treatment on dark surfaces. */
+main[data-theme="dark"]:has([role="tablist"]) article > div:first-child > div:first-child > span:first-child:has(> span) {
+  border-color: #315f58 !important;
+  background: #1b403b !important;
+  color: #a0e0c6 !important;
+}
