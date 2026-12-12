@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import {
   Search, Plus, LayoutGrid, List, Settings2, Copy, Trash2,
   Clock3, X, ArrowUpDown, BookOpen, UserRound, RotateCcw, Archive,
-  ChevronDown, FolderOpen, LoaderCircle, Trash, ArrowUpRight, Sun, Moon, Sparkles,
+  ChevronDown, FolderOpen, LoaderCircle, Trash, ArrowUpRight, Sun, Moon, Sparkles, Share2, Mail, Users,
 } from "lucide-react";
 import SignOutButton from "@/components/SignOutButton";
 import { getAuthClient } from "@/lib/supabase/auth-client";
@@ -27,6 +27,14 @@ type Quiz = {
   owner_id: string;
   deleted_at?: string | null;
   shared_permission?: "viewer" | "editor";
+};
+
+type ShareRecipient = {
+  id: string;
+  shared_with: string;
+  email: string;
+  permission: "viewer" | "editor";
+  created_at: string;
 };
 
 type Tab = "all" | "mine" | "shared" | "trash";
@@ -185,10 +193,22 @@ export default function QuizLibrary({
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [accountEmail, setAccountEmail] = useState("");
   const [counts, setCounts] = useState(initialCounts);
+  const [shareDialogQuiz, setShareDialogQuiz] = useState<Quiz | null>(null);
+  const [shareEmail, setShareEmail] = useState("");
+  const [sharePermission, setSharePermission] = useState<"viewer" | "editor">("viewer");
+  const [shareRecipients, setShareRecipients] = useState<ShareRecipient[]>([]);
+  const [shareLoading, setShareLoading] = useState(false);
+  const [shareBusy, setShareBusy] = useState(false);
+  const [shareError, setShareError] = useState("");
+  const [shareNotice, setShareNotice] = useState("");
   const dialogRef = useRef<HTMLElement>(null);
   const titleInputRef = useRef<HTMLInputElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<HTMLDivElement>(null);
+  const shareDialogRef = useRef<HTMLElement>(null);
+  const shareEmailInputRef = useRef<HTMLInputElement>(null);
+  const shareModalOpenerRef = useRef<HTMLElement | null>(null);
+  const shareRequestRef = useRef(0);
   const modalOpenerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -460,6 +480,50 @@ export default function QuizLibrary({
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [settingsOpen]);
 
+
+  useEffect(() => {
+    if (!shareDialogQuiz) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const frame = window.requestAnimationFrame(() => shareEmailInputRef.current?.focus());
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !shareBusy) closeShareDialog();
+      if (event.key !== "Tab") return;
+      const root = shareDialogRef.current;
+      if (!root) return;
+      const focusable = Array.from(root.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [href]'
+      ));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [shareDialogQuiz, shareBusy]);
+
+  useEffect(() => {
+    if (shareDialogQuiz) return;
+    const opener = shareModalOpenerRef.current;
+    if (opener) {
+      opener.focus();
+      shareModalOpenerRef.current = null;
+    }
+  }, [shareDialogQuiz]);
+
   function openCreateModal() {
     modalOpenerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setError("");
@@ -467,6 +531,151 @@ export default function QuizLibrary({
     setQuizTitle("");
     setDescription("");
     setModalOpen(true);
+  }
+
+
+  function closeShareDialog() {
+    shareRequestRef.current += 1;
+    setShareDialogQuiz(null);
+    setShareLoading(false);
+    setShareBusy(false);
+  }
+
+  async function refreshShareRecipients(quizId: string) {
+    const { data, error: fetchError } = await getAuthClient().rpc("get_quiz_share_details", {
+      p_quiz_id: quizId,
+    });
+    if (fetchError) throw fetchError;
+    setShareRecipients((data ?? []) as ShareRecipient[]);
+  }
+
+  function openShareDialog(quiz: Quiz) {
+    shareModalOpenerRef.current = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+    const requestId = ++shareRequestRef.current;
+    setShareDialogQuiz(quiz);
+    setShareEmail("");
+    setSharePermission("viewer");
+    setShareRecipients([]);
+    setShareError("");
+    setShareNotice("");
+    setShareLoading(true);
+
+    void (async () => {
+      try {
+        const { data, error: fetchError } = await getAuthClient().rpc("get_quiz_share_details", {
+          p_quiz_id: quiz.id,
+        });
+        if (requestId !== shareRequestRef.current) return;
+        if (fetchError) throw fetchError;
+        setShareRecipients((data ?? []) as ShareRecipient[]);
+      } catch {
+        if (requestId === shareRequestRef.current) setShareError(t.shareLoadError);
+      } finally {
+        if (requestId === shareRequestRef.current) setShareLoading(false);
+      }
+    })();
+  }
+
+  async function submitShare(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!shareDialogQuiz || shareBusy) return;
+
+    const cleanEmail = shareEmail.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setShareError(t.shareInvalidEmail);
+      setShareNotice("");
+      return;
+    }
+
+    setShareBusy(true);
+    setShareError("");
+    setShareNotice("");
+    try {
+      const { data, error: shareRpcError } = await getAuthClient().rpc("share_quiz_with_email", {
+        p_quiz_id: shareDialogQuiz.id,
+        p_email: cleanEmail,
+        p_permission: sharePermission,
+      });
+      if (shareRpcError) throw shareRpcError;
+
+      const outcome = Array.isArray(data) ? data[0] : data;
+      const status = outcome?.status as string | undefined;
+      if (!status) throw new Error("share_status_missing");
+
+      if (status === "invalid_email") setShareError(t.shareInvalidEmail);
+      else if (status === "account_unavailable") setShareError(t.shareUnavailable);
+      else if (status === "cannot_share_self") setShareError(t.shareSelf);
+      else if (status === "share_limit_reached") setShareError(t.shareLimit);
+      else if (status === "invalid_permission" || status === "invalid_quiz") setShareError(t.shareSaveError);
+      else if (status === "shared") {
+        setShareNotice(t.shareSuccess);
+        setShareEmail("");
+        await refreshShareRecipients(shareDialogQuiz.id);
+      } else if (status === "updated") {
+        setShareNotice(t.shareUpdated);
+        setShareEmail("");
+        await refreshShareRecipients(shareDialogQuiz.id);
+      } else if (status === "already_shared") {
+        setShareNotice(t.shareAlready);
+        await refreshShareRecipients(shareDialogQuiz.id);
+      } else {
+        setShareError(t.shareSaveError);
+      }
+    } catch {
+      setShareError(t.shareSaveError);
+    } finally {
+      setShareBusy(false);
+    }
+  }
+
+  async function updateSharePermission(recipient: ShareRecipient, permission: "viewer" | "editor") {
+    if (!shareDialogQuiz || shareBusy || recipient.permission === permission) return;
+    setShareBusy(true);
+    setShareError("");
+    setShareNotice("");
+    try {
+      const { data, error: updateError } = await getAuthClient()
+        .from("quiz_shares")
+        .update({ permission })
+        .eq("id", recipient.id)
+        .eq("quiz_id", shareDialogQuiz.id)
+        .select("id")
+        .maybeSingle();
+      if (updateError || !data) throw updateError ?? new Error("share_update_failed");
+      setShareRecipients((current) => current.map((item) =>
+        item.id === recipient.id ? { ...item, permission } : item
+      ));
+      setShareNotice(t.shareUpdated);
+    } catch {
+      setShareError(t.shareSaveError);
+    } finally {
+      setShareBusy(false);
+    }
+  }
+
+  async function removeShareRecipient(recipient: ShareRecipient) {
+    if (!shareDialogQuiz || shareBusy || !window.confirm(t.shareRemoveConfirm)) return;
+    setShareBusy(true);
+    setShareError("");
+    setShareNotice("");
+    try {
+      const { data, error: deleteError } = await getAuthClient()
+        .from("quiz_shares")
+        .delete()
+        .eq("id", recipient.id)
+        .eq("quiz_id", shareDialogQuiz.id)
+        .select("id")
+        .maybeSingle();
+      if (deleteError || !data) throw deleteError ?? new Error("share_delete_failed");
+      setShareRecipients((current) => current.filter((item) => item.id !== recipient.id));
+      setShareNotice(t.shareRemoved);
+    } catch {
+      setShareError(t.shareSaveError);
+    } finally {
+      setShareBusy(false);
+    }
   }
 
   async function createQuiz(event: FormEvent<HTMLFormElement>) {
@@ -598,6 +807,7 @@ export default function QuizLibrary({
 
   const titleId = `${dialogId}-title`;
   const descriptionId = `${dialogId}-description`;
+  const shareTitleId = `${dialogId}-share-title`;
 
   return (
     <main data-theme={theme} dir={isRTL ? "rtl" : "ltr"} className="mc-library-shell">
@@ -861,6 +1071,11 @@ export default function QuizLibrary({
                         </>
                       ) : (
                         <>
+                          {!quiz.shared_permission && (
+                            <button type="button" onClick={() => openShareDialog(quiz)} className="mc-action-button is-share">
+                              <Share2 size={14} />{t.share}
+                            </button>
+                          )}
                           <button type="button" onClick={() => void duplicateQuiz(quiz)} className="mc-action-button"><Copy size={14} />{t.duplicate}</button>
                           {!quiz.shared_permission && (
                             <button type="button" title={t.moveTrash} aria-label={t.moveTrash} onClick={() => void moveToTrash(quiz)} className="mc-action-icon is-danger"><Trash2 size={16} /></button>
@@ -956,6 +1171,125 @@ export default function QuizLibrary({
                 </button>
               </div>
             </form>
+          </section>
+        </div>
+      )}
+
+      {shareDialogQuiz && (
+        <div
+          className="mc-modal-backdrop mc-share-backdrop"
+          onMouseDown={(event) => { if (event.target === event.currentTarget && !shareBusy) closeShareDialog(); }}
+        >
+          <section
+            ref={shareDialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={shareTitleId}
+            className="mc-share-dialog"
+          >
+            <div className="mc-share-dialog-head">
+              <div className="mc-share-dialog-art"><QuizArtwork variant={2} /></div>
+              <div className="mc-share-dialog-copy">
+                <span className="mc-dialog-kicker"><Share2 size={13} />{t.share}</span>
+                <h2 id={shareTitleId}>{t.shareTitle}</h2>
+                <p>{t.shareSubtitle}</p>
+                <strong className="mc-share-quiz-name" title={shareDialogQuiz.title}>{shareDialogQuiz.title}</strong>
+              </div>
+              <button
+                type="button"
+                onClick={closeShareDialog}
+                disabled={shareBusy}
+                aria-label={t.back}
+                className="mc-dialog-close"
+              ><X size={18} /></button>
+            </div>
+
+            <form onSubmit={submitShare} className="mc-share-form">
+              <div className="mc-share-fields">
+                <div className="mc-field-group">
+                  <label htmlFor={dialogId + "-share-email"}>{t.shareEmail}</label>
+                  <div className="mc-share-email-wrap">
+                    <Mail size={16} />
+                    <input
+                      ref={shareEmailInputRef}
+                      id={dialogId + "-share-email"}
+                      type="email"
+                      inputMode="email"
+                      autoComplete="email"
+                      maxLength={254}
+                      required
+                      value={shareEmail}
+                      onChange={(event) => setShareEmail(event.target.value)}
+                      placeholder={t.shareEmailPlaceholder}
+                    />
+                  </div>
+                </div>
+                <div className="mc-field-group">
+                  <label htmlFor={dialogId + "-share-permission"}>{t.sharePermission}</label>
+                  <select
+                    id={dialogId + "-share-permission"}
+                    value={sharePermission}
+                    onChange={(event) => setSharePermission(event.target.value as "viewer" | "editor")}
+                  >
+                    <option value="viewer">{t.shareViewer}</option>
+                    <option value="editor">{t.shareEditor}</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" disabled={shareBusy || !shareEmail.trim()} className="mc-share-submit">
+                {shareBusy ? <LoaderCircle size={16} className="animate-spin" /> : <Share2 size={16} />}
+                <span>{t.shareSubmit}</span>
+              </button>
+              {shareError && <p role="alert" className="mc-share-feedback is-error">{shareError}</p>}
+              {shareNotice && <p role="status" className="mc-share-feedback is-success">{shareNotice}</p>}
+            </form>
+
+            <section className="mc-share-people">
+              <div className="mc-share-people-head">
+                <h3>{t.sharePeople}</h3>
+                <span>{shareRecipients.length}</span>
+              </div>
+              {shareLoading ? (
+                <div className="mc-share-empty"><span className="mc-loader mc-loader-small" />{t.shareLoading}</div>
+              ) : shareRecipients.length === 0 ? (
+                <div className="mc-share-empty">
+                  <span className="mc-share-empty-icon"><Users size={20} /></span>
+                  <span>{t.shareEmpty}</span>
+                </div>
+              ) : (
+                <div className="mc-share-recipient-list">
+                  {shareRecipients.map((recipient) => (
+                    <div className="mc-share-recipient" key={recipient.id}>
+                      <span className="mc-share-recipient-icon"><UserRound size={16} /></span>
+                      <div className="mc-share-recipient-copy">
+                        <strong title={recipient.email}>{recipient.email}</strong>
+                        <span>{new Date(recipient.created_at).toLocaleDateString(language)}</span>
+                      </div>
+                      <select
+                        aria-label={t.sharePermission + ": " + recipient.email}
+                        value={recipient.permission}
+                        disabled={shareBusy}
+                        onChange={(event) => void updateSharePermission(recipient, event.target.value as "viewer" | "editor")}
+                      >
+                        <option value="viewer">{t.shareViewer}</option>
+                        <option value="editor">{t.shareEditor}</option>
+                      </select>
+                      <button
+                        type="button"
+                        title={t.shareRemove}
+                        aria-label={t.shareRemove + ": " + recipient.email}
+                        disabled={shareBusy}
+                        onClick={() => void removeShareRecipient(recipient)}
+                        className="mc-share-remove"
+                      ><Trash2 size={15} /></button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+
+            <p className="mc-share-footnote">{t.shareExistingOnly}</p>
           </section>
         </div>
       )}
