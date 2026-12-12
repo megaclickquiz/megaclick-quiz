@@ -10,7 +10,7 @@ import TurnstileChallenge from "@/components/TurnstileChallenge";
 import { getAuthClient } from "@/lib/supabase/auth-client";
 import { getAuthTranslation } from "@/lib/auth/translations";
 
-type AuthMode = "login" | "signup" | "forgot" | "reset" | "callback";
+type AuthMode = "login" | "signup" | "forgot" | "reset";
 
 function safeNextPath(language: string): string {
   const fallback = `/${language}/library`;
@@ -35,6 +35,8 @@ function readableError(error: unknown, fallback: string, messages: ReturnType<ty
 
   const message = error.message.toLowerCase();
   if (message.includes("invalid login credentials")) return messages.invalidCredentials;
+  if (message.includes("already registered") || message.includes("user already registered")) return messages.alreadyRegistered;
+  if (message.includes("over_email_send_rate_limit") || message.includes("email rate limit") || message.includes("too many requests")) return messages.emailRateLimited;
   if (message.includes("email not confirmed")) return messages.emailUnconfirmed;
   if (
     message.includes("provider") &&
@@ -75,58 +77,61 @@ export default function AuthPanel({
   const [notice, setNotice] = useState("");
   const [isError, setIsError] = useState(false);
   const [resetSessionReady, setResetSessionReady] = useState(mode !== "reset");
-  const [checkingRedirect, setCheckingRedirect] = useState(mode === "callback" || mode === "reset");
+  const [checkingRedirect, setCheckingRedirect] = useState(mode === "reset");
   const [resendAvailable, setResendAvailable] = useState(false);
+  const [resendCooldown, setResendCooldown] = useState(0);
 
   const handleCaptchaToken = useCallback((token: string | null) => {
     setCaptchaToken(token);
   }, []);
 
   useEffect(() => {
-    if (mode !== "callback" && mode !== "reset") return;
-
+    if (mode !== "reset") return;
     let active = true;
 
-    async function verifyRedirect() {
+    async function verifyRecoverySession() {
       try {
         const client = getAuthClient();
         const { data, error } = await client.auth.getUser();
-
         if (!active) return;
-
         if (error || !data.user) {
-          if (mode === "reset") {
-            setResetSessionReady(false);
-            setNotice(t.resetInvalid);
-          } else {
-            setNotice(t.callbackError);
-          }
+          setResetSessionReady(false);
+          setNotice(t.resetInvalid);
           setIsError(true);
           return;
         }
-
-        if (mode === "callback") {
-          router.replace(safeNextPath(language));
-          router.refresh();
-        } else {
-          setResetSessionReady(true);
-        }
+        setResetSessionReady(true);
       } catch (error) {
         if (!active) return;
         setNotice(readableError(error, t.genericError, t));
         setIsError(true);
-        if (mode === "reset") setResetSessionReady(false);
+        setResetSessionReady(false);
       } finally {
         if (active) setCheckingRedirect(false);
       }
     }
 
-    void verifyRedirect();
+    void verifyRecoverySession();
+    return () => { active = false; };
+  }, [mode, t]);
 
-    return () => {
-      active = false;
-    };
-  }, [language, mode, router, t]);
+  useEffect(() => {
+    if (mode !== "login") return;
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("auth_error") !== "callback") return;
+    setNotice(t.callbackError);
+    setIsError(true);
+    url.searchParams.delete("auth_error");
+    window.history.replaceState(window.history.state, "", url.toString());
+  }, [mode, t.callbackError]);
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const timer = window.setTimeout(() => {
+      setResendCooldown((current) => Math.max(0, current - 1));
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [resendCooldown]);
 
   function resetCaptcha() {
     if (!captchaConfigured) return;
@@ -224,7 +229,7 @@ export default function AuthPanel({
       }
 
       if (mode === "forgot") {
-        const redirectTo = `${window.location.origin}/${language}/reset-password`;
+        const redirectTo = `${window.location.origin}/${language}/auth/callback?next=${encodeURIComponent(`/${language}/reset-password`)}`;
         const { error } = await client.auth.resetPasswordForEmail(normalizedEmail, {
           redirectTo,
           captchaToken: captchaToken ?? undefined,
@@ -253,7 +258,7 @@ export default function AuthPanel({
   }
 
   async function resendConfirmation() {
-    if (busy) return;
+    if (busy || resendCooldown > 0) return;
 
     const normalizedEmail = email.trim().toLowerCase();
     if (!normalizedEmail) {
@@ -288,6 +293,7 @@ export default function AuthPanel({
 
       setNotice(t.confirmationResent);
       setResendAvailable(true);
+      setResendCooldown(30);
     } catch (error) {
       setNotice(readableError(error, t.genericError, t));
       setIsError(true);
@@ -351,8 +357,7 @@ export default function AuthPanel({
   const title =
     mode === "login" ? t.loginTitle :
     mode === "signup" ? t.signupTitle :
-    mode === "forgot" ? t.forgotTitle :
-    mode === "reset" ? t.resetTitle : t.verifying;
+    mode === "forgot" ? t.forgotTitle : t.resetTitle;
 
   const subtitle =
     mode === "login" ? t.loginSubtitle :
@@ -458,12 +463,12 @@ export default function AuthPanel({
             <div className="mb-7 text-center">
               <h1 className="text-2xl font-semibold tracking-tight text-[#f2f5fa] sm:text-[28px]">{title}</h1>
               {subtitle && <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#aab8c9]">{subtitle}</p>}
-              {(mode === "callback" || (mode === "reset" && checkingRedirect)) && (
+              {mode === "reset" && checkingRedirect && (
                 <p className="mt-2 text-sm text-[#aab8c9]">{t.verifying}</p>
               )}
             </div>
 
-            {mode === "callback" || (mode === "reset" && checkingRedirect) ? (
+            {mode === "reset" && checkingRedirect ? (
               <div className="flex flex-col items-center gap-4 py-8" role="status" aria-live="polite">
                 <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/15 border-t-cyan-300" />
                 <p className="text-sm text-white/70">{t.verifying}</p>
@@ -483,7 +488,7 @@ export default function AuthPanel({
               </div>
             ) : (
               <>
-                {showGoogle && (
+                {showTerms && (
                   <label className="mb-6 flex cursor-pointer items-start gap-3 text-xs leading-5 text-[#aab8c9]">
                     <input
                       type="checkbox"
@@ -534,6 +539,7 @@ export default function AuthPanel({
                         onChange={(event) => {
                           setEmail(event.target.value);
                           setResendAvailable(false);
+                          setResendCooldown(0);
                         }}
                         className="h-12 w-full rounded-xl border border-[#35485f] bg-[#0d1828] px-4 text-left text-sm text-white outline-none transition placeholder:text-[#718198] focus:border-[#8198bc] focus:ring-2 focus:ring-[#7891b8]/[0.12]"
                       />
@@ -629,10 +635,10 @@ export default function AuthPanel({
                     <button
                       type="button"
                       onClick={resendConfirmation}
-                      disabled={busy || !email.trim()}
+                      disabled={busy || !email.trim() || resendCooldown > 0}
                       className="text-xs font-semibold text-[#a9c8c5] underline decoration-cyan-200/35 underline-offset-4 transition hover:text-[#f2f5fa] disabled:cursor-not-allowed disabled:opacity-40"
                     >
-                      {busy ? t.loading : t.resendConfirmation}
+                      {busy ? t.loading : resendCooldown > 0 ? `${t.resendConfirmation} (${resendCooldown}s)` : t.resendConfirmation}
                     </button>
                   </div>
                 )}
