@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="{{ .Data.preferred_language }}" dir="{{ if or (eq .Data.preferred_language "he") (eq .Data.preferred_language "ar") }}rtl{{ else }}ltr{{ end }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>MegaClick Quiz</title>
+  <style>
+    body{margin:0;padding:0;background:#f2f5fa;color:#17243a;font-family:Arial,Helvetica,sans-serif}
+    .page{width:100%;padding:42px 16px}
+    .card{max-width:560px;margin:0 auto;background:#fff;border:1px solid #e3e9f1;border-radius:22px;overflow:hidden;box-shadow:0 14px 44px rgba(17,32,56,.08)}
+    .top{height:5px;background:linear-gradient(90deg,#6f6be8,#5b9fd3,#37b7a6)}
+    .content{padding:42px 40px;text-align:start}
+    .brand{font-size:13px;font-weight:800;letter-spacing:.04em;color:#65748b}
+    h1{margin:25px 0 14px;font-size:26px;line-height:1.25;letter-spacing:-.03em;color:#17243a}
+    p{font-size:15px;line-height:1.8;color:#526178}
+    .button{display:inline-block;margin:18px 0 12px;padding:14px 24px;border-radius:12px;background:#575cce;color:#fff!important;text-decoration:none;font-size:14px;font-weight:700}
+    .muted{margin-top:22px;font-size:12px;color:#8692a4}
+    .fallback{overflow-wrap:anywhere;font-size:12px;color:#69778d}
+    .footer{max-width:560px;margin:18px auto 0;text-align:center;color:#98a3b3;font-size:11px;line-height:1.7}
+    a{color:#4d58bd}
+    @media(max-width:520px){.page{padding:22px 10px}.content{padding:30px 22px}h1{font-size:23px}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <div class="top"></div>
+      <div class="content">
+        <div class="brand">MEGACLICK <span style="color:#4eb7ad">/ QUIZ</span></div>
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0">Verify your email address to activate your MegaClick account.</div>
+        {{ if eq .Data.preferred_language "he" }}
+    <h1>rtl</h1>
+    <p>ברוכים הבאים ל-MegaClick</p>
+    <a class="button" href="{{ .ConfirmationURL }}">כדי להפעיל את החשבון, יש לאמת את כתובת האימייל שלך.</a>
+    <p class="muted">אימות כתובת האימייל</p>
+{{ else if eq .Data.preferred_language "en" }}
+    <h1>ltr</h1>
+    <p>Welcome to MegaClick</p>
+    <a class="button" href="{{ .ConfirmationURL }}">Verify your email address to activate your account.</a>
+    <p class="muted">Verify email address</p>
+{{ else if eq .Data.preferred_language "es" }}
+    <h1>ltr</h1>
+    <p>Te damos la bienvenida a MegaClick</p>
+    <a class="button" href="{{ .ConfirmationURL }}">Verifica tu dirección de correo electrónico para activar tu cuenta.</a>
+    <p class="muted">Verificar correo electrónico</p>
+{{ else if eq .Data.preferred_language "fr" }}
+    <h1>ltr</h1>
+    <p>Bienvenue sur MegaClick</p>
+    <a class="button" href="{{ .ConfirmationURL }}">Vérifiez votre adresse e-mail pour activer votre compte.</a>
+    <p class="muted">Vérifier mon adresse e-mail</p>
+{{ else if eq .Data.preferred_language "de" }}
+    <h1>ltr</h1>
+    <p>Willkommen bei MegaClick</p>
+    <a class="button" href="{{ .ConfirmationURL }}">Bestätigen Sie Ihre E-Mail-Adresse, um Ihr Konto zu aktivieren.</a>
+    <p class="muted">E-Mail-Adresse bestätigen</p>
+{{ else if eq .Data.preferred_language "ar" }}
+    <h1>rtl</h1>
+    <p>مرحبًا بك في MegaClick</p>
+    <a class="button" href="{{ .ConfirmationURL }}">يرجى التحقق من عنوان بريدك الإلكتروني لتفعيل حسابك.</a>
+    <p class="muted">التحقق من البريد الإلكتروني</p>
+{{ else if eq .Data.preferred_language "zh" }}
+    <h1>ltr</h1>
+    <p>欢迎使用 MegaClick</p>
+    <a class="button" href="{{ .ConfirmationURL }}">请验证你的电子邮件地址以激活账户。</a>
+    <p class="muted">验证电子邮件地址</p>
+{{ else if eq .Data.preferred_language "ja" }}
+    <h1>ltr</h1>
+    <p>MegaClickへようこそ</p>
+    <a class="button" href="{{ .ConfirmationURL }}">アカウントを有効にするには、メールアドレスを確認してください。</a>
+    <p class="muted">メールアドレスを確認</p>
+{{ else if eq .Data.preferred_language "ko" }}
+    <h1>ltr</h1>
+    <p>MegaClick에 오신 것을 환영합니다</p>
+    <a class="button" href="{{ .ConfirmationURL }}">계정을 활성화하려면 이메일 주소를 인증하세요.</a>
+    <p class="muted">이메일 주소 인증</p>
+{{ else if eq .Data.preferred_language "pt" }}
+    <h1>ltr</h1>
+    <p>Boas-vindas à MegaClick</p>
+    <a class="button" href="{{ .ConfirmationURL }}">Verifique seu endereço de e-mail para ativar sua conta.</a>
+    <p class="muted">Verificar e-mail</p>
+{{ else if eq .Data.preferred_language "it" }}
+    <h1>ltr</h1>
+    <p>Benvenuto su MegaClick</p>
+    <a class="button" href="{{ .ConfirmationURL }}">Verifica il tuo indirizzo e-mail per attivare il tuo account.</a>
+    <p class="muted">Verifica indirizzo e-mail</p>
+{{ else if eq .Data.preferred_language "ru" }}
+    <h1>ltr</h1>
+    <p>Добро пожаловать в MegaClick</p>
+    <a class="button" href="{{ .ConfirmationURL }}">Подтвердите адрес электронной почты, чтобы активировать аккаунт.</a>
+    <p class="muted">Подтвердить адрес эл. почты</p>
+{{ else if eq .Data.preferred_language "hi" }}
+    <h1>ltr</h1>
+    <p>MegaClick में आपका स्वागत है</p>
+    <a class="button" href="{{ .ConfirmationURL }}">अपना खाता सक्रिय करने के लिए कृपया अपना ईमेल पता सत्यापित करें।</a>
+    <p class="muted">ईमेल पता सत्यापित करें</p>
+{{ else if eq .Data.preferred_language "tr" }}
+    <h1>ltr</h1>
+    <p>MegaClick'e hoş geldiniz</p>
+    <a class="button" href="{{ .ConfirmationURL }}">Hesabınızı etkinleştirmek için e-posta adresinizi doğrulayın.</a>
+    <p class="muted">E-posta adresini doğrula</p>
+{{ else if eq .Data.preferred_language "nl" }}
+    <h1>ltr</h1>
+    <p>Welkom bij MegaClick</p>
+    <a class="button" href="{{ .ConfirmationURL }}">Verifieer je e-mailadres om je account te activeren.</a>
+    <p class="muted">E-mailadres verifiëren</p>
+{{ else if eq .Data.preferred_language "pl" }}
+    <h1>ltr</h1>
+    <p>Witamy w MegaClick</p>
+    <a class="button" href="{{ .ConfirmationURL }}">Zweryfikuj swój adres e-mail, aby aktywować konto.</a>
+    <p class="muted">Zweryfikuj adres e-mail</p>
+{{ else if eq .Data.preferred_language "sv" }}
+    <h1>ltr</h1>
+    <p>Välkommen till MegaClick</p>
+    <a class="button" href="{{ .ConfirmationURL }}">Verifiera din e-postadress för att aktivera ditt konto.</a>
+    <p class="muted">Verifiera e-postadress</p>
+{{ else if eq .Data.preferred_language "da" }}
+    <h1>ltr</h1>
+    <p>Velkommen til MegaClick</p>
+    <a class="button" href="{{ .ConfirmationURL }}">Bekræft din e-mailadresse for at aktivere din konto.</a>
+    <p class="muted">Bekræft e-mailadresse</p>
+{{ else if eq .Data.preferred_language "no" }}
+    <h1>ltr</h1>
+    <p>Velkommen til MegaClick</p>
+    <a class="button" href="{{ .ConfirmationURL }}">Bekreft e-postadressen din for å aktivere kontoen.</a>
+    <p class="muted">Bekreft e-postadresse</p>
+{{ else if eq .Data.preferred_language "th" }}
+    <h1>ltr</h1>
+    <p>ยินดีต้อนรับสู่ MegaClick</p>
+    <a class="button" href="{{ .ConfirmationURL }}">โปรดยืนยันที่อยู่อีเมลเพื่อเปิดใช้งานบัญชีของคุณ</a>
+    <p class="muted">ยืนยันที่อยู่อีเมล</p>
+        {{ else }}
+        <h1>Welcome to MegaClick</h1><p>Verify your email address to activate your account.</p><a class="button" href="{{ .ConfirmationURL }}">Verify email address</a><p class="muted">If you did not create a MegaClick account, you can ignore this message.</p>
+        {{ end }}
+        <p class="fallback">If the button does not open, copy this link into your browser:<br><a href="{{ .ConfirmationURL }}">{{ .ConfirmationURL }}</a></p>
+      </div>
+    </div>
+    <div class="footer">MegaClick Quiz · <a href="{{ .SiteURL }}">megaclick-quiz.vercel.app</a><br>This is an account security email. It is not a marketing message.</div>
+  </div>
+</body>
+</html>
